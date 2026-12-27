@@ -55,3 +55,21 @@ python3 -B website/build.py --origin https://preview.invalid
 The optional HTTPS origin produces a separate `bin/web-export` tree with clean directory routes, canonical URLs, a sitemap and structured article metadata. This command creates only local files. The reserved example origin cannot be used for a real site. Serve directory indexes and the Markdown alternates without SPA rewrites.
 
 Keep release and hosting decisions separate from building the site. Before any authorized deployment, review the exact exported files, links, source access, name, canonical origin and discoverability settings. Never expose a checkout, the entire `bin/` directory, service configuration or the controller API as part of the docs host.
+
+## Deploy the public handbook
+
+The docs Worker serves [boxmyagent.com](https://boxmyagent.com/). It redirects the www alias to the same path on the apex domain. The installer hostname is a different deployment. This site serves documentation only. Keep the controller and all operator credentials off this host.
+
+Use a clean checkout with a new output directory. Set `PROOFS` to the external directory containing only the two public ownership challenges. Keep the original Google Search Console HTML verification file and the IndexNow key file in place on every deployment. Recover the existing public files from the current site or the maintainer backup if necessary. The builder checks names and contents before copying them.
+
+```sh
+make docs-test
+node --test website/worker.test.mjs
+python3 -B website/build.py --origin https://boxmyagent.com --proofs "$PROOFS"
+wrangler deploy --dry-run -c website/wrangler.jsonc
+wrangler deploy -c website/wrangler.jsonc
+```
+
+Review the dry run and select the account that owns the exact zone before deploying. Only `bin/web-export` belongs in the asset bundle. The script sends a real 404 for missing assets and supports video range requests. It returns the matching Markdown article when a client prefers `text/markdown`. HTML and Markdown share a canonical URL. The static API catalog describes the software that runs on a separate controller.
+
+After deployment, run the live website check in GitHub Actions. Confirm that both challenges still resolve, check the sitemap in Google Search Console and submit changed canonical URLs to IndexNow. A crawler's ability to download a page does not guarantee search indexing or an AI citation.

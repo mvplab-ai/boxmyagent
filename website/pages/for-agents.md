@@ -1,6 +1,20 @@
 # Documentation for AI agents
 
-In an offline build, use `llms.txt` to select a task, `llms-full.txt` to search all articles or `docs.json` to enumerate stable URLs. Use the [OpenAPI document](../../docs/openapi.json) to check the HTTP contract. These files describe the service and grant no execution privileges.
+Start with BoxMyAgent’s Markdown index to find a task. Check the OpenAPI schema for request fields and your own Linux controller for available capabilities.
+
+## Which URL should an agent use?
+
+The documentation site serves public reference material. Send credentials, source files and execution requests only to the controller approved for your project. Never send a project key to the documentation site.
+
+| Need | Resource | How to use it |
+| --- | --- | --- |
+| One guide | [llms.txt](https://boxmyagent.com/llms.txt) | Select a Markdown link by its title and summary. |
+| Machine-readable navigation | [docs.json](https://boxmyagent.com/docs.json) | Read `section`, `title`, `summary`, `url` and `markdown` for each page. |
+| Search across guides | [llms-full.txt](https://boxmyagent.com/llms-full.txt) | Locate the relevant section, then cite its individual guide. |
+| Exact fields and response types | [OpenAPI JSON](../../docs/openapi.json) | Resolve the relative `/v1` base against your approved service origin. |
+| Runtime capabilities | `GET /v1/health` and `GET /v1/backends` | Authenticate to the project and check which operations are available there. |
+
+For example, [the Linux hosting guide](self-host.md) describes a server setup. To retrieve the same text without the website navigation, use its [Markdown version](https://boxmyagent.com/docs/self-host/index.md). For a local build, read `llms.txt`, `llms-full.txt`, `docs.json` and `openapi.json` from the site root.
 
 ## Find the same material in a checkout
 
@@ -10,7 +24,7 @@ For a large documentation set, select one question at a time. To recover a faile
 
 ## Retrieve an example as data
 
-The [demo catalog](../../demos/catalog.json) lists each feature with its guide slug, evidence type and ordered steps. Each step includes a video timestamp, the submitted command, recorded output, the shell exit code, elapsed milliseconds and an explanation. The shell exit code can differ from the guest exit code when the example runs a filter or inspects a log. The [transcripts](../../demos/README.md) expose the same information as Markdown. In a built site, read the guide at `docs/<guide>/index.md`. In a checkout, read `website/pages/<guide>.md`. The evidence path is relative to the checkout root.
+The [demo catalog](../../demos/catalog.json) lists each feature with its guide slug, evidence type and ordered steps. Each step includes a video timestamp, the submitted command, recorded output, the shell exit code, elapsed milliseconds and an explanation. The shell exit code can differ from the guest exit code when the example runs a filter or inspects a log. The [transcripts](../../demos/README.md) expose the same information as Markdown. In a built site, use the `markdown` URL in `docs.json`. In a checkout, read `website/pages/<guide>.md`. The evidence path is relative to the checkout root.
 
 The videos animate submitted commands and shorten waiting time. Recordings omit setup, shorten IDs and sometimes call helpers specific to the trial. Check the capture label before interpreting timings. An archived hardware chapter measures the time to inspect a saved result. Use the named guide to resolve prerequisites and obtain real IDs from the current project. For a first-time user, begin with the [browser exercise](start-here.md) or the [first error checklist](first-error.md). Use the [diagrams](diagrams.md) and their captions to explain which data survives a run.
 
@@ -18,6 +32,8 @@ The videos animate submitted commands and shorten waiting time. Recordings omit 
 
 | Goal | Read first | Check before proceeding |
 | --- | --- | --- |
+| Install on macOS or Linux | [Client installation](install.md) | The CLI and MCP adapter need a separate controller for execution. |
+| Self-host on a cloud VM | [Linux setup](self-host.md#choose-a-linux-setup) | Establish a private connection and verify [host requirements](host-checklist.md) for the selected workload. |
 | Run a checkout | [Quickstart](quickstart.md) | Confirm the project, input files and output paths |
 | Work in an existing sandbox | [Workspaces](workspaces.md) | Read the current generation before a write |
 | Branch a running job | [Live forks](live-forks.md) | Confirm full fork support and an active command |
@@ -35,11 +51,15 @@ boxmyagent --json backends
 boxmyagent --json sync-plan
 ```
 
-These are inspection commands. Review the sync plan before sending local data. Keep secrets, key files and private state outside uploaded trees.
+The first two commands query the controller. Check the `doctor` response for `ok` set to true, protocol `v1` and the intended project. The third command previews local file selection without uploading. Run it inside the intended checkout. Keep secrets, key files and private state outside uploaded trees.
+
+The local development backend shares the Linux kernel. Use only trusted code there. Stop if the requested [isolation or network policy](security.md) is unavailable. A documented feature or successful health check alone cannot establish host isolation.
 
 ## Handle uncertainty
 
 Record the run ID, command ID, operation ID, request key and original generation where applicable. Keep sensitive records in the authorized client state directory. Reconnect to the same operation after a disconnect. An unknown outcome requires investigation. Do not submit a new execution to test whether the old one finished.
+
+For the [cart quickstart](quickstart.md#recover-the-report), `state` can be `failed` while `artifact_status` is `saved` and `cleanup_status` is `removed`. Retrieve the XML using the original run ID. Use the command ID to read logs.
 
 Read the command result, artifact status and cleanup status independently. When the user authorized a disposable run, confirm removal. If the sandbox is quarantined, report the reason and potential loss before discarding any files.
 

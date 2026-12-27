@@ -1,10 +1,34 @@
 # Self-host on Linux
 
-Start a development controller for a trusted checkout, or install an offline gVisor service on a dedicated host. The two setups use separate data directories and credentials. Choose one per machine.
+Self-host BoxMyAgent on a Linux server or cloud VM. Use namespaces for trusted tests or set up a private HTTPS service with Docker and gVisor.
+
+## Choose a Linux setup
+
+BoxMyAgent is free to self-host. You supply the machine and storage, including any cloud resources. The Linux controller (`boxmyagentd`) manages workspaces, runs commands and retains collected files. The [client installer](install.md) adds the CLI and MCP adapter on macOS or Linux. It starts no controller.
+
+| Goal | What you need | Start here |
+| --- | --- | --- |
+| Test the trusted sample once | Linux with working user namespaces, or a prepared Podman VM on a Mac | [Run the bundled demo](install.md#run-the-bundled-demo). It removes its temporary state. |
+| Run the cart by hand without a compiler | A Linux host with the unpacked kit and development prerequisites | [Start a temporary controller](quickstart.md#linux-without-a-controller) and download the report. |
+| Keep development state between sessions | A source checkout on Linux and an ordinary user account | [Build the binaries](self-host.md#build-the-linux-binaries) and [start locally](self-host.md#local-development). |
+| Operate a private service | A dedicated systemd host with Docker, gVisor, encrypted storage and a separate workspace filesystem | [Plan the service](self-host.md#plan-a-dedicated-https-service) and [qualify the host](host-checklist.md). |
+
+Choose one service setup per machine. Keep development credentials and data separate from persistent service state. Local development shares the Linux kernel and is suitable only for trusted code.
+
+## Can I use a cloud VM?
+
+Yes, if the VM supports the chosen runtime and storage layout. Local namespace tests need no KVM, GPU or Kubernetes. For gVisor, check the requirements of your chosen `runsc` configuration. A [live process fork](live-forks.md) has different requirements, including x86-64 Linux and access to KVM.
+
+1. Choose a Linux machine you administer. For the packaged controller, check for glibc 2.34 or later. For the persistent service, confirm the [disk and runtime requirements](self-host.md#plan-a-dedicated-https-service) before provisioning storage.
+2. Use a private management connection. Keep port `8787` closed to public inbound traffic. Run the development example on the Linux host itself. For a persistent service, use the loopback HTTPS listener and [forward the port over SSH](install.md#connect-to-a-private-controller).
+3. Keep cloud credentials, service keys and the Docker socket outside all guest mounts. The service profile below keeps guests offline. Verify the [network policy](network-policy.md) independently before granting any outbound access.
+4. [Verify a complete request](self-host.md#verify-a-complete-request) before granting access to other clients. If this is a disposable trial, collect any reports you need and account for the VM, attached disks and backups when you finish.
 
 ## Build the Linux binaries
 
-Run these commands as an ordinary user from the source root. Use Go 1.26.12 or later with CGO, a C compiler, Make and Python 3.10 or later. The controller uses SQLite and needs local storage that supports exclusive locks and atomic rename.
+For a prebuilt controller, [unpack the Linux kit](install.md#unpack-the-sample-and-sdks) on the Linux host. It includes `bin/boxmyagentd` and the service installation files. The smoke script, guest image builder and Go runtime tests below require a matching source checkout. For a quick test using just the kit, follow the [Linux quickstart](quickstart.md#linux-without-a-controller).
+
+To build from source, run these commands as an ordinary user from the source root. Use Go 1.26.12 or later with CGO, a C compiler, Make and Python 3.10 or later. The controller uses SQLite and needs local storage that supports exclusive locks and atomic rename.
 
 ```sh
 go mod download
@@ -52,7 +76,7 @@ Look for `PASS smoke completed`. Continue with the [quickstart](quickstart.md), 
 
 ## Plan a dedicated HTTPS service
 
-The systemd profile runs one offline sandbox at a time. Use a fresh, dedicated Linux host. The following layout assumes Ubuntu 24.04, systemd, OpenSSL and util-linux.
+The supplied systemd profile runs one offline sandbox at a time. Use a fresh, dedicated Linux host. The following layout assumes Ubuntu 24.04, systemd, Python 3.10 or later, OpenSSL and util-linux.
 
 | Resource | Requirement |
 | --- | --- |
@@ -86,7 +110,7 @@ Require an actual pass for the selected test. A skipped test or a registered run
 
 ## Install the systemd service
 
-Review the build and move it into an administrator-controlled tree before running the installer with privileges. Include `bin/boxmyagentd`, `scripts/install.py`, `deploy/install/` and `deploy/systemd/`. To check the files without altering a machine, use a temporary directory.
+Review the Linux kit or source build and stage it in an administrator-controlled tree. Run the commands below from that protected tree. Use administrator privileges for the system service steps marked `sudo`. Always run the native installer as an ordinary user. Include `bin/boxmyagentd`, `scripts/install.py`, `deploy/install/` and `deploy/systemd/`. To check the files without altering a machine, use a temporary directory.
 
 ```sh
 stage=$(mktemp -d)
@@ -171,7 +195,7 @@ boxmyagent list
 unset BOXMYAGENT_API_KEY
 ```
 
-Expect `ready` and an empty sandbox list on a fresh project. Give routine users narrowly scoped credentials. If cleanup remains pending, inspect the recorded operation before issuing more commands. See [troubleshooting](troubleshooting.md).
+Expect `ready` and an empty sandbox list on a fresh project. Give routine users [narrowly scoped credentials](access-control.md). A Mac or Linux client can now [connect over the private tunnel](install.md#connect-to-a-private-controller) using the trusted issuer and the matching certificate address. If cleanup remains pending, inspect the recorded operation before issuing more commands. See [troubleshooting](troubleshooting.md).
 
 ## Back up and upgrade
 

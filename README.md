@@ -2,6 +2,8 @@
 
 Run code in disposable Linux sandboxes on your own hardware. Give two coding agents the same checkout, compare their fixes and keep the reports after cleanup. Free to self-host.
 
+[Website](https://boxmyagent.com/) · [Documentation](https://boxmyagent.com/docs/) · [Self-host on Linux](https://boxmyagent.com/docs/self-host/) · [Agent index](https://boxmyagent.com/llms.txt) · [OpenAPI JSON](https://boxmyagent.com/openapi.json)
+
 ## Install the client
 
 ```sh
@@ -12,7 +14,7 @@ macOS and Linux · ARM64 and x86-64 · No account, compiler or `sudo`.
 
 Run `boxmyagent --version`. If your shell can’t find it, run `export PATH="$HOME/.local/bin:$PATH"`. The installer puts the CLI and MCP adapter in `~/.local/bin`. [Review the script](scripts/install.sh) or [verify a download yourself](website/pages/install.md#download-and-verify-the-installer).
 
-[Download v0.1.0-alpha.2](https://github.com/mvplab-ai/boxmyagent/releases/tag/v0.1.0-alpha.2) · [Connect a controller](website/pages/install.md#connect-to-a-private-controller) · [Documentation](docs/README.md) · [Diagrams](website/pages/diagrams.md) · [Developer wiki](wiki/Home.md)
+[Download v0.1.0-alpha.2](https://github.com/mvplab-ai/boxmyagent/releases/tag/v0.1.0-alpha.2) · [Connect a controller](website/pages/install.md#connect-to-a-private-controller) · [Repository guides](docs/README.md) · [Diagrams](website/pages/diagrams.md) · [Developer wiki](wiki/Home.md)
 
 ## Try it without installing
 

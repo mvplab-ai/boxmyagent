@@ -1,22 +1,34 @@
 # A sandbox for every AI agent
 
-BoxMyAgent runs code in isolated Linux workspaces on your own hardware. Give two agents the same checkout, try different fixes and collect both reports after the workspaces are gone.
+BoxMyAgent is a free, self-hosted sandbox for AI coding agents. Run tests on your own Linux machine or cloud VM and keep reports after workspace cleanup.
 
 [Start here](start-here.md) to try the cart in your browser, [watch a recorded demo](demos.md) or [trace the system](diagrams.md).
 
+## Where does my code run?
+
+Your Mac or Linux client sends selected files to a Linux controller you operate. The controller runs the command in a separate workspace. Give two agents the same starting files and [compare their fixes](compare-runs.md) using the collected reports. You supply the machine and storage. Your cloud provider may charge for those resources.
+
 ## Install the CLI
+
+Run this as a regular user on macOS or Linux. You can [read the installer first](install.md#install-with-curl).
 
 ```sh
 curl -fsSL https://get.boxmyagent.com | sh
 ```
 
+Check the client with `boxmyagent --version`. The default install adds the CLI and MCP adapter under `~/.local/bin`. To run code, [connect to a private controller](install.md#connect-to-a-private-controller) or [set up a Linux host](self-host.md). A Mac connecting to a remote controller needs no local VM.
+
 ## Try the prebuilt demo
 
-Use the [macOS or Linux installer](install.md). With Python and a prepared Linux host or Podman machine, the `--demo` option runs the trusted cart without installing tools or compiling source. The [installer guide](install.md#run-the-bundled-demo) lists the host prerequisites.
+The [macOS or Linux installer](install.md) has a one-time `--demo` option. It starts a temporary controller, runs the trusted shopping cart tests, checks the failure report, fixes the copy and runs the tests again. It removes the temporary reports and keys at the end.
+
+Use Python 3.10 or later and a [prepared Linux machine or Mac Podman VM](install.md#run-the-bundled-demo). This development runtime shares the Linux kernel. Keep it limited to trusted code.
 
 ## Compare two runs
 
-The [quickstart](quickstart.md) uses a cart with two items costing 5 and 7. One implementation forgets the shipping charge. With shipping set to 3 it returns 12 instead of 15. The corrected implementation includes shipping and passes both tests.
+To keep the results yourself, use the [quickstart](quickstart.md). It uses a cart with two items costing 5 and 7. One implementation forgets the shipping charge. With shipping set to 3 it returns 12 instead of 15. The corrected implementation includes shipping and passes both tests.
+
+Use the root of a checkout or [unpacked example kit](install.md#unpack-the-sample-and-sdks) with a configured controller and a Python 3 guest.
 
 ```sh
 cd examples/first-run
@@ -24,7 +36,7 @@ boxmyagent doctor
 boxmyagent run --collect reports -- python3 -B run_tests.py
 ```
 
-Run these commands from a configured checkout. The first run is expected to fail. Use the [CLI guide](cli.md) to reconnect by ID and retrieve `reports/tests.xml`, then change the calculation and run it again.
+The first run is expected to fail. Use the [CLI guide](cli.md) to reconnect by ID and retrieve `reports/tests.xml`, then change the calculation and run it again.
 
 ## Choose a workflow
 
@@ -33,4 +45,4 @@ Run these commands from a configured checkout. The first run is expected to fail
 - [Branch a running process](live-forks.md) on qualified offline Firecracker hosts.
 - [Run parallel rollouts](rl.md) and [check trajectory replay](rl-replay.md).
 - [Review isolation and security](security.md) before admitting workloads.
-- [Read the agent guide](for-agents.md) or open the generated `llms.txt` index.
+- [Read the agent guide](for-agents.md) or open the [Markdown index](https://boxmyagent.com/llms.txt).

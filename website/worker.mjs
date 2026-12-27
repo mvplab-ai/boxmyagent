@@ -77,7 +77,7 @@ export default {
     headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
     headers.set('Strict-Transport-Security', 'max-age=31536000');
     headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
-    headers.set('Cache-Control', page || ext === 'md' ? 'public, max-age=0, must-revalidate' : 'public, max-age=300');
+    headers.set('Cache-Control', page || ext === 'md' ? 'public, max-age=0, must-revalidate, no-transform' : 'public, max-age=300');
     if (page) {
       headers.append('Vary', 'Accept');
       headers.set('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'");

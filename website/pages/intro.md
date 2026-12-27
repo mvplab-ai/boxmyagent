@@ -1,6 +1,6 @@
 # Self-hosted AI agent sandboxes
 
-BoxMyAgent gives each AI agent an isolated Linux workspace on your own hardware. Run code, collect test reports, and branch a running process to try different inputs. The command-line tool and SDKs use the name `boxmyagent`.
+BoxMyAgent lets you run agent code in Linux workspaces you control. Install a Mac or Linux client, connect to a controller and recover a test report.
 
 ## First time here?
 
@@ -9,6 +9,19 @@ For a real run, [download the macOS or Linux alpha](https://github.com/mvplab-ai
 [Try the cart](start-here.md) in your browser. Change the shipping fee and predict which test fails. Then [watch the run](demos.md) or follow the [quickstart](quickstart.md) in a disposable workspace. You can complete the browser exercise without a server, API key or model.
 
 Use the [diagrams](diagrams.md) to trace the files. If a command surprises you, [match the first error](first-error.md) before retrying. The [practice exercises](practice.md) include answers you can check yourself.
+
+## Do I need a Linux server?
+
+You need Linux to run a sandbox. A macOS or Linux client can connect to an existing controller over a private connection. The CLI and SDKs use the name `boxmyagent`. The client installer puts `boxmyagent` and `boxmyagent-mcp` in your user account. It starts no server.
+
+| What you have | Where the code runs | How to start |
+| --- | --- | --- |
+| A browser | The shipping example runs only in the page | [Try the cart](start-here.md) without a service or project key. |
+| A Mac and a project on a remote host | The project's Linux host | [Connect your client](install.md#connect-to-a-private-controller). No local VM is needed. |
+| A Mac and no controller | Your prepared Podman Linux VM | [Try the demo](install.md#run-the-bundled-demo) with trusted code. |
+| A Linux machine or cloud VM | Your own Linux host | [Choose development or a persistent service](self-host.md#choose-a-linux-setup). |
+
+BoxMyAgent is free to self-host. You supply compute, storage and any model you choose to use. The cart tests need no AI model. Cloud infrastructure costs depend on your provider.
 
 ## Choose a path
 
@@ -48,6 +61,8 @@ boxmyagent artifacts run_ID --out ./test-results
 cat ./test-results/reports/tests.xml
 ```
 
+The original XML should show `tests="2"` and `failures="1"`. A failed test can still have a saved report and a removed workspace. Check these outcomes separately in [the quickstart](quickstart.md#recover-the-report).
+
 ## Choose a runtime
 
 | Runtime | Good for | Fork support |
@@ -57,7 +72,7 @@ cat ./test-results/reports/tests.xml
 | Firecracker | Offline processes on x86-64 Linux with KVM | Files and opt-in live forks |
 | Kubernetes | Project namespaces with qualified persistent storage | Files |
 
-Use `boxmyagent backends` to inspect the controller you are actually using. The local development runtime shares the host kernel. Read the [security model](security.md) before deciding which code to admit.
+Use `boxmyagent backends` to inspect the controller you are actually using. The local development runtime shares the Linux kernel and provides no hard per-job CPU or disk quotas. A passing demo does not qualify a host for unfamiliar code. Read the [security model](security.md) before deciding which code to admit.
 
 ## Fork a running process
 

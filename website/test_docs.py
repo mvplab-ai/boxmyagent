@@ -228,6 +228,63 @@ class Site(unittest.TestCase):
                 self.assertTrue((root / "home.js").is_file())
                 self.assertTrue((root / "home.css").is_file())
 
+    def test_discovery(self):
+        origin = "https://boxmyagent.com"
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            build.generate(root, origin)
+            self.assertIn("boxmyagent", (root / "AGENTS.md").read_text().lower())
+            self.assertIn(origin + "/openapi.json", (root / ".well-known/api-catalog").read_text())
+            self.assertTrue((root / "share.png").is_file())
+            pages = json.loads((root / "docs.json").read_text())
+            titles = set()
+            descriptions = set()
+            ids = {}
+            for page in pages:
+                path = urlsplit(page["url"]).path.lstrip("/")
+                text = (root / path / "index.html").read_text()
+                reader = Reader(text)
+                ids[path] = reader.ids
+                title = re.search("<title>(.*?)</title>", text)[1]
+                self.assertNotIn(title, titles)
+                titles.add(title)
+                self.assertNotIn(reader.meta["description"], descriptions)
+                descriptions.add(reader.meta["description"])
+                self.assertIn(f'property="og:image" content="{origin}/share.png"', text)
+                self.assertIn('name="twitter:card" content="summary_large_image"', text)
+                self.assertIn(f'type="text/markdown" href="{page["markdown"]}"', text)
+                ld = json.loads(re.search(r'application/ld\+json">(.*?)</script>', text)[1])
+                if not path:
+                    self.assertEqual(ld["publisher"]["name"], "MVPLAB AI")
+                    self.assertIn("boxmyagent", ld["mainEntity"]["codeRepository"])
+                else:
+                    self.assertEqual(ld["mainEntityOfPage"], page["url"])
+            search = json.loads((root / "search.js").read_text().split("=", 1)[1].strip().rstrip(";"))
+            for _, _, _, url, _ in search:
+                path, _, fragment = url.partition("#")
+                self.assertIn(path, ids)
+                if fragment:
+                    self.assertIn(fragment, ids[path], url)
+
+    def test_verification_files_are_scoped(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            destination = directory / "site"
+            destination.mkdir()
+            proofs = directory / "proofs"
+            proofs.mkdir()
+            key = "a" * 32
+            (proofs / (key + ".txt")).write_text(key)
+            filename = "google0123456789abcdef.html"
+            (proofs / filename).write_text("google-site-verification: " + filename)
+            build.discovery.verify_ownership(proofs, destination)
+            self.assertEqual((destination / (key + ".txt")).read_text(), key)
+            self.assertTrue((destination / filename).is_file())
+            (proofs / "bad.txt").write_text("unrelated")
+            with self.assertRaises(ValueError):
+                build.discovery.verify_ownership(proofs, destination)
+            self.assertFalse((destination / "bad.txt").exists())
+
     def test_private_preview(self):
         self.check_build("")
 

@@ -2,6 +2,10 @@
 
 Use [the installer](../website/pages/install.md) to run the software. This page is for maintainers who produce release assets from source.
 
+## Automated checks and release drafts
+
+[GitHub Actions](../scripts/ci/README.md) runs the checks for pushes and pull requests. Use the manual release workflow to rehearse the build without publishing. A new upstream version tag stages the verified Linux installers, helper, checksums and offline documentation in a draft for maintainer review. Optional Mac signing uses an independent local step. Apple credentials do not belong on the Linux builder.
+
 ## Inputs and boundaries
 
 Use a clean checkout of the exact candidate commit on a Linux builder. The builder needs Git, Go 1.26.12, Python 3.12 or later, binutils, and the GNU C toolchains and glibc development files for arm64 and amd64. The default compiler names are `aarch64-linux-gnu-gcc` and `x86_64-linux-gnu-gcc`. Override them with `--arm64-cc` and `--amd64-cc` if necessary. Prepare the module cache from `go.sum`, then build with network access disabled.

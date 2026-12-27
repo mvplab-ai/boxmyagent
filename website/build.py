@@ -10,6 +10,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from xml.sax.saxutils import escape as xml
 
+import discovery
 import media
 from contract import TOPICS, reference
 
@@ -407,35 +408,16 @@ def document(slug, page, home, origin, raw):
     top = f'<a class="identity" href="{home}index.html">{logo()}<span>{NAME}</span></a>'
     sections = "".join(f'<a href="#{a}">{E(t.strip("`"))}</a>' for a, t in toc)
     meta = '<meta name="robots" content="noindex,nofollow,noarchive">'
+    summary = discovery.description(summary)
+    seo_title = discovery.page_title(slug, title) + " | " + NAME
+    alternate = "index.md"
     if origin:
-        canonical = origin + "/" + route(slug)
-        ld = {
-            "@context": "https://schema.org",
-            "@type": "WebSite" if landing else "TechArticle",
-            "headline": title,
-            "description": summary,
-            "url": canonical,
-            "inLanguage": "en",
-            "isPartOf": {"@type": "WebSite", "name": NAME, "url": origin + "/"},
-        }
-        if landing:
-            ld.pop("isPartOf")
-            ld["name"] = NAME
-        meta = f'<link rel="canonical" href="{E(canonical)}"><meta property="og:url" content="{E(canonical)}">'
-        meta += (
-            '<script type="application/ld+json">'
-            + json.dumps(ld).replace("<", r"\u003c")
-            + "</script>"
-        )
+        alternate = origin + "/" + route(slug) + "index.md"
+        meta = discovery.public_tags(origin, route(slug), seo_title, summary, category)
     search = f'<button class="search" aria-label="Search docs">{icon("search")}<span>Search docs</span><kbd>⌘ K</kbd></button>'
     copy = f'''<div class="tools"><button class="pagecopy">{icon("copy")}Copy page</button>
         <details class="options"><summary aria-label="More page formats">{icon("down")}</summary>
         <div><a href="index.md">View Markdown</a><a href="{home}llms.txt">Agent index</a><a href="{home}openapi.json">OpenAPI JSON</a></div></details></div>'''
-    seo_title = (
-        ("Self-hosted AI agent sandboxes" if landing else "Documentation" if slug == "intro" else title)
-        + " | "
-        + NAME
-    )
     extras = ""
     if landing:
         content = re.sub(
@@ -467,7 +449,7 @@ def document(slug, page, home, origin, raw):
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(seo_title)}</title><meta name="description" content="{E(summary[:170])}">
 {meta}<meta property="og:title" content="{E(seo_title)}"><meta property="og:description" content="{E(summary[:170])}">
-<link rel="alternate" type="text/markdown" href="index.md"><link rel="icon" href="{home}mark.svg" type="image/svg+xml">
+<link rel="alternate" type="text/markdown" href="{alternate}"><link rel="icon" href="{home}mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{home}docs.css"><script defer src="{home}search.js"></script><script defer src="{home}docs.js"></script><script defer src="{home}terminal.js"></script>
 {extras}</head>
 <body class="{'landing' if landing else 'reader'}" data-home="{home}">
@@ -524,6 +506,16 @@ def generate(destination, origin=""):
         "Use an authorized controller. Check capabilities before selecting a runtime. Treat uncertain command outcomes as requiring verification.",
         "",
     ]
+    if origin:
+        index.extend([
+            "## Start here", "",
+            f"- [Agent guide]({prefix}AGENTS.md)",
+            f"- [Self-hosted source and releases]({discovery.REPO})",
+            f"- [API catalog]({prefix}.well-known/api-catalog)",
+            "",
+            "This site documents the software. Send credentials and workloads only to your own controller.",
+            "",
+        ])
     full = ["# " + NAME, ""]
     last = None
     for slug, (section, label, _) in LABELS.items():
@@ -564,6 +556,15 @@ def generate(destination, origin=""):
             }
         )
         for anchor, name, words in sections:
+            if slug == "home" and anchor:
+                # The landing page has interactive sections in place of Markdown headings.
+                anchor = {
+                    "where-does-my-code-run": "overview",
+                    "install-the-cli": "install",
+                    "try-the-prebuilt-demo": "watch",
+                    "compare-two-runs": "comparison",
+                    "choose-a-workflow": "explore",
+                }.get(anchor, "")
             search.append(
                 [
                     label,
@@ -595,6 +596,8 @@ def generate(destination, origin=""):
     )
     sitemap = destination / "sitemap.xml"
     if origin:
+        discovery.write_files(destination, origin)
+        shutil.copyfile(ROOT / "share.png", destination / "share.png")
         urls = "".join(f"<url><loc>{xml(row['url'])}</loc></url>\n" for row in manifest)
         sitemap.write_text(
             '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -618,5 +621,11 @@ if __name__ == "__main__":
         default="",
         help="Optional HTTPS origin for a local production build. No upload.",
     )
+    ap.add_argument("--proofs", type=Path, help="Directory of public Google and IndexNow challenges")
     args = ap.parse_args()
-    generate(PROJECT / "bin" / ("web-export" if args.origin else "docs"), args.origin)
+    if args.proofs and args.origin != "https://boxmyagent.com":
+        ap.error("Verification challenges belong only on the canonical host")
+    output = PROJECT / "bin" / ("web-export" if args.origin else "docs")
+    generate(output, args.origin)
+    if args.proofs:
+        discovery.verify_ownership(args.proofs, output)

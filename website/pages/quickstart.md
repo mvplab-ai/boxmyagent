@@ -149,6 +149,8 @@ Look for `tests="2"` and `failures="0"`. Try [comparing two proposed fixes](comp
 
 ## Finish or continue
 
+Before removing the temporary directory, copy both reports outside it. On a cloud VM, download the reports to your own computer before deleting the VM. The automatic `--demo` command verifies both files and discards them. Use the manual run above when you need to keep them.
+
 For short exercises with answers, start with [Practice](practice.md). To keep using the current service, return to the kit or checkout root with `cd "$CART_ROOT"`. Try [your first Python run](first-python.md), [your first TypeScript run](first-typescript.md) or a [named workspace](workspaces.md). See the [CLI guide](cli.md) and [SDKs](sdk.md) for more options.
 
 If cleanup is pending or the command outcome is unknown, follow [Troubleshooting](troubleshooting.md) before starting new work. When you are finished, use the cleanup instructions for your setup only.

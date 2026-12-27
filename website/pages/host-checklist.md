@@ -1,12 +1,20 @@
 # Accept a self-hosted machine
 
-Use this checklist to decide whether a specific host can accept the intended workload. Record the build, runtime, image, storage identity and test results together. A passing development demo applies only to that setup.
+Check a Linux host or cloud VM before running agent code. Verify isolation, disk limits, private access and recovery against the exact workload you plan to run.
+
+## What should I check before choosing a VM?
+
+For a Mac or Linux laptop that only connects to an existing controller, follow [client installation](install.md#one-line-install) and [verify private access](install.md#connect-to-a-private-controller). The host checks below apply where the Linux workload runs. On a Mac using the local demo, that machine is the Podman VM.
+
+For a cloud trial, confirm that the provider allows the required Linux features. A standard Linux guest with the [development prerequisites](self-host.md#local-development) can run the trusted cart without nested virtualization. For gVisor, check Docker resource controls and the [separate disk layout](self-host.md#plan-a-dedicated-https-service). Firecracker needs access to KVM on x86-64 Linux.
+
+Record the build, runtime, image, storage identity and test results together. A passing development demo applies only to that setup. Use the systemd and filesystem checks below for the supplied single-host service. Follow the linked runtime guides for other configurations.
 
 ## Choose the least complicated runtime that fits
 
 | Your requirement | Candidate | Stop if |
 | --- | --- | --- |
-| Trusted local editing and tests | Linux namespaces or the disposable Mac development VM | The job needs an independent kernel boundary, hard per-job quotas or outbound policy. |
+| Trusted local editing and tests | Linux namespaces on a host or inside a Mac Podman VM | The job needs an independent kernel boundary, hard per-job quotas or outbound policy. |
 | One private offline workspace | [Single-host gVisor service](self-host.md) | Docker cannot enforce resource limits, the workspace disk is unbounded or the reviewed runtime is missing. |
 | A running interpreter must branch | [Firecracker](firecracker.md) on dedicated x86-64 KVM | Either side lacks live-fork support, the kernel lacks required features or the original workload contains secrets that cannot be copied. |
 | CUDA execution | [Qualified NVIDIA host](gpu.md) | The driver, device isolation, exact image or compute witness fails. |
@@ -19,7 +27,15 @@ Check all requirements together. If a host cannot enforce a required capability,
 
 ## Gate 1 — identify the exact build
 
-Use a reviewed source tree and a trusted Go module cache. First build the Linux controller as described in [self-hosting](self-host.md). Run the following before deployment. The installer tests use a temporary staging root and leave the running system untouched.
+For an [unpacked Linux kit](install.md#unpack-the-sample-and-sdks), record the verified release, CPU architecture and controller version. From the kit root, check the host and binary as an ordinary user. The packaged Linux controller requires glibc 2.34 or later. The client tools have no glibc requirement.
+
+```sh
+uname -sm
+getconf GNU_LIBC_VERSION
+bin/boxmyagentd --version
+```
+
+For the source checks, use a reviewed source tree and a trusted Go module cache. First build the Linux controller as described in [self-hosting](self-host.md). Run the following before deployment. The installer tests use a temporary staging root and leave the running system untouched.
 
 ```sh
 go mod verify
@@ -75,7 +91,7 @@ boxmyagent --json list
 
 Compare the project, principal, scopes and expiry against the approved grant. Check the exact backend's capabilities and installed image alias. Test a second, unrelated workspace and a revoked key with the [access-control exercise](access-control.md). Keep the listener private even when TLS succeeds.
 
-Confirm the baseline sandbox starts offline. If a task needs the network, qualify the proxy and firewall separately using [network policy](network-policy.md). Verify direct DNS and outbound traffic remain blocked outside the approved path.
+For a cloud VM, verify that the API port is closed to public ingress and that guests cannot reach instance metadata or service credentials. Confirm the baseline sandbox starts offline. If a task needs the network, qualify the proxy and firewall separately using [network policy](network-policy.md). Verify direct DNS and outbound traffic remain blocked outside the approved path.
 
 If a revoked key still works, a client accepts the wrong issuer or a guest can bypass its network policy, isolate the machine and preserve the audit records. Review the [component boundaries](architecture.md) before repeating the test.
 

@@ -30,6 +30,7 @@ test('offers the correct format with explicit preference and real errors', async
     const response = await get('/', {Accept:accept});
     assert.equal(await response.text(),'/index.html');
     assert.match(response.headers.get('link'),/index.md>; rel="alternate"/);
+    assert.match(response.headers.get('cache-control'),/no-transform/);
     assert.match(response.headers.get('content-security-policy'),/frame-ancestors 'none'/);
   }
   assert.equal((await get('/missing/')).status,404);
