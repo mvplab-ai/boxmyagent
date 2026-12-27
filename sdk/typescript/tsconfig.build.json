@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "outDir": "dist",
+    "declaration": true,
+    "noEmit": false,
+    "noEmitOnError": true,
+    "allowImportingTsExtensions": false
+  },
+  "include": ["boxmyagent.ts"]
+}

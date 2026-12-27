@@ -22,11 +22,40 @@ jobs:
   checks:
     uses: ./.github/workflows/ci.yml
 
+  versions:
+    runs-on: ubuntu-24.04
+    outputs:
+      semver: ${{ steps.read.outputs.semver }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: read
+        env:
+          TAG: ${{ inputs.version || github.ref_name }}
+        run: |
+          version=$(jq -er '.version' sdk/typescript/package.json)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-(alpha|beta|rc)\.[0-9]+)?$ ]]
+          test "$TAG" = "v$version" || { test "$GITHUB_EVENT_NAME" = workflow_dispatch && test "$TAG" = v0.0.0-dry-run; }
+          echo "semver=$version" >> "$GITHUB_OUTPUT"
+
+  guest-checks:
+    needs: versions
+    if: github.event_name == 'workflow_dispatch'
+    uses: ./.github/workflows/guest-image.yml
+    permissions:
+      contents: read
+      packages: write
+    with:
+      version: ${{ needs.versions.outputs.semver }}
+      publish: false
+
   build:
+    needs: versions
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
-      VERSION: ${{ inputs.version || github.ref_name }}
+      VERSION: v${{ needs.versions.outputs.semver }}
       GOTOOLCHAIN: local
     outputs:
       artifact: ${{ steps.stage.outputs.artifact-id }}
@@ -42,6 +71,10 @@ jobs:
         with:
           go-version-file: go.mod
           cache: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
       - name: Prepare the ephemeral Linux cross compiler and userspace emulator
         run: |
           sudo apt-get update
@@ -58,6 +91,8 @@ jobs:
             --output "$RUNNER_TEMP/release" --version "$VERSION" --commit "$GITHUB_SHA"
           cd "$RUNNER_TEMP/release"
           sha256sum --strict --check SHA256SUMS
+      - name: Build and install both SDK packages in clean environments
+        run: bash scripts/ci/stage_sdks.sh "$VERSION" "$RUNNER_TEMP/release"
       - name: Verify the native Linux demo and read-only Python cache
         run: |
           installer="$RUNNER_TEMP/release/boxmyagent-install-linux-amd64"
@@ -88,6 +123,9 @@ jobs:
             ${{ runner.temp }}/release/boxmyagent-install-linux-arm64
             ${{ runner.temp }}/release/boxmyagent-docs.zip
             ${{ runner.temp }}/release/install.sh
+            ${{ runner.temp }}/release/*.whl
+            ${{ runner.temp }}/release/*.tar.gz
+            ${{ runner.temp }}/release/*.tgz
             ${{ runner.temp }}/release/SHA256SUMS
           if-no-files-found: error
           compression-level: 0
@@ -125,7 +163,9 @@ jobs:
             ref=$(gh api "$repo/git/tags/${ref#tag }" --jq '.object | .type + " " + .sha')
           fi
           test "$ref" = "commit $GITHUB_SHA"
-          assets=(boxmyagent-docs.zip boxmyagent-install-linux-amd64 boxmyagent-install-linux-arm64 install.sh)
+          assets=(boxmyagent-*.whl boxmyagent-*.tar.gz boxmyagent-*.tgz boxmyagent-docs.zip boxmyagent-install-linux-amd64 boxmyagent-install-linux-arm64 install.sh)
+          test "${#assets[@]}" -eq 7
+          test -f "boxmyagent-${tag#v}.tgz"
           sha256sum "${assets[@]}" | cmp - SHA256SUMS
           flags=()
           if [[ "$tag" == *-* ]]; then flags+=(--prerelease); fi

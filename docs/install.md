@@ -10,7 +10,18 @@ Run `boxmyagent --version` to check the install. The tools live in `~/.local/bin
 
 For custom paths, verification, upgrades and manual downloads, see [installation options](../website/pages/install.md). If you’re reading this file in the extracted kit, open the [online guide](https://boxmyagent.com/docs/install/).
 
-### Build from source
+## Application SDKs
+
+If you only need the CLI or MCP adapter, skip this section. The [unpacked kit](https://boxmyagent.com/docs/install/#unpack-the-sample-and-sdks) contains both SDKs for use without a package registry. For application dependencies, choose one client.
+
+| Application | Install command | Import |
+| --- | --- | --- |
+| Python 3.10+ in a virtual environment | `python3 -m pip install boxmyagent==0.1.0a6` | `from boxmyagent import Client` |
+| Node.js 22.18+ with ES modules | `npm install boxmyagent@0.1.0-alpha.6 --save-exact` | `import { Client } from 'boxmyagent'` |
+
+The SDKs connect to your own controller. Set `BOXMYAGENT_URL` and supply `BOXMYAGENT_API_KEY` through a secret manager. Install the CLI separately for local checkout uploads and artifact downloads. See the [import checks and examples](https://boxmyagent.com/docs/install/#install-an-sdk).
+
+## Build the client from source
 
 Contributors can build as an ordinary user on the client machine. Use Go 1.26.12 or later, Make and Python 3.10 or later. The Python installer copies the local build and downloads nothing. To exercise the full client demo with a prepared Podman development VM, run `make demo` from the repository root.
 
@@ -44,13 +55,16 @@ sudo python3 -I -B scripts/install.py server
 
 The installer creates the non-login system account `boxmyagentd`, private state and configuration directories and a systemd unit. It never initializes a database, issues credentials, starts a daemon, or adds Docker privileges. Access to the local Docker socket is equivalent to host administrator access. Only grant it to the trusted service on its dedicated machine after reviewing the host and binary. Never expose it to the guests. The service requires an exclusive UID and primary group. Its only permitted supplementary group is `docker`. Review effective filesystem ACLs before enabling it.
 
-Prepare `API_CERT` and `API_KEY_FILE` as absolute paths to the API server certificate chain and private key. Pin the exact reviewed local image ID. On a dedicated host using the Docker group, run the following once.
+Prepare `API_CERT` and `API_KEY_FILE` as absolute paths to the API server certificate chain and private key. [Pull the reviewed Python guest or build your own](https://boxmyagent.com/docs/self-host/#build-and-qualify-a-guest-image). The guest image supplies the sandbox’s tools. The controller runs on the Linux host. Qualify the image on the target runtime and keep `IMAGE_ID` set to its exact local ID.
+
+On a dedicated host using the Docker group, run the following once.
 
 ```sh
 set -eu
 umask 077
 sudo usermod -aG docker boxmyagentd
-image_id=$(sudo docker image inspect --format '{{.Id}}' boxmyagent-python:review)
+image_id=$(sudo docker image inspect --format '{{.Id}}' "$IMAGE_ID")
+test "$image_id" = "$IMAGE_ID"
 sudo install -o root -g boxmyagentd -m 0640 "$API_CERT" /etc/boxmyagentd/tls.pem
 sudo install -o root -g boxmyagentd -m 0640 "$API_KEY_FILE" /etc/boxmyagentd/tls.key
 printf '{"python-tests":"%s"}\n' "$image_id" |

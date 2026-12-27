@@ -4,6 +4,8 @@ Run code in disposable Linux sandboxes on your own hardware. Give two coding age
 
 [Website](https://boxmyagent.com/) · [Documentation](https://boxmyagent.com/docs/) · [Roadmap](ROADMAP.md) · [Good first issues](https://github.com/mvplab-ai/boxmyagent/labels/good%20first%20issue) · [Self-host on Linux](https://boxmyagent.com/docs/self-host/) · [Agent index](https://boxmyagent.com/llms.txt) · [OpenAPI JSON](https://boxmyagent.com/openapi.json)
 
+[![PyPI](https://img.shields.io/pypi/v/boxmyagent?include_prereleases&label=PyPI)](https://pypi.org/project/boxmyagent/) [![npm](https://img.shields.io/npm/v/boxmyagent/alpha?label=npm)](https://www.npmjs.com/package/boxmyagent) [![GitHub Packages](https://img.shields.io/badge/GHCR-Python_guest-2256c9)](https://github.com/orgs/mvplab-ai/packages/container/package/boxmyagent-python)
+
 ## BoxMyAgent or Boxfork?
 
 - **Choose BoxMyAgent** to [test two agent fixes](website/pages/compare-runs.md), disconnect and recover each report by run ID. Keep the controller running separately.
@@ -21,7 +23,28 @@ macOS and Linux · ARM64 and x86-64 · No account, compiler or `sudo`.
 
 Run `boxmyagent --version`. If your shell can’t find it, run `export PATH="$HOME/.local/bin:$PATH"`. The installer puts the CLI and MCP adapter in `~/.local/bin`. [Review the script](scripts/install.sh) or [verify a download yourself](website/pages/install.md#download-and-verify-the-installer).
 
-[Linux alpha.5](https://github.com/mvplab-ai/boxmyagent/releases/tag/v0.1.0-alpha.5) · [Mac alpha.2](https://github.com/mvplab-ai/boxmyagent/releases/tag/v0.1.0-alpha.2) · [Connect a controller](website/pages/install.md#connect-to-a-private-controller) · [Repository guides](docs/README.md) · [Diagrams](website/pages/diagrams.md) · [Developer wiki](wiki/Home.md)
+[Linux alpha.6](https://github.com/mvplab-ai/boxmyagent/releases/tag/v0.1.0-alpha.6) · [Mac alpha.2](https://github.com/mvplab-ai/boxmyagent/releases/tag/v0.1.0-alpha.2) · [Connect a controller](website/pages/install.md#connect-to-a-private-controller) · [Repository guides](docs/README.md) · [Diagrams](website/pages/diagrams.md) · [Developer wiki](wiki/Home.md)
+
+## Install an SDK
+
+Choose the client for your application. Both SDKs talk to a [Linux controller you operate](website/pages/self-host.md). Set `BOXMYAGENT_URL` and `BOXMYAGENT_API_KEY` in the client environment. Direct API calls work without a local CLI. Checkout submission and report downloads use the matching CLI on your PATH.
+
+| Client | Install alpha.6 | First example |
+| --- | --- | --- |
+| [Python 3.10+ on PyPI](https://pypi.org/project/boxmyagent/) | `python3 -m pip install boxmyagent==0.1.0a6` | [Python client and RL](website/pages/first-python.md) |
+| [Node.js 22.18+ on npm](https://www.npmjs.com/package/boxmyagent) | `npm install boxmyagent@0.1.0-alpha.6` | [JavaScript and TypeScript](website/pages/first-typescript.md) |
+
+For offline installs, download the verified wheel or npm tarball from [GitHub Releases](https://github.com/mvplab-ai/boxmyagent/releases/tag/v0.1.0-alpha.6). The [unpacked kit](website/pages/install.md#unpack-the-sample-and-sdks) still includes SDK source.
+
+### Python sandbox image
+
+On a prepared Linux host, pull the non-root Python guest for AMD64 or ARM64.
+
+```sh
+docker pull ghcr.io/mvplab-ai/boxmyagent-python:0.1.0-alpha.6
+```
+
+The [GitHub package](https://github.com/orgs/mvplab-ai/packages/container/package/boxmyagent-python) runs tests inside a sandbox. It needs a controller. [Verify and approve the image ID](website/pages/self-host.md#use-the-github-packages-image) before using it on a host.
 
 ## Try it without installing
 

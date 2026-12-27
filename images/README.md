@@ -16,6 +16,24 @@ timeout 30 python3 images/check-guest.py /tmp/boxmyagent-guest
 
 The first test exercises direct argv, files, streams, exit 125, a PTY, cancellation, a busy writer and death of the process owning that writer. The second boots the guest as namespace PID 1 and verifies control descriptor isolation, rejection of a repeated command, detached child cleanup and separate framed output.
 
+## Prebuilt Python test guest
+
+The [GitHub package](https://github.com/orgs/mvplab-ai/packages/container/package/boxmyagent-python) supplies a Linux guest for a BoxMyAgent controller. It contains the non-root guest entrypoint, Debian 13, system Python, pytest, pip and Git. The controller supplies the workspace and the private command channel. Installing the CLI alone requires no container image.
+
+From the matching release checkout, pull the image for the host and check the release identity and a real offline command.
+
+```sh
+version=0.1.0-alpha.6
+image="ghcr.io/mvplab-ai/boxmyagent-python:$version"
+docker pull "$image"
+python3 -I -B images/check-image.py "$image" "$version" "$(git rev-parse "v$version^{commit}")"
+docker image inspect --format '{{.Id}}' "$image"
+```
+
+The image check verifies the source and revision labels, launches the guest as PID 1 with no network, a read-only root and fresh temporary storage, and sends a pytest job through its command channel. For Podman, use `podman pull`, `ENGINE=podman` for the check and `podman image inspect`. Record the reviewed image ID in the controller's allowlist only after host qualification. The `alpha` tag moves with new prereleases. Use an exact reviewed image ID or digest in service configuration.
+
+The [guest workflow](../.github/workflows/guest-image.yml) tests both Linux architectures natively. It pins the Debian base by manifest digest and [the public CA bundle](https://curl.se/docs/caextract.html) by date and checksum. Review and refresh both together when needed. Signed package indexes and packages come from Debian at build time, so a rebuild can have a different digest. The publication job checks the matching public release before uploading to GHCR. After the first publication, verify the package visibility and pull from a clean, signed-out client. A successful guest check does not qualify a host for gVisor, GPU, network or storage isolation.
+
 ## Reviewed images
 
 Build on a trusted host for the **target architecture**. Supply a locally cached reviewed digest for Debian 12 or 13, or Ubuntu 24.04 on amd64 or arm64. The build uses a fresh context with the guest binary, reviewed build files and a public CA bundle. It replaces distribution sources with signed HTTPS repositories and fails if indexes or package installation fail. No registry push is performed. Rebuild before indexes expire. Record the base digest, actual final image ID, package versions and release results for each run.

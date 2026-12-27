@@ -20,6 +20,8 @@ curl -fsSL https://get.boxmyagent.com | sh
 
 Check the client with `boxmyagent --version`. The default install adds the CLI and MCP adapter under `~/.local/bin`. To run code, [connect to a private controller](install.md#connect-to-a-private-controller) or [set up a Linux host](self-host.md). A Mac connecting to a remote controller needs no local VM.
 
+For an application, [choose a Python or TypeScript SDK](install.md#install-an-sdk). You can also [unpack both clients](install.md#unpack-the-sample-and-sdks) without using a package registry. Operators can [review and qualify the Python guest image](self-host.md#build-and-qualify-a-guest-image) separately.
+
 ## Try the prebuilt demo
 
 The [macOS or Linux installer](install.md) has a one-time `--demo` option. It starts a temporary controller, runs the trusted shopping cart tests, checks the failure report, fixes the copy and runs the tests again. It removes the temporary reports and keys at the end.

@@ -36,6 +36,7 @@ Components: $components
 Signed-By: $archive
 SOURCES
 cat > /etc/apt/apt.conf.d/99-boxmyagent <<'CONF'
+Acquire::https::CaInfo "/etc/ssl/certs/ca-certificates.crt";
 Acquire::https::Verify-Peer "true";
 Acquire::https::Verify-Host "true";
 Acquire::https::AllowRedirect "false";

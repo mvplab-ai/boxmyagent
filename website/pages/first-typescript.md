@@ -16,7 +16,7 @@ umask 077
 
 ## Patch a copy and submit it
 
-Save this as `verify-cart.mts` at the repository root. The `.mts` extension selects ES module loading so Node can use top-level `await`. All imports are Node built-ins or the checked-out client.
+Save this as `verify-cart.mts` at the kit or repository root. The `.mts` extension selects ES module loading so Node can use top-level `await`. This example uses the bundled client. If you [installed the npm package](install.md#typescript-from-npm) in your project, replace the final import with `import { Client } from 'boxmyagent';` and keep the same `examples/first-run` directory in your working directory.
 
 ```ts
 import assert from 'node:assert/strict';

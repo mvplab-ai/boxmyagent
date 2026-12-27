@@ -1,0 +1,143 @@
+name: Python guest image
+on:
+  workflow_call:
+    inputs:
+      version:
+        description: Package version without the leading v
+        required: true
+        type: string
+      publish:
+        description: Push the tested guest for an existing public release
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+env:
+  IMAGE: ghcr.io/mvplab-ai/boxmyagent-python
+  VERSION: ${{ inputs.version }}
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    env:
+      ARCH: ${{ matrix.arch }}
+      BASE: docker.io/library/debian@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Verify build inputs and pull the reviewed base for this runner
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[a-z0-9]+([.-][a-z0-9]+)*)?$ ]]
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(go env GOARCH)" = "$ARCH"
+          go mod download
+          go mod verify
+          docker pull --platform "linux/$ARCH" "$BASE"
+          # Use the reviewed Mozilla bundle, never the runner's local trust store.
+          curl -qfsS --proto '=https' --retry 3 https://curl.se/ca/cacert-2026-12-03.pem -o "$RUNNER_TEMP/ca.pem"
+          echo "e356a5219f234da64b8589947e3a6f1ed9fc0906358c8d354d804bf3c0ff2f12  $RUNNER_TEMP/ca.pem" | sha256sum -c -
+      - name: Test the exact non-root guest with networking off
+        run: |
+          set -euo pipefail
+          IMAGE_VERSION="$VERSION" IMAGE_REVISION="$GITHUB_SHA" images/build.sh "$BASE" "guest:$ARCH" "$RUNNER_TEMP/ca.pem"
+          test "$(docker image inspect --format '{{.Architecture}}' "guest:$ARCH")" = "$ARCH"
+          python3 -I -B images/check-image.py "guest:$ARCH" "$VERSION" "$GITHUB_SHA"
+      - name: Save only the tested image
+        if: inputs.publish
+        run: docker image save "guest:$ARCH" -o "$RUNNER_TEMP/guest.tar"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: inputs.publish
+        with:
+          name: python-guest-${{ matrix.arch }}
+          path: ${{ runner.temp }}/guest.tar
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: true
+
+  publish:
+    if: inputs.publish && github.repository == 'mvplab-ai/boxmyagent' && github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    concurrency:
+      group: publish-python-guest
+      cancel-in-progress: false
+    steps:
+      # Do not check out the source or run the image in the write-capable job.
+      - name: Bind the package to the published release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = "refs/tags/v$VERSION"
+          test "$(gh api "repos/$GITHUB_REPOSITORY" --jq '.private')" = false
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/v$VERSION" --jq '.sha')" = "$GITHUB_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/v$VERSION" --jq '.draft')" = false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: python-guest-*
+          path: ${{ runner.temp }}/tested
+          digest-mismatch: error
+      - name: Publish one release index for both Linux platforms
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          trap 'docker logout ghcr.io' EXIT
+          target="$IMAGE:$VERSION"
+          verify_image() {
+            test "$(docker image inspect "$1" --format '{{.Architecture}}')" = "$2"
+            test "$(docker image inspect "$1" --format '{{index .Config.Labels "org.opencontainers.image.source"}}')" = "https://github.com/$GITHUB_REPOSITORY"
+            test "$(docker image inspect "$1" --format '{{index .Config.Labels "org.opencontainers.image.revision"}}')" = "$GITHUB_SHA"
+            test "$(docker image inspect "$1" --format '{{index .Config.Labels "org.opencontainers.image.version"}}')" = "$VERSION"
+          }
+          verify_index() {
+            jq -e '([.manifests[].platform | .os + "/" + .architecture] | sort) == ["linux/amd64","linux/arm64"]' "$RUNNER_TEMP/index.json"
+            for arch in amd64 arm64; do
+              digest=$(jq -er --arg arch "$arch" '.manifests[] | select(.platform.architecture == $arch) | .digest' "$RUNNER_TEMP/index.json")
+              [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+              docker pull --platform "linux/$arch" "$IMAGE@$digest"
+              verify_image "$IMAGE@$digest" "$arch"
+            done
+          }
+          if docker buildx imagetools inspect --raw "$target" > "$RUNNER_TEMP/index.json" 2> "$RUNNER_TEMP/lookup.log"; then
+            verify_index
+            echo "Already published $target for $GITHUB_SHA"
+            exit 0
+          fi
+          grep -Eiq 'not found|manifest unknown|name unknown' "$RUNNER_TEMP/lookup.log" || { cat "$RUNNER_TEMP/lookup.log"; exit 1; }
+          refs=()
+          for arch in amd64 arm64; do
+            docker image load -i "$RUNNER_TEMP/tested/python-guest-$arch/guest.tar"
+            verify_image "guest:$arch" "$arch"
+            ref="$target-$arch"
+            docker tag "guest:$arch" "$ref"
+            docker push --platform "linux/$arch" "$ref"
+            refs+=("$ref")
+          done
+          tags=(-t "$target")
+          if [[ "$VERSION" == *-alpha.* ]]; then tags+=(-t "$IMAGE:alpha"); fi
+          docker buildx imagetools create "${tags[@]}" "${refs[@]}"
+          docker buildx imagetools inspect --raw "$target" > "$RUNNER_TEMP/index.json"
+          verify_index

@@ -8,7 +8,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
 HELPER = ROOT / "scripts/install.sh"
-LINUX = "v0.1.0-alpha.5"
+LINUX = "v0.1.0-alpha.6"
 MAC = "v0.1.0-alpha.2"
 PLATFORMS = [
     ("Darwin", "arm64", "darwin-arm64", MAC),

@@ -4,18 +4,23 @@ Run a local checkout from Python, save its run ID, then retrieve a test report a
 
 ## Set up the client
 
-Use Python 3.10 or newer. The HTTP client uses the standard library. It ships as source in `sdk/python`. Use the matching [CLI](cli.md) for checkout selection, uploads and artifact downloads.
+Use Python 3.10 or newer. The HTTP client uses the standard library. Use the matching [CLI](cli.md) for checkout selection, uploads and artifact downloads.
+
+In an application with an active virtual environment, install the [PyPI client](install.md#python-from-pypi). The same distribution includes `boxmyagent_rl` for [reinforcement learning](rl.md).
+
+```sh
+python3 -m pip install boxmyagent==0.1.0a6
+```
+
+For the [unpacked kit](install.md#unpack-the-sample-and-sdks) or source checkout, skip pip and run `export PYTHONPATH="$PWD/sdk/python"` from its root instead. Avoid combining the two setups in one shell. The remaining examples use the kit or checkout for the cart files.
 
 Start a controller using the [quickstart](quickstart.md). Run these commands from the repository root in a shell where your launcher has set `BOXMYAGENT_URL` and `BOXMYAGENT_API_KEY`. If you used `make local`, change back to the checkout root **inside that new shell** to keep the disposable credentials. Use HTTPS outside loopback. Keep the key out of source files and command arguments.
 
 ```sh
-make cli
-export PATH="$PWD/bin:$PATH"
-export PYTHONPATH="$PWD/sdk/python"
 python3 -B -c 'from boxmyagent import Client; print(Client().request("GET", "/health").ok)'
 ```
 
-Expect `True` on a ready controller. If you already [installed the CLI](install.md), you can skip the build and keep the installed executable on your path. Pass `Client(cli="/absolute/path/to/boxmyagent")` to select a trusted binary explicitly. The client adds `/v1` to API paths.
+Expect `True` on a ready controller. Before running the cart, [install the CLI](install.md) or use `export PATH="$PWD/bin:$PATH"` from the kit root. Pass `Client(cli="/absolute/path/to/boxmyagent")` to select a trusted binary explicitly. The client adds `/v1` to API paths.
 
 ## Submit a checkout and recover its report
 

@@ -90,12 +90,44 @@ The server account has administrative power over the host through Docker. Use it
 
 ## Build and qualify a guest image
 
+The Python guest supplies the program runner and Python tools inside a sandbox. Install `boxmyagentd` separately on the Linux host. Local development with `--backend local` uses the host tools and needs no guest image.
+
+### Use the GitHub Packages image
+
+The [GitHub Container Registry package](https://github.com/mvplab-ai/boxmyagent/pkgs/container/boxmyagent-python) targets Linux amd64 and arm64. Review the alpha.6 manifest and verify its source, revision and architecture before approval. Use Docker with the Buildx plugin to inspect the versioned tag.
+
+```sh
+docker buildx imagetools inspect ghcr.io/mvplab-ai/boxmyagent-python:0.1.0-alpha.6
+```
+
+Set `APPROVED_GUEST_DIGEST` to the reviewed registry digest including its `sha256:` prefix. Pull the approved digest on the target host and record Docker’s local image ID. These identifiers can differ because the registry manifest describes the image and Docker’s ID identifies its local configuration.
+
+```sh
+set -eu
+guest="ghcr.io/mvplab-ai/boxmyagent-python@${APPROVED_GUEST_DIGEST:?set the reviewed guest digest}"
+docker pull "$guest"
+IMAGE_ID=$(docker image inspect --format '{{.Id}}' "$guest")
+docker image inspect --format '{{.Os}}/{{.Architecture}} {{.Id}}' "$IMAGE_ID"
+```
+
+Check the target platform and keep the recorded ID for [qualification](self-host.md#qualify-the-selected-image). If the image is unavailable or your policy requires a local build, use the source recipe below.
+
+### Build from a reviewed base
+
 Set `APPROVED_BASE_DIGEST` to a reviewed, locally cached Debian 12, Debian 13 or Ubuntu 24.04 image reference pinned by repository and SHA-256 digest. Build for the host architecture. The builder installs packages from signed repositories over HTTPS. This build-time access is separate from guest networking.
 
 ```sh
 images/build.sh "$APPROVED_BASE_DIGEST" boxmyagent-python:review /etc/ssl/certs/ca-certificates.crt
 IMAGE_ID=$(docker image inspect --format '{{.Id}}' boxmyagent-python:review)
 printf 'Reviewed image ID %s\n' "$IMAGE_ID"
+```
+
+### Qualify the selected image
+
+From a matching source checkout, compile the runtime test binary. Keep `IMAGE_ID` set to the local ID selected above, whether you pulled the guest or built it yourself.
+
+```sh
+mkdir -p bin
 go test -c -o bin/runtime.test ./internal/runtime
 ```
 
@@ -125,7 +157,7 @@ sudo python3 -I -B scripts/install.py server
 sudo usermod -aG docker boxmyagentd
 ```
 
-Use absolute paths for `API_CERT`, `API_KEY_FILE` and `API_CA`. These refer to the TLS certificate chain, its private key and the trusted issuer bundle. Use the exact `IMAGE_ID` from the successful qualification. The comparison below stops the install if the local tag now refers to a different image.
+Use absolute paths for `API_CERT`, `API_KEY_FILE` and `API_CA`. These refer to the TLS certificate chain, its private key and the trusted issuer bundle. Use the exact `IMAGE_ID` from the successful qualification. Check that the qualified image is still present by ID before installing the allowlist. Do not substitute a movable tag.
 
 ```sh
 set -eu
@@ -133,7 +165,7 @@ etc=/etc/boxmyagentd
 sudo install -o root -g boxmyagentd -m 0640 "$API_CERT" "$etc/tls.pem"
 sudo install -o root -g boxmyagentd -m 0640 "$API_KEY_FILE" "$etc/tls.key"
 sudo install -o root -g boxmyagentd -m 0640 "$API_CA" "$etc/tls-ca.pem"
-test "$(sudo docker image inspect --format '{{.Id}}' boxmyagent-python:review)" = "$IMAGE_ID"
+test "$(sudo docker image inspect --format '{{.Id}}' "$IMAGE_ID")" = "$IMAGE_ID"
 printf '{"python-tests":"%s"}\n' "$IMAGE_ID" |
   sudo install -o root -g boxmyagentd -m 0640 /dev/stdin "$etc/images.json"
 ```

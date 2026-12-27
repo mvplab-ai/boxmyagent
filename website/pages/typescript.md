@@ -2,6 +2,25 @@
 
 Use the Node client to run a checkout asynchronously, download artifacts and control an existing Linux sandbox. The client returns a handle as soon as it has a run ID, so another process can pick up the result.
 
+## Install the Node.js package
+
+Use Node.js 22.18 or later in your application. The [npm build](install.md#typescript-from-npm) exports JavaScript ES modules and includes type declarations. If your TypeScript project explicitly lists `types`, include `node` and install the Node type declarations for your runtime. Check it from a directory where you installed the package.
+
+```sh
+npm install boxmyagent@0.1.0-alpha.6 --save-exact
+```
+
+For a health check, set `BOXMYAGENT_URL` and `BOXMYAGENT_API_KEY` in the client environment. Use HTTPS outside loopback. Save this as `health.mjs` and run `node health.mjs`.
+
+```js
+import { Client } from 'boxmyagent';
+
+const health = await new Client().request('GET', '/health');
+console.log(health.project, health.ok);
+```
+
+For the examples below, use the same package import in place of the relative `.ts` import if you installed with npm. Submitting a local checkout or downloading artifacts also requires the matching [CLI](install.md#one-line-install).
+
 ## Load the SDK from your checkout
 
 Use Node.js 22.18 or newer with native TypeScript support. The SDK imports Node built-ins and ships in `sdk/typescript/boxmyagent.ts`. Run these examples as `.mts` files in the repository root so their relative imports resolve. No package registry install is required.

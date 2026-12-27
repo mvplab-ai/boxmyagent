@@ -240,6 +240,32 @@ class Site(unittest.TestCase):
                 self.assertTrue((root / "home.js").is_file())
                 self.assertTrue((root / "home.css").is_file())
 
+    def test_homepage_install_commands_work_without_javascript(self):
+        version = json.loads((build.PROJECT / "sdk/typescript/package.json").read_text())["version"]
+        metadata = (build.PROJECT / "sdk/python/pyproject.toml").read_text()
+        python_version = re.search(r'^version = "([^"]+)"', metadata, re.M)[1]
+        options = {
+            "cli": ("curl -fsSL https://get.boxmyagent.com | sh", "install", "one-line-install"),
+            "python": (f"python3 -m pip install boxmyagent=={python_version}", "install", "python-from-pypi"),
+            "node": (f"npm install boxmyagent@{version}", "install", "typescript-from-npm"),
+            "guest": (f"docker pull ghcr.io/mvplab-ai/boxmyagent-python:{version}", "self-host", "use-the-github-packages-image"),
+        }
+        for origin in ("", "https://boxmyagent.com"):
+            with self.subTest(origin=origin), tempfile.TemporaryDirectory() as output:
+                root = Path(output)
+                build.generate(root, origin)
+                page = (root / "index.html").read_text()
+                install = page.split('id="install"', 1)[1].split("</section>", 1)[0]
+                self.assertIn('role="tablist"', install)
+                for name, (command, guide, anchor) in options.items():
+                    self.assertIn(f'aria-controls="install-{name}"', install)
+                    panel = install.split(f'id="install-{name}"', 1)[1].split("</div>", 1)[0]
+                    self.assertNotIn("hidden", panel.split(">", 1)[0])
+                    self.assertIn(f"<code>{command}</code>", panel)
+                    self.assertIn('class="copy"', panel)
+                    path = f"/docs/{guide}/" if origin else f"docs/{guide}/index.html"
+                    self.assertIn(f'href="{path}#{anchor}"', panel)
+
     def test_roadmap_uses_repository_tasks_in_both_exports(self):
         source = (build.PROJECT / "ROADMAP.md").read_text()
         issues = set(re.findall(r"https://github.com/mvplab-ai/boxmyagent/issues/\d+", source))

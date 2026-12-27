@@ -1,5 +1,34 @@
 'use strict';
 (() => {
+  const list = document.querySelector('.install-tabs');
+  if (!list) return;
+  const tabs = Array.from(list.querySelectorAll('[role=tab]'));
+  const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+  function select(index) {
+    tabs.forEach((tab, i) => {
+      tab.setAttribute('aria-selected', String(i === index));
+      tab.tabIndex = i === index ? 0 : -1;
+      panels[i].hidden = i !== index;
+    });
+  }
+  tabs.forEach((tab, i) => {
+    panels[i].setAttribute('role', 'tabpanel');
+    panels[i].setAttribute('aria-labelledby', tab.id);
+    tab.onclick = () => select(i);
+    tab.onkeydown = event => {
+      const keys = {ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: tabs.length - 1};
+      if (!Object.hasOwn(keys, event.key)) return;
+      event.preventDefault();
+      const next = (keys[event.key] + tabs.length) % tabs.length;
+      select(next);
+      tabs[next].focus();
+    };
+  });
+  select(0);
+  list.hidden = false;
+})();
+
+(() => {
   const fees = Array.from(document.querySelectorAll('[data-fee]'));
   const prices = [5, 7];
   const subtotal = prices.reduce((a, b) => a + b, 0);

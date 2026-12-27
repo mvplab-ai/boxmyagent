@@ -15,6 +15,8 @@ umask 077
 handoff=$(mktemp -d "${TMPDIR:-/tmp}/handoff.XXXXXXXX")
 ```
 
+The commands below use the bundled client from `sdk/python`. If you [installed the package](install.md#python-from-pypi) in a virtual environment, activate it and omit the `PYTHONPATH="$PWD/sdk/python"` prefix from **both** script invocations. Keep the sample files and matching CLI available.
+
 The handoff directory stays outside the uploaded project. Only the run ID and downloaded report belong there. Keep the API key in the client environment.
 
 ## Submit once
@@ -95,7 +97,7 @@ The first line describes the remote test command. The report stores the full tes
 
 ## Recover from a mistake
 
-- **Import error.** Run the commands from the checkout root with the displayed `PYTHONPATH`. The module lives in `sdk/python`.
+- **Import error.** For the kit, run from its root with the displayed `PYTHONPATH`. For PyPI, [check your active environment](first-error.md#the-sdk-import-fails).
 - **Wait expired.** The 90-second client wait and the 30-second guest deadline are separate. Reuse the saved ID. Check `boxmyagent status` with that ID before running the reader again.
 - **Existing download.** Read the XML you already have or choose a new target in the reader. Downloads protect existing files.
 

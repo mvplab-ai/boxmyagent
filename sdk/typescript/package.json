@@ -1,9 +1,36 @@
 {
   "name": "boxmyagent",
-  "version": "0.1.0",
-  "private": true,
+  "version": "0.1.0-alpha.6",
+  "description": "Run and compare coding agent jobs in self-hosted Linux sandboxes and recover their test reports.",
+  "license": "Apache-2.0",
+  "homepage": "https://boxmyagent.com/docs/typescript/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mvplab-ai/boxmyagent.git",
+    "directory": "sdk/typescript"
+  },
+  "bugs": "https://github.com/mvplab-ai/boxmyagent/issues",
+  "keywords": ["sandbox", "coding-agents", "code-execution", "self-hosted", "typescript"],
+  "publishConfig": {"access": "public"},
   "type": "module",
   "engines": {"node": ">=22.18"},
-  "exports": "./boxmyagent.ts",
-  "scripts": {"test": "node --test *.test.ts", "typecheck": "tsc --noEmit"}
+  "main": "./dist/boxmyagent.js",
+  "types": "./dist/boxmyagent.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/boxmyagent.d.ts",
+      "import": "./dist/boxmyagent.js"
+    }
+  },
+  "files": ["dist/boxmyagent.js", "dist/boxmyagent.d.ts", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "tsc --project tsconfig.build.json",
+    "prepack": "npm run build",
+    "test": "node --test *.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "22.18.0",
+    "typescript": "6.0.3"
+  }
 }

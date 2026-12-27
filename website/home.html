@@ -49,12 +49,43 @@
     </div>
     @first-run@
   </section>
-  <section class="start" id="install">
-    <div><h2>Install the CLI</h2>
-      <p>One command installs the CLI and MCP adapter on macOS or Linux. No compiler, account or administrator access required.</p>
+  <section class="start" id="install" aria-labelledby="install-title">
+    <div><h2 id="install-title">Install BoxMyAgent</h2>
+      <p>Start with the CLI on macOS or Linux. Choose an SDK to connect an app to your controller, or pull the Python guest image for a Linux host.</p>
       <a class="text-link" href="docs/install/index.html">Installation and verification @next@</a>
     </div>
-    <div class="sample"><div class="samplebar">Terminal<button class="copy" aria-label="Copy commands" title="Copy commands">@copy@</button></div><pre><code>curl -fsSL https://get.boxmyagent.com | sh</code></pre></div>
+    <div class="install-picker">
+      <div class="install-tabs" role="tablist" aria-label="Installation method" hidden>
+        <button type="button" role="tab" id="tab-cli" aria-controls="install-cli">CLI</button>
+        <button type="button" role="tab" id="tab-python" aria-controls="install-python">Python</button>
+        <button type="button" role="tab" id="tab-node" aria-controls="install-node">Node.js</button>
+        <button type="button" role="tab" id="tab-guest" aria-controls="install-guest">Guest image</button>
+      </div>
+      <div class="sample" id="install-cli">
+        <h3>CLI</h3>
+        <button type="button" class="copy" aria-label="Copy CLI install command" title="Copy command">@copy@</button>
+        <pre><code>curl -fsSL https://get.boxmyagent.com | sh</code></pre>
+        <p>Get the CLI and MCP adapter without a compiler, account or sudo. <a href="docs/install/index.html#one-line-install">Verify the install</a></p>
+      </div>
+      <div class="sample" id="install-python">
+        <h3>Python</h3>
+        <button type="button" class="copy" aria-label="Copy Python install command" title="Copy command">@copy@</button>
+        <pre><code>python3 -m pip install boxmyagent==0.1.0a6</code></pre>
+        <p>Use a Python 3.10+ virtual environment. File transfers also need the matching CLI. <a href="docs/install/index.html#python-from-pypi">Check the Python SDK</a></p>
+      </div>
+      <div class="sample" id="install-node">
+        <h3>Node.js</h3>
+        <button type="button" class="copy" aria-label="Copy npm install command" title="Copy command">@copy@</button>
+        <pre><code>npm install boxmyagent@0.1.0-alpha.6</code></pre>
+        <p>Node.js 22.18+ with TypeScript declarations included. File transfers also need the matching CLI. <a href="docs/install/index.html#typescript-from-npm">Check the Node.js SDK</a></p>
+      </div>
+      <div class="sample" id="install-guest">
+        <h3>Guest image</h3>
+        <button type="button" class="copy" aria-label="Copy guest image pull command" title="Copy command">@copy@</button>
+        <pre><code>docker pull ghcr.io/mvplab-ai/boxmyagent-python:0.1.0-alpha.6</code></pre>
+        <p>Python guest for a configured Linux host. Install the controller separately. <a href="docs/self-host/index.html#use-the-github-packages-image">Verify the image</a></p>
+      </div>
+    </div>
   </section>
   <section class="resources" aria-labelledby="explore">
     <h2 id="explore">Explore the documentation</h2>

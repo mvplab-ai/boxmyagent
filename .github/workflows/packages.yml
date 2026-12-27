@@ -1,0 +1,146 @@
+name: Publish packages
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Reconcile a published tag with the selected registry
+        type: choice
+        required: true
+        options: [all, pypi, npm, ghcr]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: packages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.repository == 'mvplab-ai/boxmyagent' && github.ref_type == 'tag'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.version.outputs.semver }}
+      npm-tag: ${{ steps.version.outputs.channel }}
+      archive: ${{ steps.stage.outputs.artifact-id }}
+    steps:
+      # Do not run code from the release in a publishing job.
+      - name: Check the release identity and every SDK digest
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=$GITHUB_REF_NAME
+          [[ "$tag" =~ ^v([0-9]+\.[0-9]+\.[0-9]+)(-(alpha|beta|rc)\.([0-9]+))?$ ]]
+          py=${BASH_REMATCH[1]}
+          channel=${BASH_REMATCH[3]:-latest}
+          case "$channel" in
+            alpha) py+=a${BASH_REMATCH[4]} ;;
+            beta) py+=b${BASH_REMATCH[4]} ;;
+            rc) py+=rc${BASH_REMATCH[4]} ;;
+          esac
+          version=${tag#v}
+          echo "semver=$version" >> "$GITHUB_OUTPUT"
+          echo "channel=$channel" >> "$GITHUB_OUTPUT"
+          repo="repos/$GITHUB_REPOSITORY"
+          test "$(gh api "$repo" --jq .private)" = false
+          test "$(gh api "$repo/commits/$tag" --jq .sha)" = "$GITHUB_SHA"
+          gh api "$repo/releases/tags/$tag" > release.json
+          jq -e --arg tag "$tag" '.tag_name == $tag and .draft == false and .published_at != null' release.json
+          mkdir -p clients/python clients/node
+          for file in "boxmyagent-$py-py3-none-any.whl" "boxmyagent-$py.tar.gz" "boxmyagent-$version.tgz"; do
+            case "$file" in *.tgz) dir=clients/node ;; *) dir=clients/python ;; esac
+            gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern "$file" --dir "$dir"
+            expected=$(jq -er --arg file "$file" '.assets[] | select(.name == $file and .state == "uploaded") | .digest' release.json)
+            test "$expected" = "sha256:$(sha256sum "$dir/$file" | cut -d' ' -f1)"
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        id: stage
+        with:
+          name: sdk-packages-${{ github.run_attempt }}
+          path: clients/
+          if-no-files-found: error
+          retention-days: 1
+
+  pypi:
+    needs: verify
+    if: github.event_name == 'release' || inputs.target == 'all' || inputs.target == 'pypi'
+    environment: pypi
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.verify.outputs.archive }}
+          merge-multiple: true
+          digest-mismatch: error
+          path: clients
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          packages-dir: clients/python
+          skip-existing: true
+      - name: Check both PyPI uploads against the release
+        working-directory: clients/python
+        run: |
+          for file in *; do
+            version=$(echo "$file" | cut -d- -f2 | sed 's/\.tar\.gz$//')
+            curl -qfsSL --retry 6 --retry-all-errors "https://pypi.org/pypi/boxmyagent/$version/json" -o "$RUNNER_TEMP/python.json"
+            expected=$(jq -er --arg file "$file" '.urls[] | select(.filename==$file) | .digests.sha256' "$RUNNER_TEMP/python.json")
+            test "$(sha256sum "$file" | cut -d' ' -f1)" = "$expected"
+          done
+
+  npm:
+    needs: verify
+    if: github.event_name == 'release' || inputs.target == 'all' || inputs.target == 'npm'
+    environment: npm
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.verify.outputs.archive }}
+          merge-multiple: true
+          digest-mismatch: error
+          path: clients
+      - name: Publish with npm trusted publishing and verify tarball integrity
+        env:
+          VERSION: ${{ needs.verify.outputs.version }}
+          CHANNEL: ${{ needs.verify.outputs.npm-tag }}
+        working-directory: clients/node
+        run: |
+          set -euo pipefail
+          file="boxmyagent-$VERSION.tgz"
+          url="https://registry.npmjs.org/boxmyagent/$VERSION"
+          metadata="$RUNNER_TEMP/npm.json"
+          status=$(curl -qsS --retry 3 -o "$metadata" -w '%{http_code}' "$url")
+          case "$status" in
+            404) npm publish "$file" --access public --tag "$CHANNEL" --ignore-scripts --registry=https://registry.npmjs.org/
+                 curl -qfsSL --retry 6 --retry-all-errors "$url" -o "$metadata" ;;
+            200) echo 'Version exists, verifying integrity' ;;
+            *) echo "Registry returned $status"; exit 1 ;;
+          esac
+          test "$(jq -er '.dist.integrity' "$metadata")" = "sha512-$(openssl dgst -sha512 -binary "$file" | openssl base64 -A)"
+
+  guest:
+    needs: verify
+    if: github.event_name == 'release' || inputs.target == 'all' || inputs.target == 'ghcr'
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/guest-image.yml
+    with:
+      version: ${{ needs.verify.outputs.version }}
+      publish: true

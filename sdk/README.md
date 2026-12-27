@@ -2,7 +2,22 @@
 
 Set `BOXMYAGENT_URL` to the service origin and inject `BOXMYAGENT_API_KEY` from your secret manager. HTTPS is required outside loopback. Both clients refuse redirects. Use the [OpenAPI contract](../docs/openapi.json) for other calls under `/v1`. Call `client.request(method, path, body)` with a path such as `/health`.
 
-Remote calls need only Python 3.10+ or Node 22.18+ with TypeScript support. Checkout submission and artifact downloads use the matching `boxmyagent` executable for file selection, configuration, durable retry records, checksums and safe installation. Build it from the module root before using those paths.
+## Choose a client
+
+The SDKs can make remote API calls without a local controller or CLI. Set the service URL and project key as described above. Choose one of these application dependencies or use the SDK source from the unpacked kit.
+
+| Environment | Package command | Import |
+| --- | --- | --- |
+| Python 3.10+ in a virtual environment | `python3 -m pip install boxmyagent==0.1.0a6` | `from boxmyagent import Client` |
+| Node.js 22.18+ with ES modules | `npm install boxmyagent@0.1.0-alpha.6 --save-exact` | `import { Client } from 'boxmyagent'` |
+
+The Python package includes `boxmyagent_rl`. The npm package includes compiled JavaScript and TypeScript declarations. See [installation and import checks](../website/pages/install.md#install-an-sdk). If you use a package, avoid setting `PYTHONPATH` to a source checkout or importing the bundled `.ts` file.
+
+Checkout submission and artifact downloads use the matching [`boxmyagent` executable](../website/pages/install.md#one-line-install) for file selection, configuration, durable retry records, checksums and safe installation. These operations require the CLI on your path.
+
+## Use the source checkout instead
+
+The examples below use the original cart from `examples/first-run`. To use the bundled clients, unpack the [verified kit](../website/pages/install.md#unpack-the-sample-and-sdks) and run the two `export` commands from its root. In a source checkout without an installed CLI, first build it with Go.
 
 ```sh
 mkdir -p bin
@@ -43,7 +58,7 @@ For command output, save the last processed event's `seq` and resume with that v
 
 ## TypeScript
 
-Use the source directly from a Node TypeScript file in the module root. No package install is required.
+Use the source directly from a Node TypeScript file in the module root. If you installed from npm, use `import { Client } from 'boxmyagent'` instead of the relative import.
 
 ```ts
 import {Client} from './sdk/typescript/boxmyagent.ts';
@@ -136,6 +151,6 @@ python3 -m unittest discover -s sdk/python
 node --test sdk/typescript/*.test.ts
 ```
 
-With TypeScript and Node declarations already available, run `tsc --project sdk/typescript`. The TypeScript project has no runtime package dependencies.
+To check the TypeScript declarations with the team’s pinned compiler, run `npm ci --prefix sdk/typescript` followed by `npm run typecheck --prefix sdk/typescript`. The TypeScript client uses no runtime package dependencies.
 
 For a real integration check, point both variables at a fresh local Linux development controller with a disposable administrator project, a Python 3 image, and room for two concurrent sandboxes. Run `python3 sdk/smoke.py`. It creates temporary runs, verifies report recovery, tests same-project task isolation and key revocation, and removes its two persistent test sandboxes by ID. The controller retains audit and run records according to server policy.

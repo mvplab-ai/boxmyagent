@@ -56,6 +56,26 @@
 .text-link{width:fit-content;font-size:16px}
 .start .samplebar{font-weight:570}
 .start pre{background:var(--paper);padding:18px 20px;line-height:1.95;white-space:pre-wrap;overflow-wrap:anywhere}
+.install-picker{min-width:0;border:1px solid var(--edge);border-radius:12px;overflow:hidden}
+.install-tabs:not([hidden]){display:flex;gap:16px;padding:0 20px;background:var(--light);border-bottom:1px solid var(--edge)}
+.install-tabs button{font-size:14px;font-weight:550;min-height:46px;border-bottom:2px solid transparent;color:var(--dim)}
+.install-tabs button:hover,.install-tabs button[aria-selected=true]{color:var(--link);border-color:currentColor}
+.install-tabs button:focus-visible{outline-offset:-2px}
+.install-picker .sample{position:relative;border:0;border-radius:0;background:var(--paper)}
+.install-picker .copy{position:absolute;top:13px;right:12px;width:36px;height:36px}
+.install-picker .copy:hover{background:var(--light)}
+.install-picker pre{padding-right:54px}
+.install-picker p{max-width:none;margin:0;padding:0 20px 18px;color:var(--dim);font-size:14px}
+.install-picker a{color:var(--link);text-decoration:underline;text-underline-offset:3px}
+.install-picker h3{background:var(--light);padding:9px 20px;font-size:15px}
+.install-tabs:not([hidden])~.sample h3{display:none}
+@media(max-width:490px){
+  .install-tabs:not([hidden]){justify-content:space-between;padding:0 12px;gap:4px}
+  .install-tabs button{font-size:13px}
+  .install-picker pre{padding:16px 46px 14px 13px;line-height:1.6}
+  .install-picker p{padding:0 13px 15px}
+  .install-picker .copy{top:9px;right:6px}
+}
 .directory{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:31px}
 .directory h3{gap:9px;font-size:17px;letter-spacing:-.02em;margin:0 0 9px;font-weight:600}
 .directory svg{color:var(--link)}
