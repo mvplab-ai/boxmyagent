@@ -24,6 +24,7 @@ jobs:
     timeout-minutes: 5
     outputs:
       version: ${{ steps.version.outputs.semver }}
+      python-version: ${{ steps.version.outputs.python }}
       npm-tag: ${{ steps.version.outputs.channel }}
       archive: ${{ steps.stage.outputs.artifact-id }}
     steps:
@@ -44,8 +45,11 @@ jobs:
             rc) py+=rc${BASH_REMATCH[4]} ;;
           esac
           version=${tag#v}
-          echo "semver=$version" >> "$GITHUB_OUTPUT"
-          echo "channel=$channel" >> "$GITHUB_OUTPUT"
+          {
+            echo "semver=$version"
+            echo "channel=$channel"
+            echo "python=$py"
+          } >> "$GITHUB_OUTPUT"
           repo="repos/$GITHUB_REPOSITORY"
           test "$(gh api "$repo" --jq .private)" = false
           test "$(gh api "$repo/commits/$tag" --jq .sha)" = "$GITHUB_SHA"
@@ -87,10 +91,13 @@ jobs:
           skip-existing: true
       - name: Check both PyPI uploads against the release
         working-directory: clients/python
+        env:
+          VERSION: ${{ needs.verify.outputs.python-version }}
         run: |
-          for file in *; do
-            version=$(echo "$file" | cut -d- -f2 | sed 's/\.tar\.gz$//')
-            curl -qfsSL --retry 6 --retry-all-errors "https://pypi.org/pypi/boxmyagent/$version/json" -o "$RUNNER_TEMP/python.json"
+          set -euo pipefail
+          # The publish action can leave provenance sidecars next to the distributions.
+          curl -qfsSL --retry 6 --retry-all-errors "https://pypi.org/pypi/boxmyagent/$VERSION/json" -o "$RUNNER_TEMP/python.json"
+          for file in "boxmyagent-$VERSION-py3-none-any.whl" "boxmyagent-$VERSION.tar.gz"; do
             expected=$(jq -er --arg file "$file" '.urls[] | select(.filename==$file) | .digests.sha256' "$RUNNER_TEMP/python.json")
             test "$(sha256sum "$file" | cut -d' ' -f1)" = "$expected"
           done
