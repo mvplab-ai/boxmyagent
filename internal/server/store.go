@@ -31,6 +31,7 @@ import (
 
 type M = map[string]any
 type Config struct {
+	LocalPythonCache                                    bool
 	Models                                              agent.Providers
 	GPUProof, Kubernetes                                string
 	LiveFork                                            bool
@@ -43,12 +44,14 @@ type Config struct {
 	Master                                              []byte
 }
 type provider struct {
+	prepareLocal func(string) (rt.Starter, error)
 	check        func(string) error
 	start, fence func(context.Context, rt.Spec) error
 	run          func(context.Context, rt.Spec, rt.Command, io.Reader, io.Writer, io.Writer) (int, error)
 	devices      func(context.Context, string, string, string) ([]string, error)
 }
 type Server struct {
+	pythonCache  string
 	brancher     liveProvider
 	liveDisabled bool
 	closeVM      func()
@@ -350,6 +353,9 @@ func openStore(c Config, engine provider) (*Server, error) {
 func (s *Server) Close() {
 	s.cancel()
 	s.wg.Wait()
+	if s.pythonCache != "" {
+		os.RemoveAll(s.pythonCache)
+	}
 	if s.closeVM != nil {
 		s.closeVM()
 	}

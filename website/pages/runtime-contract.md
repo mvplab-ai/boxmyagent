@@ -32,6 +32,33 @@ The default backend is `gvisor`. The local, plain Docker and Firecracker paths r
 
 `internal/runtime/local_linux.go` runs a non-root probe using `unshare` and bubblewrap. Startup does not keep an idle guest process. Each command gets a fresh process environment, read-only system paths, a writable workspace and a separate network namespace. The command inherits a workspace lock. `fenceLocal` checks whether that lock can be acquired. Use this shared-kernel path for trusted development. The controller's resource reservations do not impose per-command CPU, memory or disk quotas here.
 
+Starting in Linux alpha.5, the controller probes the host once for a new local workspace. That result is valid for one boot of that workspace at generation one. Restore, reset, wake and fork still follow the normal startup path. Every actual command still creates new namespaces and takes the writer lock.
+
+## Optional local Python bytecode cache
+
+Linux alpha.5 offers a read-only cache for repeated Python commands on a trusted [local development host](self-host.md#local-development). The option is off by default. Preparing the cache takes time at controller startup. If you start a controller for just one command, leave it off.
+
+Check Python on the Linux host first. Look for modules with stale bytecode and check the cumulative time for `unittest` in microseconds. A system with valid bytecode may print no matching lines and see little benefit.
+
+```sh
+python3 -I -B -v -c 'import unittest' 2>&1 | grep 'bytecode is stale'
+python3 -I -B -X importtime -c 'import unittest'
+```
+
+Add `--local-python-cache` to the controller’s existing `serve --dev --backend local` command. Startup prepares common standard library modules in a new, empty local guest. The controller stores the resulting files under a private directory in its data directory. It mounts those files read-only at `/tools/pycache` in local workspaces. No project files or project dependencies enter this cache. Python checks the source hash by default when loading these files. A preparation error prevents startup.
+
+With a [configured client](install.md#connect-to-a-private-controller) connected to that controller, select the prepared bytecode explicitly for each Python command.
+
+```sh
+boxmyagent run --no-sync --disk-mb 128 -- python3 -I -B -X pycache_prefix=/tools/pycache -c 'print(__import__("unittest").__spec__.cached)'
+```
+
+Look for a path under `/tools/pycache/`. This shows where Python looks for the file. The [cache smoke test](https://github.com/mvplab-ai/boxmyagent/blob/v0.1.0-alpha.5/proof/latency/local_cache.py) checks actual use. Ordinary Python calls without the prefix keep their usual import path. [Measure the cost of preparation](sandbox-latency.md#local-startup-and-repeated-python-tests) before deciding. To revert, remove the guest prefix and restart the controller without the cache flag.
+
+Normal shutdown removes the prepared directory. A forced kill can leave a private `boxmyagent-stdlib-*` directory in the controller data directory. A later controller creates a fresh directory and never reuses those leftovers. Do not modify active mounts.
+
+## Docker and gVisor
+
 `internal/runtime/docker_linux.go` checks Docker Engine capabilities and the selected runtime. Creation requires a digest-pinned image, a bounded workspace filesystem and a cache on that same filesystem. It requests a read-only root, dropped capabilities, no new privileges and network mode `none`. A separately approved gateway uses a private mount. The guest never needs the Docker socket.
 
 The container name stays stable across generations. Its owner label binds the project, sandbox, generation, backend, workspace, instance and allocated GPUs. `inspect` checks the identity before deletion. `fenceDocker` removes the verified container by its engine ID and checks again for absence. A mismatched owner or an unavailable daemon blocks confirmation.

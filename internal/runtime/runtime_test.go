@@ -41,3 +41,43 @@ func TestRejectInvalidInput(t *testing.T) {
 		t.Fatal("accepted invalid fence target")
 	}
 }
+
+func TestLocalReadinessIsScopedToOneBoot(t *testing.T) {
+	if os.Geteuid() == 0 || os.Getegid() == 0 {
+		t.Skip("local startup requires a non-root user")
+	}
+	dir, err := filepath.EvalSymlinks(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := Spec{ID: "new", Project: "test", Generation: 1, Backend: "local", Workspace: dir}
+	ctx := t.Context()
+	start := checkedLocal(s.ID)
+	if err := start(ctx, s); err != nil {
+		t.Fatal(err)
+	}
+	if start(ctx, s) == nil {
+		t.Fatal("reused readiness result")
+	}
+	for name, change := range map[string]func(*Spec){
+		"cache overlap": func(b *Spec) { b.PythonCache = b.Workspace },
+		"identity":      func(b *Spec) { b.ID = "other" },
+		"generation":    func(b *Spec) { b.Generation++ },
+		"backend":       func(b *Spec) { b.Backend = "docker" },
+		"mount":         func(b *Spec) { b.Cache = b.Workspace },
+		"network":       func(b *Spec) { b.Gateway = filepath.Dir(dir) },
+		"gpu":           func(b *Spec) { b.GPU = []string{"fake"} },
+	} {
+		invalid := s
+		change(&invalid)
+		once := checkedLocal(s.ID)
+		if once(ctx, invalid) == nil || once(ctx, s) == nil {
+			t.Fatal(name)
+		}
+	}
+	cancelled, cancel := context.WithCancel(ctx)
+	cancel()
+	if checkedLocal(s.ID)(cancelled, s) != context.Canceled {
+		t.Fatal("ignored cancellation")
+	}
+}

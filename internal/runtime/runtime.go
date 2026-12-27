@@ -11,11 +11,13 @@ import (
 	"path/filepath"
 	"regexp"
 	"strings"
+	"sync/atomic"
 
 	"boxmyagent/internal/gpu"
 )
 
 type Spec struct {
+	PythonCache string `json:"-"`
 	// GPU contains the controller's exact, privately reserved UUIDs.
 	GPU                                                              []string
 	GPUProof                                                         string
@@ -64,8 +66,11 @@ func (s Spec) validate() error {
 	if os.Geteuid() == 0 || os.Getegid() == 0 {
 		return errors.New("operate boxmyagent using a non-root uid and gid")
 	}
+	if s.PythonCache != "" && s.Backend != "local" {
+		return errors.New("prepared Python cache requires local backend")
+	}
 	var mounts []string
-	for _, dir := range []string{s.Workspace, s.Cache, s.Gateway} {
+	for _, dir := range []string{s.Workspace, s.Cache, s.Gateway, s.PythonCache} {
 		if dir == "" && s.Workspace != "" {
 			continue
 		}
@@ -93,11 +98,40 @@ func (s Spec) validate() error {
 	return nil
 }
 
-func Start(ctx context.Context, s Spec) error {
+// Starter completes one sandbox boot after admission.
+type Starter func(context.Context, Spec) error
+
+// PrepareLocal performs the real namespace probe before reserving a fresh
+// workspace. Only this create may use the result, even on a failed boot.
+func PrepareLocal(id string) (Starter, error) {
+	if err := Check("local"); err != nil {
+		return nil, err
+	}
+	return checkedLocal(id), nil
+}
+
+func checkedLocal(id string) Starter {
+	var used atomic.Bool
+	return func(ctx context.Context, s Spec) error {
+		if used.Swap(true) || s.Backend != "local" || s.ID != id || s.Generation != 1 {
+			return errors.New("invalid local readiness result")
+		}
+		if err := validateStart(ctx, s); err != nil {
+			return err
+		}
+		return ctx.Err()
+	}
+}
+
+func validateStart(ctx context.Context, s Spec) error {
 	if err := s.validate(); err != nil {
 		return err
 	}
-	if err := gpu.Validate(ctx, s.GPUProof, s.Image, s.Backend, s.GPU); err != nil {
+	return gpu.Validate(ctx, s.GPUProof, s.Image, s.Backend, s.GPU)
+}
+
+func Start(ctx context.Context, s Spec) error {
+	if err := validateStart(ctx, s); err != nil {
 		return err
 	}
 	if err := Check(s.Backend); err != nil {

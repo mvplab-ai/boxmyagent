@@ -32,6 +32,9 @@ func fencedDirty(b *box, err error) bool {
 }
 
 func Open(c Config) (*Server, error) {
+	if c.LocalPythonCache && (c.Backend != "local" || !c.Dev) {
+		return nil, errors.New("--local-python-cache requires --dev --backend local")
+	}
 	if c.LiveFork && c.Backend != "firecracker" {
 		return nil, errors.New("live fork requires a Firecracker supervisor")
 	}
@@ -67,7 +70,7 @@ func Open(c Config) (*Server, error) {
 	if c.FirecrackerSocket != "" {
 		return nil, errors.New("--firecracker-socket requires --backend firecracker")
 	}
-	engine := provider{check: rt.Check, start: rt.Start, fence: rt.Fence, run: rt.Run, devices: gpu.Available}
+	engine := provider{prepareLocal: rt.PrepareLocal, check: rt.Check, start: rt.Start, fence: rt.Fence, run: rt.Run, devices: gpu.Available}
 	var claims volumes
 	if c.Backend == "kubernetes" {
 		if c.Kubernetes == "" || c.Egress || c.GPUProof != "" {
@@ -86,10 +89,18 @@ func Open(c Config) (*Server, error) {
 		return nil, errors.New("--gpu-proof requires --backend gvisor")
 	}
 	s, err := open(c, engine)
-	if err == nil {
-		s.claims = claims
+	if err != nil {
+		return nil, err
 	}
-	return s, err
+	s.claims = claims
+	if c.LocalPythonCache {
+		s.pythonCache, err = rt.PreparePythonCache(s.ctx, s.Dir)
+		if err != nil {
+			s.Close()
+			return nil, err
+		}
+	}
+	return s, nil
 }
 func (s *Server) reclaim(p *project, b *box) error {
 	if b.Backend != "kubernetes" || b.Instance == "" {

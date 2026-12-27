@@ -62,7 +62,11 @@ func run() error {
 	args.IntVar(&c.ReserveMB, "reserve-mb", 1024, "minimum free control space")
 	args.IntVar(&c.MaxBoxes, "max-boxes", 8, "maximum allocated sandboxes")
 	backup := args.String("backup", "", "offline backup directory")
+	args.BoolVar(&c.LocalPythonCache, "local-python-cache", false, "prepare read-only Python standard library bytecode for local development")
 	args.Parse(os.Args[2:])
+	if c.LocalPythonCache && action != "serve" {
+		return errors.New("--local-python-cache is only available with serve")
+	}
 	if args.NArg() != 0 || c.Dir == "" || *key == "" {
 		return errors.New("supply --data and --master-key")
 	}
@@ -142,11 +146,21 @@ func run() error {
 			return errors.New("initialize controller first")
 		}
 	}
+	// A stop during optional cache preparation must still run Server.Close.
+	ctx := context.Background()
+	if action == "serve" {
+		var stop context.CancelFunc
+		ctx, stop = signal.NotifyContext(ctx, os.Interrupt, syscall.SIGTERM)
+		defer stop()
+	}
 	s, e := server.Open(c)
 	if e != nil {
 		return e
 	}
 	defer s.Close()
+	if ctx.Err() != nil {
+		return nil
+	}
 	switch action {
 	case "init":
 		token, e := s.Bootstrap(*project)
@@ -176,8 +190,7 @@ func run() error {
 	}
 	s.Maintain()
 	srv := http.Server{Addr: *addr, Handler: ingress.LimitBodies(s), ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 90 * time.Second, IdleTimeout: 90 * time.Second, MaxHeaderBytes: 16384, TLSConfig: &tls.Config{MinVersion: tls.VersionTLS12}}
-	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
-	defer stop()
+
 	go func() {
 		<-ctx.Done()
 		deadline, cancel := context.WithTimeout(context.Background(), 10*time.Second)

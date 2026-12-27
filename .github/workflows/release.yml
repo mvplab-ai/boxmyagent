@@ -45,7 +45,7 @@ jobs:
       - name: Prepare the ephemeral Linux cross compiler and userspace emulator
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends gcc-aarch64-linux-gnu libc6-dev-arm64-cross qemu-user
+          sudo apt-get install -y --no-install-recommends gcc-aarch64-linux-gnu libc6-dev-arm64-cross qemu-user bubblewrap
           go mod download
           go mod verify
       - name: Build four installers from the selected commit and build the offline docs
@@ -58,6 +58,12 @@ jobs:
             --output "$RUNNER_TEMP/release" --version "$VERSION" --commit "$GITHUB_SHA"
           cd "$RUNNER_TEMP/release"
           sha256sum --strict --check SHA256SUMS
+      - name: Verify the native Linux demo and read-only Python cache
+        run: |
+          installer="$RUNNER_TEMP/release/boxmyagent-install-linux-amd64"
+          "$installer" --demo
+          "$installer" --unpack "$RUNNER_TEMP/local-kit"
+          python3 -I -B proof/latency/local_cache.py "$RUNNER_TEMP/local-kit"
       - name: Transfer verified Linux assets only for a new upstream tag
         if: >-
           github.event_name == 'push' && github.repository == 'mvplab-ai/boxmyagent' &&

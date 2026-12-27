@@ -19,7 +19,10 @@ from boxmyagent import APIError, Client, Command, Operation, _id
 # environment, reads its state, unpickles objects or interprets remote code.
 _GUEST = r"""
 import hashlib, json, os, runpy
-from pathlib import Path
+
+def read(name):
+    with open(name, "rb") as f:
+        return f.read()
 
 def save(name, value, limit):
     data = json.dumps(value, allow_nan=False, separators=(",", ":")).encode()
@@ -29,17 +32,17 @@ def save(name, value, limit):
         f.write(data)
     os.replace(name + ".tmp", name)
 
-request = json.loads(Path("request.json").read_bytes())
-source = Path("environment.py")
-if hashlib.sha256(source.read_bytes()).hexdigest() != request["digest"]:
+request = json.loads(read("request.json"))
+source = "environment.py"
+if hashlib.sha256(read(source)).hexdigest() != request["digest"]:
     raise ValueError("environment changed")
-env = runpy.run_path(str(source))
+env = runpy.run_path(source)
 index = request["index"]
 if index == 0:
     state, obs, info = env["reset"](request["seed"])
     result = [obs, info]
 else:
-    previous = json.loads(Path("state.json").read_bytes())
+    previous = json.loads(read("state.json"))
     if previous["index"] != index - 1 or previous["episode"] != request["episode"]:
         raise ValueError("out of sequence")
     state, obs, reward, terminated, truncated, info = env["step"](previous["state"], request["action"])

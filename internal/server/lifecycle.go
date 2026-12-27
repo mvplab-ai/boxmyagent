@@ -23,7 +23,7 @@ func (s *Server) free(mb int) bool {
 	var st syscall.Statfs_t
 	return syscall.Statfs(s.Dir, &st) == nil && uint64(st.Bavail)*uint64(st.Bsize)>>20 >= uint64(mb+s.ReserveMB)
 }
-func (q *request) admit(b *box, count int) {
+func (q *request) admit(b *box, count int) rt.Starter {
 	cpu, mem, disk, n := 0, 0, 0, 0
 	for _, p := range q.projects {
 		for _, x := range p.Boxes {
@@ -46,18 +46,30 @@ func (q *request) admit(b *box, count int) {
 	if b.Backend == "kubernetes" && (q.claims == nil || q.claims.CheckProject(q.p.ID, b.Image) != nil) {
 		conflict("kubernetes_unqualified")
 	}
+	if b.Backend == "local" && b.State == "creating" && len(b.Parents) == 0 && count == 1 && q.engine.prepareLocal != nil {
+		start, err := q.engine.prepareLocal(b.ID)
+		if err != nil || start == nil {
+			fail(503, "backend_unavailable", "check provider prerequisites")
+		}
+		return start
+	}
 	if q.engine.check(b.Backend) != nil {
 		fail(503, "backend_unavailable", "check provider prerequisites")
 	}
+	return q.engine.start
 }
 func (s *Server) spec(p *project, b *box) rt.Spec {
-	x := rt.Spec{ID: b.ID, GPU: slices.Clone(b.GPU), GPUProof: s.GPUProof, Instance: b.Instance, Project: p.ID, Backend: b.Backend, Image: b.Image, Workspace: s.root(b), Cache: s.dir(b.ID, "cache"), Generation: b.Generation, CPU: b.CPU, MemoryMB: b.Memory, DiskMB: b.Disk}
+	x := rt.Spec{PythonCache: s.pythonCache, ID: b.ID, GPU: slices.Clone(b.GPU), GPUProof: s.GPUProof, Instance: b.Instance, Project: p.ID, Backend: b.Backend, Image: b.Image, Workspace: s.root(b), Cache: s.dir(b.ID, "cache"), Generation: b.Generation, CPU: b.CPU, MemoryMB: b.Memory, DiskMB: b.Disk}
 	if s.Egress && len(b.GPU) == 0 {
 		x.Gateway = s.dir(b.ID, "proxy")
 	}
 	return x
 }
 func (s *Server) boot(p *project, b *box) error {
+	return s.bootWith(p, b, s.engine.start)
+}
+
+func (s *Server) bootWith(p *project, b *box, start rt.Starter) error {
 	if b.Backend != s.Backend {
 		return errors.New("pinned backend not enabled")
 	}
@@ -109,7 +121,7 @@ func (s *Server) boot(p *project, b *box) error {
 	}
 	ctx, cancel := context.WithTimeout(s.ctx, timeout)
 	defer cancel()
-	if err := s.engine.start(ctx, spec); err != nil {
+	if err := start(ctx, spec); err != nil {
 		s.disconnect(b)
 		return err
 	}
@@ -346,7 +358,7 @@ func (q *request) create() (*box, *operation) {
 	}
 	b.SessionOwned = q.sessionTask != nil
 	q.reserveGPU(b)
-	q.admit(b, 1)
+	start := q.admit(b, 1)
 	q.p.Boxes[b.ID] = b
 	op := q.begin(b, "create")
 	err := os.Mkdir(q.dir(b.ID), 0700)
@@ -358,7 +370,7 @@ func (q *request) create() (*box, *operation) {
 		}
 	}
 	if err == nil {
-		err = q.boot(q.p, b)
+		err = q.bootWith(q.p, b, start)
 	}
 	if err != nil {
 		op.State = "failed"

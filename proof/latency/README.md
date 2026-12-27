@@ -2,6 +2,16 @@
 
 The [results and limitations](../../website/pages/sandbox-latency.md) describe two serial experiments. The first compares four local CLIs and a two-report workflow. The second compares two Python SDKs against their own controllers. Neither contacts a hosted execution service or runs a model.
 
+## Verify the optional local Python cache
+
+For Linux alpha.5, [verify and unpack the installer](../../website/pages/install.md#download-and-verify-the-installer) for your architecture. Set `KIT` to the absolute path of the unpacked directory. Run this check from the repository root on a disposable Linux machine as a regular user. The proof imports the kit’s demo helpers and needs the [local development runtime](../../website/pages/runtime-contract.md#optional-local-python-bytecode-cache), CPython 3.10+ and temporary storage with room for a 128 MiB workspace plus the 1 GiB recovery reserve. No Podman image or provider key is needed.
+
+```sh
+TMPDIR=/var/tmp python3 -I -B proof/latency/local_cache.py "$KIT"
+```
+
+The proof rejects invalid cache options, then starts a loopback controller with `--dev --backend local --local-python-cache`. It runs the bundled cart before and after a shipping fix in separate workspaces. In both guests it checks that CPython loaded checked-hash bytecode for `unittest` from `/tools/pycache`, rejected a write to that mount and produced the expected report. It verifies both XML files and their hashes after cleanup, stops the controller with SIGTERM and checks that the cache directory is gone. Expect one `PASS` line. This checks correctness. The timings below describe earlier builds.
+
 ## Evidence
 
 | Input | Measured version |

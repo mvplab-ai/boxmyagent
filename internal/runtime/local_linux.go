@@ -38,6 +38,9 @@ func localCommand(ctx context.Context, s Spec, c Command) *exec.Cmd {
 	if !c.Terminal {
 		args = append(args, "--new-session")
 	}
+	if s.PythonCache != "" {
+		args = append(args, "--ro-bind", s.PythonCache, "/tools/pycache")
+	}
 	if s.Cache != "" {
 		args = append(args, "--bind", s.Cache, "/cache")
 	}

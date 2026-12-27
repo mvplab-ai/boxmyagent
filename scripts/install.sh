@@ -3,7 +3,7 @@
 set -eu
 umask 077
 # The release builder updates the Linux tag. Keep macOS on its compatible release.
-tag=v0.1.0-alpha.4
+tag=v0.1.0-alpha.5
 mac_tag=v0.1.0-alpha.2
 repo=mvplab-ai/boxmyagent
 

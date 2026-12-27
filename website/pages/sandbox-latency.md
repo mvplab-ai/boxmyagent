@@ -1,5 +1,31 @@
 # AI sandbox benchmarks on one Linux host
 
+Compare workspace creation, command execution and the time to verify a fix. Measurements below come from two separate studies on one ARM64 Linux development VM.
+
+## Local startup and repeated Python tests
+
+Linux alpha.5 checks readiness once when creating a fresh local workspace, simplifies the Python reinforcement learning helper and adds an [optional read-only Python cache](runtime-contract.md#optional-local-python-bytecode-cache). Keep it off for short-lived controllers unless measurements on your own host justify the startup cost.
+
+We measured these changes on December 27, 2026 with a development build before packaging alpha.5. The CLI was the same Linux alpha.4 client in both kits. These numbers describe trusted local workloads on one Fedora CoreOS 44 ARM64 VM with CPython 3.14.7. Each cell gives **median / p95** in milliseconds.
+
+| Workload | Baseline | Development build | Pairs |
+| --- | --- | --- | --- |
+| Fresh local workspace, API request through successful operation | 18.8 / 22.0 | 12.2 / 15.6 | 40 |
+| Existing workspace, `true` through completion over the API | 12.0 / 15.1 | 12.0 / 16.3 | 40 |
+| Three Python tests, fresh CLI run, cache off | 222.6 / 239.8 | 213.2 / 230.1 | 40 |
+| Three Python tests, fresh CLI run, cache prepared on the development build | 219.1 / 231.3 | 70.0 / 80.2 | 40 |
+| Python SDK, reset, three actions and close, cache off | 485.1 / 525.0 | 410.9 / 428.7 | 30 |
+
+The baseline used the alpha.4 controller and SDK. Each row has its own paired baseline. An existing workspace already skips creation, so there was little change in the shortest command. The SDK measurement includes the lighter guest helper and the workspace change. It excludes training and model inference.
+
+**When does preparation pay off?** Importing `unittest` on this VM exposed stale bytecode for 54 modules. We compared the same development build with the cache off and on. Over 30 pairs, the [cart repair](sandbox-latency.md#two-reports-from-one-bug-fix) fell from **517.2 to 209.0 ms** at the median. Its p95 fell from 543.8 to 230.4 ms. We verified both XML reports and both workspace removals each time.
+
+Controller startup was outside the repair timer. Preparation added a median 699 ms across 20 paired starts. Saving about 308 ms per repair offsets that cost around the third repair if one controller stays running. This estimate depends on the image and workload. A host with valid bytecode may see little improvement. Measure remote APIs and other isolation modes separately.
+
+[Inspect the measurements and reproduction steps](https://github.com/mvplab-ai/boxmyagent/tree/v0.1.0-alpha.5/proof/latency/runtime) · [Read the technical article](https://x.com/deeponailabs/status/2137225425931878816)
+
+## Earlier client study on alpha.2 and alpha.4
+
 BoxMyAgent cut median time to fix a failing cart and verify both reports from 926 ms to 553 ms. A three-step reinforcement learning episode fell from 897 ms to 464 ms.
 
 These are end-to-end client timings from December 27, 2026. We ran 900 CLI trials and 180 Python SDK trials on one ARM64 Linux VM. All completed as expected. Each row below uses 30 attempts per client unless noted. [Raw CLI samples](../../proof/latency/results/cli.json) · [Raw SDK samples](../../proof/latency/results/sdk.json) · [Reproduce the benchmark](https://github.com/mvplab-ai/boxmyagent/tree/main/proof/latency)
@@ -79,7 +105,7 @@ We used two published protocols to choose workloads. Their numbers come from oth
 
 ## Reproduce or challenge these numbers
 
-The host was a Fedora CoreOS 44 ARM64 VM on Apple M5 Max with 9 virtual CPUs and 12 GiB configured memory. The two controllers used independent temporary projects on the same host. The local backend used Bubblewrap 0.11.0. The tests used trusted code with no external service calls. No client had a separate dedicated CPU allocation.
+For the earlier client study, the host was a Fedora CoreOS 44 ARM64 VM on Apple M5 Max with 9 virtual CPUs and 12 GiB configured memory. The two controllers used independent temporary projects on the same host. The local backend used Bubblewrap 0.11.0. The tests used trusted code with no external service calls. No client had a separate dedicated CPU allocation.
 
 Each round randomly ordered the workloads, then randomly ordered the clients for each workload using seed 45. We ran one attempt at a time. Setup, installation and an earlier smoke test were outside the sample set. Caches could be warm. Every measured attempt is present in the linked JSON, including its order. There were zero unexpected failures. A single machine and 30 attempts per cell do not establish a fleet-wide performance guarantee.
 

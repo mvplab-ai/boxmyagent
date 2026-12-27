@@ -1,9 +1,56 @@
+import hashlib
 import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
 import unittest
 from unittest.mock import Mock
 
 from boxmyagent import APIError, Client, Record
-from boxmyagent_rl import SandboxEnv, _result, rollouts
+from boxmyagent_rl import SandboxEnv, _GUEST, _result, rollouts
+
+
+class GuestTest(unittest.TestCase):
+    """Only this test's hard-coded, trusted fixture runs locally."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.source = self.root / "environment.py"
+        self.source.write_bytes(b"""import os, sys
+argv0 = os.path.basename(sys.argv[0])
+def reset(seed):
+    return seed, seed, {"name": __name__, "file": os.path.basename(__file__),
+                        "argv": argv0}
+def step(state, action):
+    return state+1, state+1, action, True, False, {}
+""")
+        self.digest = hashlib.sha256(self.source.read_bytes()).hexdigest()
+
+    def invoke(self, index, error=None):
+        request = dict(digest=self.digest, nonce=str(index), episode="one", index=index, seed=7, action=4)
+        (self.root / "request.json").write_text(json.dumps(request))
+        p = subprocess.run([sys.executable, "-I", "-B", "-c", _GUEST], cwd=self.root,
+                           env={}, capture_output=True, timeout=10)
+        if error:
+            self.assertNotEqual(p.returncode, 0)
+            self.assertIn(error, p.stderr)
+            return
+        self.assertEqual(p.returncode, 0, p.stderr)
+        return _result((self.root / "response.json").read_bytes(), str(index), index)
+
+    def test_fresh_process_continuation(self):
+        self.assertEqual(self.invoke(0), [7, {"name": "<run_path>", "file": "environment.py",
+                                            "argv": "environment.py"}])
+        self.invoke(2, b"out of sequence")
+        self.assertEqual(self.invoke(1), [8, 4, True, False, {}])
+
+    def test_digest_precedes_execution(self):
+        self.source.write_bytes(b"raise AssertionError('changed source ran')")
+        self.invoke(0, b"environment changed")
+        self.assertFalse((self.root / "response.json").exists())
 
 
 class Fixture(Client):
