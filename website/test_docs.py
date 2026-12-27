@@ -247,7 +247,7 @@ class Site(unittest.TestCase):
         options = {
             "cli": ("curl -fsSL https://get.boxmyagent.com | sh", "install", "one-line-install"),
             "python": (f"python3 -m pip install boxmyagent=={python_version}", "install", "python-from-pypi"),
-            "node": (f"npm install boxmyagent@{version}", "install", "typescript-from-npm"),
+            "node": (f"npm install https://github.com/mvplab-ai/boxmyagent/releases/download/v{version}/boxmyagent-{version}.tgz", "install", "typescript-from-npm"),
             "guest": (f"docker pull ghcr.io/mvplab-ai/boxmyagent-python:{version}", "self-host", "use-the-github-packages-image"),
         }
         for origin in ("", "https://boxmyagent.com"):

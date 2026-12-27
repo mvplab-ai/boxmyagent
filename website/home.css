@@ -65,6 +65,7 @@
 .install-picker .copy{position:absolute;top:13px;right:12px;width:36px;height:36px}
 .install-picker .copy:hover{background:var(--light)}
 .install-picker pre{padding-right:54px}
+#install-node pre{white-space:pre-wrap;overflow-wrap:anywhere}
 .install-picker p{max-width:none;margin:0;padding:0 20px 18px;color:var(--dim);font-size:14px}
 .install-picker a{color:var(--link);text-decoration:underline;text-underline-offset:3px}
 .install-picker h3{background:var(--light);padding:9px 20px;font-size:15px}

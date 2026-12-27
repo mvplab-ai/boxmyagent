@@ -33,10 +33,10 @@ Expect `Client SandboxEnv`. Continue with the [Python SDK](sdk.md). Run `deactiv
 
 ### TypeScript from npm
 
-Run these commands from your Node.js project with Node 22.18 or later. The [npm package](https://www.npmjs.com/package/boxmyagent/v/0.1.0-alpha.6) includes compiled ES modules and TypeScript declarations.
+Run these commands from your Node.js project with Node 22.18 or later. The [Node SDK](https://github.com/mvplab-ai/boxmyagent/releases/tag/v0.1.0-alpha.6) includes compiled ES modules and TypeScript declarations. This command installs the verified npm tarball directly from the release while the first registry upload awaits approval.
 
 ```sh
-npm install boxmyagent@0.1.0-alpha.6 --save-exact
+npm install https://github.com/mvplab-ai/boxmyagent/releases/download/v0.1.0-alpha.6/boxmyagent-0.1.0-alpha.6.tgz --save-exact
 node --input-type=module -e "import { Client } from 'boxmyagent'; console.log(Client.name)"
 ```
 
