@@ -1,6 +1,16 @@
 # Install the CLI and SDKs
 
-Get the [self-hosted alpha for macOS or Linux](https://github.com/mvplab-ai/boxmyagent/releases/tag/v0.1.0-alpha.1). Install the command-line tools, try the shopping cart or extract the example and SDKs.
+Get the [self-hosted alpha for macOS or Linux](https://github.com/mvplab-ai/boxmyagent/releases/tag/v0.1.0-alpha.2). Install the command-line tools, try the shopping cart or extract the example and SDKs.
+
+## One-line install
+
+```sh
+curl -fsSL https://get.boxmyagent.com | sh
+```
+
+Check the install with `boxmyagent --version`. If needed, add the install directory to your shell with `export PATH="$HOME/.local/bin:$PATH"`. This installs the CLI and MCP adapter only. Use a regular account without `sudo`.
+
+The short URL serves the [release helper](https://github.com/mvplab-ai/boxmyagent/releases/download/v0.1.0-alpha.2/install.sh). It checks the native executable against the published checksums before running it. To read the script first, [save it to a file](install.md#install-with-curl). If you already have a different version, [review the upgrade instructions](install.md#change-the-destination-or-update).
 
 ## Choose a setup
 
@@ -26,12 +36,12 @@ Use a regular account on macOS or Linux. No GitHub account is required. The comm
 download=$(mktemp -d /tmp/boxmyagent.XXXXXXXX) &&
   cd "$download" &&
   curl -fL --proto '=https' -o install.sh.part \
-    https://github.com/mvplab-ai/boxmyagent/releases/download/v0.1.0-alpha.1/install.sh &&
+    https://github.com/mvplab-ai/boxmyagent/releases/download/v0.1.0-alpha.2/install.sh &&
   mv install.sh.part install.sh &&
   cat install.sh
 ```
 
-Read the script before continuing. It selects the installer for your system, downloads it and `SHA256SUMS` from [the same release](https://github.com/mvplab-ai/boxmyagent/releases/tag/v0.1.0-alpha.1), checks the matching digest and passes your options to the installer. If you prefer, [verify the executable directly](install.md#download-and-verify-the-installer) or [download in a browser](install.md#download-in-a-browser).
+Read the script before continuing. It selects the installer for your system, downloads it and `SHA256SUMS` from [the same release](https://github.com/mvplab-ai/boxmyagent/releases/tag/v0.1.0-alpha.2), checks the matching digest and passes your options to the installer. If you prefer, [verify the executable directly](install.md#download-and-verify-the-installer) or [download in a browser](install.md#download-in-a-browser).
 
 This alpha has no Apple Developer ID signature or notarization. If macOS blocks execution, leave its protections enabled and [check your options](first-error.md#the-installer-stopped).
 
@@ -43,7 +53,7 @@ sh install.sh &&
   boxmyagent --version
 ```
 
-Expect version `v0.1.0-alpha.1`. This installs only `boxmyagent` and `boxmyagent-mcp` in `~/.local/bin`. The tools have no glibc requirement. To find them in future terminals, add `export PATH="$HOME/.local/bin:$PATH"` to your shell profile.
+Expect version `v0.1.0-alpha.2`. This installs only `boxmyagent` and `boxmyagent-mcp` in `~/.local/bin`. The tools have no glibc requirement. To find them in future terminals, add `export PATH="$HOME/.local/bin:$PATH"` to your shell profile.
 
 The helper downloads the matching installer each time. In the same folder you can run `sh install.sh --check` or [unpack the sample](install.md#unpack-the-sample-and-sdks). Once finished, leave the temporary folder, check the path saved in `$download` and remove only the helper files you downloaded. If you verified the binary manually, use `"$installer"` in place of `sh install.sh` below.
 
@@ -52,11 +62,17 @@ The helper downloads the matching installer each time. In the same folder you ca
 If you already use `gh`, you can download the same helper with this command in a new empty directory. The helper itself uses `curl`. Review the file, then use the [client install step](install.md#install-with-curl) starting at `sh install.sh`, or run the demo below.
 
 ```sh
-gh release download v0.1.0-alpha.1 --repo mvplab-ai/boxmyagent --pattern install.sh &&
+gh release download v0.1.0-alpha.2 --repo mvplab-ai/boxmyagent --pattern install.sh &&
   cat install.sh
 ```
 
 ## Run the bundled demo
+
+```sh
+curl -fsSL https://get.boxmyagent.com | sh -s -- --demo
+```
+
+This one-time command runs without installing. It needs at least 128 MiB for the workspace plus the controller’s 1 GiB free-space reserve on the temporary filesystem. Use `TMPDIR` to select a larger filesystem if necessary.
 
 Use Python 3.10 or later and a regular account. The packaged Linux controller requires glibc 2.34 or later. The local demo also needs `/usr/bin/python3`, `unshare` from util-linux, bubblewrap (`bwrap`) and unprivileged user and network namespaces. On macOS, use a running Podman machine with these Linux prerequisites, the same CPU architecture as the installer, SSH access and your home directory shared. You can skip Go, Make and the build image.
 
@@ -75,7 +91,7 @@ The demo starts a temporary Linux controller, runs two tests, verifies the saved
 From the folder containing `install.sh`, pick a new absolute path. The last command enters the directory only after extraction succeeds. If you used manual verification, substitute `"$installer"` for `sh install.sh` in the second line.
 
 ```sh
-kit="$HOME/boxmyagent-v0.1.0-alpha.1"
+kit="$HOME/boxmyagent-v0.1.0-alpha.2"
 sh install.sh --unpack "$kit" && cd "$kit"
 ```
 
@@ -91,7 +107,7 @@ If a different client is already present, review both files before choosing `sh 
 
 ## Download and verify the installer
 
-Choose this path to download and verify the native executable directly. Never use `sudo`. The block below uses `curl` to fetch [v0.1.0-alpha.1](https://github.com/mvplab-ai/boxmyagent/releases/tag/v0.1.0-alpha.1) without a sign-in. If you use a browser, [choose your download](install.md#download-in-a-browser) first. For a one-time test without installing anything, read [Run the bundled demo](install.md#run-the-bundled-demo) before pasting.
+Choose this path to download and verify the native executable directly. Never use `sudo`. The block below uses `curl` to fetch [v0.1.0-alpha.2](https://github.com/mvplab-ai/boxmyagent/releases/tag/v0.1.0-alpha.2) without a sign-in. If you use a browser, [choose your download](install.md#download-in-a-browser) first. For a one-time test without installing anything, read [Run the bundled demo](install.md#run-the-bundled-demo) before pasting.
 
 Copy the whole block into one terminal. It selects the installer, downloads it and `SHA256SUMS` into a fresh private directory, and checks the exact filename before allowing execution. If any step fails, [check the error](first-error.md#the-installer-stopped) before continuing.
 
@@ -116,7 +132,7 @@ fetch_boxmyagent() (
   tmp=$(mktemp -d /tmp/boxmyagent.XXXXXXXX) || exit 1
   cd "$tmp" || exit 1
   if [ "$#" -eq 0 ]; then
-    base=https://github.com/mvplab-ai/boxmyagent/releases/download/v0.1.0-alpha.1
+    base=https://github.com/mvplab-ai/boxmyagent/releases/download/v0.1.0-alpha.2
     curl -fL --proto '=https' -o "$file" "$base/$file" || exit 1
     curl -fL --proto '=https' -o SHA256SUMS "$base/SHA256SUMS" || exit 1
   else
@@ -150,14 +166,14 @@ Keep this terminal open. The variable `$installer` holds the full path to the ve
 
 ## Download in a browser
 
-Run `uname -s` and `uname -m` in your terminal. From [v0.1.0-alpha.1](https://github.com/mvplab-ai/boxmyagent/releases/tag/v0.1.0-alpha.1), save **both** [SHA256SUMS](https://github.com/mvplab-ai/boxmyagent/releases/download/v0.1.0-alpha.1/SHA256SUMS) and the matching installer below in a new folder named `boxmyagent` inside Downloads. Keep their exact names.
+Run `uname -s` and `uname -m` in your terminal. From [v0.1.0-alpha.2](https://github.com/mvplab-ai/boxmyagent/releases/tag/v0.1.0-alpha.2), save **both** [SHA256SUMS](https://github.com/mvplab-ai/boxmyagent/releases/download/v0.1.0-alpha.2/SHA256SUMS) and the matching installer below in a new folder named `boxmyagent` inside Downloads. Keep their exact names.
 
 | Operating system | Processor | File |
 | --- | --- | --- |
-| Darwin (macOS) | arm64 | [boxmyagent-install-darwin-arm64](https://github.com/mvplab-ai/boxmyagent/releases/download/v0.1.0-alpha.1/boxmyagent-install-darwin-arm64) |
-| Darwin (macOS) | x86_64 | [boxmyagent-install-darwin-amd64](https://github.com/mvplab-ai/boxmyagent/releases/download/v0.1.0-alpha.1/boxmyagent-install-darwin-amd64) |
-| Linux | aarch64 or arm64 | [boxmyagent-install-linux-arm64](https://github.com/mvplab-ai/boxmyagent/releases/download/v0.1.0-alpha.1/boxmyagent-install-linux-arm64) |
-| Linux | x86_64 or amd64 | [boxmyagent-install-linux-amd64](https://github.com/mvplab-ai/boxmyagent/releases/download/v0.1.0-alpha.1/boxmyagent-install-linux-amd64) |
+| Darwin (macOS) | arm64 | [boxmyagent-install-darwin-arm64](https://github.com/mvplab-ai/boxmyagent/releases/download/v0.1.0-alpha.2/boxmyagent-install-darwin-arm64) |
+| Darwin (macOS) | x86_64 | [boxmyagent-install-darwin-amd64](https://github.com/mvplab-ai/boxmyagent/releases/download/v0.1.0-alpha.2/boxmyagent-install-darwin-amd64) |
+| Linux | aarch64 or arm64 | [boxmyagent-install-linux-arm64](https://github.com/mvplab-ai/boxmyagent/releases/download/v0.1.0-alpha.2/boxmyagent-install-linux-arm64) |
+| Linux | x86_64 or amd64 | [boxmyagent-install-linux-amd64](https://github.com/mvplab-ai/boxmyagent/releases/download/v0.1.0-alpha.2/boxmyagent-install-linux-amd64) |
 
 In the [download block](install.md#download-and-verify-the-installer), change only `installer=$(fetch_boxmyagent)` to `installer=$(fetch_boxmyagent "$HOME/Downloads/boxmyagent")`. Keep the trailing `&&` and run the entire edited block. This uses the two local files and the same checksum check. If macOS blocks execution, stop and check with your administrator. Apple Developer ID signing and notarization are unavailable in this alpha.
 
@@ -175,7 +191,7 @@ git rev-parse HEAD
 
 For a reproducible deployment, ask the operator for the approved commit ID. In a clean checkout, use `git checkout --detach "$REVISION"` after setting `REVISION` to that ID. Confirm that `git rev-parse HEAD` prints the expected commit. An operator-supplied source archive should come with its own integrity and revision information.
 
-To build this alpha from a clean checkout, use `git checkout --detach v0.1.0-alpha.1`. Build the client as an ordinary user.
+To build this alpha from a clean checkout, use `git checkout --detach v0.1.0-alpha.2`. Build the client as an ordinary user.
 
 If you already have a matching CLI and a controller, skip ahead to [checking your connection](install.md#connect-to-a-private-controller).
 

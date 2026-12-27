@@ -1,41 +1,32 @@
 # BoxMyAgent
 
-Run code in a disposable Linux workspace on hardware you control. Give two agents the same checkout, let them try different fixes, then keep the test reports after both workspaces are gone.
-
-BoxMyAgent is free to self-host. The CLI, Python and TypeScript SDKs, HTTP API and MCP server share the same run records. You can use the examples without an AI model, a GPU or a vendor account.
-
-**[Download v0.1.0-alpha.1](https://github.com/mvplab-ai/boxmyagent/releases/tag/v0.1.0-alpha.1)** · [Installation](website/pages/install.md#install-with-curl) · [Start here](website/pages/start-here.md) · [First real run](website/pages/quickstart.md) · [All demos](demos/README.md) · [Diagrams](website/pages/diagrams.md) · [Documentation](docs/README.md) · [Developer wiki](wiki/Home.md)
-
-[![Watch the 42-second demo. A test charges 12 instead of 15. Recover its report, fix the cart, and verify the second run.](demos/first-run.jpg)](demos/first-run.mp4)
-
-**[Watch the first run · 0:42](demos/first-run.mp4)** · [Download the terminal recording](demos/first-run.cast) · [Read the transcript](demos/README.md#fix-a-failing-cart-test) · [Get the sample](examples/first-run/README.md)
+Run code in disposable Linux sandboxes on your own hardware. Give two coding agents the same checkout, compare their fixes and keep the reports after cleanup. Free to self-host.
 
 ## Install the client
 
-The [self-hosted alpha](https://github.com/mvplab-ai/boxmyagent/releases/tag/v0.1.0-alpha.1) runs on macOS and Linux on arm64 or amd64. Use it to evaluate trusted examples on infrastructure you control. No account, Go toolchain or source checkout is required to download the client.
-
-Use your regular account. Download the helper into a new temporary folder and read the script it prints. Stop if the download fails. Never run the helper or native installer with `sudo`.
-
 ```sh
-download=$(mktemp -d /tmp/boxmyagent.XXXXXXXX) &&
-  cd "$download" &&
-  curl -fL --proto '=https' -o install.sh.part \
-    https://github.com/mvplab-ai/boxmyagent/releases/download/v0.1.0-alpha.1/install.sh &&
-  mv install.sh.part install.sh &&
-  cat install.sh
+curl -fsSL https://get.boxmyagent.com | sh
 ```
 
-The helper checks the matching installer's SHA-256 digest before executing it. After review, run the following in the same terminal.
+macOS and Linux · ARM64 and x86-64 · No account, compiler or `sudo`.
+
+Run `boxmyagent --version`. If your shell can’t find it, run `export PATH="$HOME/.local/bin:$PATH"`. The installer puts the CLI and MCP adapter in `~/.local/bin`. [Review the script](scripts/install.sh) or [verify a download yourself](website/pages/install.md#download-and-verify-the-installer).
+
+[Download v0.1.0-alpha.2](https://github.com/mvplab-ai/boxmyagent/releases/tag/v0.1.0-alpha.2) · [Connect a controller](website/pages/install.md#connect-to-a-private-controller) · [Documentation](docs/README.md) · [Diagrams](website/pages/diagrams.md) · [Developer wiki](wiki/Home.md)
+
+## Try it without installing
 
 ```sh
-sh install.sh &&
-  export PATH="$HOME/.local/bin:$PATH" &&
-  boxmyagent --version
+curl -fsSL https://get.boxmyagent.com | sh -s -- --demo
 ```
 
-This adds only `boxmyagent` and `boxmyagent-mcp` to `~/.local/bin`. [Connect to a controller](website/pages/install.md#connect-to-a-private-controller) or [unpack the sample and SDKs](website/pages/install.md#unpack-the-sample-and-sdks). You can also [verify the binary manually](website/pages/install.md#download-and-verify-the-installer) or [download in a browser](website/pages/install.md#download-in-a-browser). This alpha has no Apple Developer ID signature or notarization.
+[![The recorded demo catches missing shipping, recovers the report, fixes the copy and passes both tests.](demos/checkout.gif)](demos/first-run.mp4)
 
-**Just want to try it?** After reviewing the helper, skip the install step and run `sh install.sh --demo`. The [trusted cart demo](website/pages/install.md#run-the-bundled-demo) uses a temporary Linux controller on your host or a prepared Mac Podman machine. The controller requires glibc 2.34 or later. The demo checks the original failure, the fix and both XML reports, then removes the temporary controller, keys and reports.
+The demo needs Python 3.10+ and a [prepared Linux host or Mac Podman machine](website/pages/install.md#run-the-bundled-demo). It starts a temporary controller, runs the trusted example and cleans up. The client install above starts no service.
+
+[Watch the 42-second walkthrough](demos/first-run.mp4) · [Read the transcript](demos/README.md#fix-a-failing-cart-test) · [All 34 demos](demos/README.md) · [Run the steps yourself](website/pages/quickstart.md)
+
+**Alpha limits.** The development runtime shares the Linux kernel. Use trusted examples. The packaged Linux controller needs glibc 2.34 or later. The Mac binaries have no Developer ID signature or notarization.
 
 ## Start without a server
 

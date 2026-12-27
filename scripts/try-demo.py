@@ -63,13 +63,17 @@ def cli(cart, env, *args, expected=0):
     reply = subprocess.run(command, cwd=cart, env=env, stdin=subprocess.DEVNULL,
                            capture_output=True, timeout=90)
     if reply.returncode != expected:
+        if reply.returncode == 125 and b'"code":"capacity"' in reply.stdout:
+            raise RuntimeError("The cart needs 128 MiB plus the 1 GiB recovery reserve. "
+                               "Choose a larger temporary filesystem with TMPDIR.")
         raise RuntimeError(f"boxmyagent {args[0]} returned {reply.returncode}, expected {expected}.")
     return json.loads(reply.stdout)
 
 
 def check_run(tmp, env, expected):
     cart = tmp / "cart"
-    result = cli(cart, env, "run", "--network", "none", "--collect", REPORT,
+    # The tiny cart should fit on a small tmpfs. Preserve the controller's recovery reserve.
+    result = cli(cart, env, "run", "--disk-mb", "128", "--network", "none", "--collect", REPORT,
                  "--", "python3", "-B", "run_tests.py", expected=expected)
     run_id = result.get("run_id")
     if (not run_id or result.get("state") != ("failed" if expected else "succeeded") or

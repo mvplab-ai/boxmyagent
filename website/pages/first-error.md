@@ -23,7 +23,7 @@ For a real run ID, start the [terminal quickstart](quickstart.md). A browser dow
 
 ## The installer stopped
 
-- **GitHub returns 404 or access denied.** Open the [alpha release](https://github.com/mvplab-ai/boxmyagent/releases/tag/v0.1.0-alpha.1) and check the exact tag and filename. The files are public. If your network blocks command-line downloads, use [the browser instructions](install.md#download-in-a-browser).
+- **GitHub returns 404 or access denied.** Open the [alpha release](https://github.com/mvplab-ai/boxmyagent/releases/tag/v0.1.0-alpha.2) and check the exact tag and filename. The files are public. If your network blocks command-line downloads, use [the browser instructions](install.md#download-in-a-browser).
 - **Missing file or checksum mismatch.** Stop. Never make the file executable or run it after a failed check. Download a fresh matching pair from the same release and repeat [verification](install.md#download-and-verify-the-installer). If it fails again, tell the maintainer which asset failed.
 - **Wrong processor or operating system.** Compare `uname -s` and `uname -m` with the [asset table](install.md#download-in-a-browser). On a Mac, also check that the Podman machine uses the same architecture before running a demo.
 - **macOS blocks the executable.** The Mac installer has no Developer ID signature or notarization. Leave the system protections enabled. Ask your administrator whether this build is approved or use the [reviewed source path](install.md#get-the-source) if permitted.

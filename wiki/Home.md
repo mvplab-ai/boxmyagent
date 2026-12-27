@@ -2,7 +2,7 @@
 
 How do you tell which agent change actually worked when the terminal disappears halfway through a test? Start with two disposable workspaces, save their IDs and compare the reports. These guides live beside the source so each checkout carries the instructions for its own revision.
 
-**Try the self-hosted alpha** · [Download v0.1.0-alpha.1](https://github.com/mvplab-ai/boxmyagent/releases/tag/v0.1.0-alpha.1) and [verify your installer](../website/pages/install.md#install-with-curl). The default install adds the CLI and MCP adapter. Use [the bundled demo](../website/pages/install.md#run-the-bundled-demo) to try the cart without installing, or [unpack the kit](../website/pages/install.md#unpack-the-sample-and-sdks) to follow the exercises.
+**Try the self-hosted alpha** · [Download v0.1.0-alpha.2](https://github.com/mvplab-ai/boxmyagent/releases/tag/v0.1.0-alpha.2) and [verify your installer](../website/pages/install.md#install-with-curl). The default install adds the CLI and MCP adapter. Use [the bundled demo](../website/pages/install.md#run-the-bundled-demo) to try the cart without installing, or [unpack the kit](../website/pages/install.md#unpack-the-sample-and-sdks) to follow the exercises.
 
 **New to sandboxes?** [Start with the browser exercise](../website/pages/start-here.md). [Watch the demos](../demos/README.md) or [follow the diagrams](../website/pages/diagrams.md), then [check your answers](../website/pages/practice.md). If a command fails, [start with the symptom](../website/pages/first-error.md).
 

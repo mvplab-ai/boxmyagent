@@ -4,6 +4,12 @@ BoxMyAgent runs code in isolated Linux workspaces on your own hardware. Give two
 
 [Start here](start-here.md) to try the cart in your browser, [watch a recorded demo](demos.md) or [trace the system](diagrams.md).
 
+## Install the CLI
+
+```sh
+curl -fsSL https://get.boxmyagent.com | sh
+```
+
 ## Try the prebuilt demo
 
 Use the [macOS or Linux installer](install.md). With Python and a prepared Linux host or Podman machine, the `--demo` option runs the trusted cart without installing tools or compiling source. The [installer guide](install.md#run-the-bundled-demo) lists the host prerequisites.

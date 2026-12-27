@@ -4,7 +4,7 @@ BoxMyAgent gives each AI agent an isolated Linux workspace on your own hardware.
 
 ## First time here?
 
-For a real run, [download the macOS or Linux alpha](https://github.com/mvplab-ai/boxmyagent/releases/tag/v0.1.0-alpha.1) and [verify it](install.md#install-with-curl). Use [the bundled demo](install.md#run-the-bundled-demo) to run the trusted cart without installing, or install the client to connect to an existing project.
+For a real run, [download the macOS or Linux alpha](https://github.com/mvplab-ai/boxmyagent/releases/tag/v0.1.0-alpha.2) and [verify it](install.md#install-with-curl). Use [the bundled demo](install.md#run-the-bundled-demo) to run the trusted cart without installing, or install the client to connect to an existing project.
 
 [Try the cart](start-here.md) in your browser. Change the shipping fee and predict which test fails. Then [watch the run](demos.md) or follow the [quickstart](quickstart.md) in a disposable workspace. You can complete the browser exercise without a server, API key or model.
 

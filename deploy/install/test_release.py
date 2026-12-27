@@ -24,7 +24,7 @@ class Downloads(unittest.TestCase):
             command("uname", 'case "$1" in -s) echo "$SYSTEM";; -m) echo "$MACHINE";; esac\n')
             command("curl", r'''while [ "$1" != --output ]; do shift; done
 name=${2##*/}
-[ "$3" = "https://github.com/mvplab-ai/boxmyagent/releases/download/v0.1.0-alpha.1/$name" ]
+[ "$3" = "https://github.com/mvplab-ai/boxmyagent/releases/download/v0.1.0-alpha.2/$name" ]
 if [ "$name" != SHA256SUMS ]; then
     [ "$name" = "$ASSET" ]
     printf '%s\n' '#!/bin/sh' 'printf "%s" "$*" > "$RESULT"' > "$2"

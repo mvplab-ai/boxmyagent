@@ -13,7 +13,7 @@ You can start with any row. No AI account, model or GPU is needed for this examp
 | Run the tests and keep the report myself | A terminal, the sample and a temporary or existing controller | [Unpack the kit](install.md#unpack-the-sample-and-sdks) and [run the quickstart](quickstart.md). |
 | Practice and check my answers | Just this page, a CLI or an earlier run ID | [Pick an exercise](practice.md). Each one lists what it needs. |
 
-For either real run, start with the [self-hosted alpha](https://github.com/mvplab-ai/boxmyagent/releases/tag/v0.1.0-alpha.1) and [verify your installer](install.md#install-with-curl). There is no need to build the project from source.
+For either real run, start with the [self-hosted alpha](https://github.com/mvplab-ai/boxmyagent/releases/tag/v0.1.0-alpha.2) and [verify your installer](install.md#install-with-curl). There is no need to build the project from source.
 
 Prefer to watch first? Open the [guided demos](demos.md). To see where your files go, follow the [diagrams](diagrams.md).
 

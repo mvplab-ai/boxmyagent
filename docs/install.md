@@ -1,8 +1,8 @@
 # Install BoxMyAgent
 
-Choose the [v0.1.0-alpha.1 installer](https://github.com/mvplab-ai/boxmyagent/releases/tag/v0.1.0-alpha.1) for a Mac or Linux client. The [Linux server procedure](#linux-server) separately sets up a private controller with Docker Engine, a qualified gVisor runtime and a loopback HTTPS listener. It uses a local image and exposes no public listener.
+Choose the [v0.1.0-alpha.2 installer](https://github.com/mvplab-ai/boxmyagent/releases/tag/v0.1.0-alpha.2) for a Mac or Linux client. The [Linux server procedure](#linux-server) separately sets up a private controller with Docker Engine, a qualified gVisor runtime and a loopback HTTPS listener. It uses a local image and exposes no public listener.
 
-If you are reading this file in an extracted kit, use the [guide for this release](https://github.com/mvplab-ai/boxmyagent/blob/v0.1.0-alpha.1/docs/install.md) to follow links into the source tree.
+If you are reading this file in an extracted kit, use the [guide for this release](https://github.com/mvplab-ai/boxmyagent/blob/v0.1.0-alpha.2/docs/install.md) to follow links into the source tree.
 
 ## CLI and MCP server
 

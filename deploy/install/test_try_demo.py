@@ -28,6 +28,17 @@ class TryDemo(unittest.TestCase):
         self.assertEqual({p.relative_to(cart).as_posix() for p in cart.rglob("*") if p.is_file()},
                          {"run_tests.py", "tests/test_total.py", "README.md", ".boxmyagentignore"})
 
+    def test_cart_uses_a_small_offline_workspace(self):
+        check = self.demo["check_run"]
+        cli = Mock(side_effect=RuntimeError("stop at submission"))
+        with patch.dict(check.__globals__, cli=cli):
+            with self.assertRaisesRegex(RuntimeError, "stop at submission"):
+                check(self.work, {}, 1)
+        args = cli.call_args.args
+        self.assertIn("--disk-mb", args)
+        self.assertEqual(args[args.index("--disk-mb") + 1], "128")
+        self.assertEqual(args[args.index("--network") + 1], "none")
+
     def test_rejects_incomplete_cleanup_and_wrong_failure(self):
         receipt = dict(run_id="run_a", outcome="exited", exit_code=1, state="failed",
                        artifact_status="saved", cleanup_status="pending")

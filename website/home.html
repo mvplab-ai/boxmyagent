@@ -3,7 +3,7 @@
     <div class="intro">
       <h1>A sandbox for<br>every AI agent.</h1>
       <p>Run code in isolated Linux workspaces on your own hardware. Try competing fixes in parallel and keep the test reports after cleanup.</p>
-      <div class="actions"><a class="primary" href="docs/install/index.html">Install BoxMyAgent @next@</a><a class="secondary" href="#watch">@wave@ Watch a run</a></div>
+      <div class="actions"><a class="primary" href="#install">Install BoxMyAgent @next@</a><a class="secondary" href="#watch">@wave@ Watch a run</a></div>
     </div>
     <div class="art"><img src="checkout.svg" width="560" height="398" alt="The same checkout branches into two separate Linux workspaces, one for the original code and one for a patch."></div>
   </section>
@@ -38,15 +38,12 @@
     </div>
     @first-run@
   </section>
-  <section class="start">
-    <div><h2>Try it without a build</h2>
-      <p>On a prepared Linux host or a Mac with a running Podman machine, the installer can run the cart, recover its report and test the fix. Download the helper to a new folder. Review it, then run <code>sh install.sh --demo</code>.</p>
-      <a class="text-link" href="docs/install/index.html">Choose an installer @next@</a>
+  <section class="start" id="install">
+    <div><h2>Install the CLI</h2>
+      <p>One command installs the CLI and MCP adapter on macOS or Linux. No compiler, account or administrator access required.</p>
+      <a class="text-link" href="docs/install/index.html">Installation and verification @next@</a>
     </div>
-    <div class="sample"><div class="samplebar">Terminal<button class="copy" aria-label="Copy commands" title="Copy commands">@copy@</button></div><pre><code>base=https://github.com/mvplab-ai/boxmyagent
-curl -fL --proto '=https' -o install.sh.part \
-  "$base/releases/download/v0.1.0-alpha.1/install.sh" &amp;&amp;
-  mv install.sh.part install.sh &amp;&amp; cat install.sh</code></pre></div>
+    <div class="sample"><div class="samplebar">Terminal<button class="copy" aria-label="Copy commands" title="Copy commands">@copy@</button></div><pre><code>curl -fsSL https://get.boxmyagent.com | sh</code></pre></div>
   </section>
   <section class="resources" aria-labelledby="explore">
     <h2 id="explore">Explore the documentation</h2>

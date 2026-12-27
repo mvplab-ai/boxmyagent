@@ -11,7 +11,7 @@ go mod download
 go mod verify
 make test
 make docs-test
-python3 -I -B scripts/release.py --version v0.1.0-alpha.1 --out dist/v0.1.0-alpha.1
+python3 -I -B scripts/release.py --version v0.1.0-alpha.2 --out dist/v0.1.0-alpha.2
 ```
 
 The output directory must be new. The packager reads tracked files from `HEAD`. It builds the native CLI, MCP adapter and installer without CGO. Each kit includes a matching Linux controller with CGO SQLite and dynamically linked system glibc. Check the highest glibc version printed by the builder against the advertised minimum. The Mac kit places this controller under `bin/linux` for the Podman machine. The Linux kit adds the service launcher, preflight, systemd unit and the staging installer. No VM images or build caches are distributed.
