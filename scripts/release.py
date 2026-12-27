@@ -54,7 +54,7 @@ def build(source, target, arch, program, out, version, commit, cc=None):
     if cc:
         env["CC"] = cc
         args.append("-tags=netgo,osusergo,sqlite_omit_load_extension")
-        flags += " -linkmode external -extldflags=-Wl,--build-id=none"
+        flags += " -linkmode external -extldflags=-Wl,--as-needed,--build-id=none"
     subprocess.run([*args, "-ldflags", flags, "-o", out, "./cmd/" + program],
                    env=env, cwd=source, check=True)
 
@@ -123,12 +123,19 @@ def build_kit(source, work, target, arch, server, version, commit, sign=None):
 def package(source, work, out, arch, cc, version, commit):
     server = work / "boxmyagentd"
     build(source, "linux", arch, "boxmyagentd", server, version, commit, cc)
-    dynamic = subprocess.check_output(["readelf", "-d", server], text=True)
-    if re.findall(r"\(NEEDED\).*\[(.*?)\]", dynamic) != ["libc.so.6"]:
-        raise ValueError("expected a Linux controller linked only to the system C library")
-    symbols = subprocess.check_output(["readelf", "--version-info", server], text=True)
+    env = dict(os.environ, LC_ALL="C")
+    dynamic = subprocess.check_output(["readelf", "-Wd", server], text=True, env=env)
+    needed = set(re.findall(r"\(NEEDED\).*?\[([^]]+)\]", dynamic))
+    print(f"Linux {arch} dynamic dependencies: {sorted(needed)}", flush=True)
+    # glibc can record the platform loader as a direct dependency.
+    loader = {"arm64": "ld-linux-aarch64.so.1", "amd64": "ld-linux-x86-64.so.2"}[arch]
+    if "libc.so.6" not in needed or needed - {"libc.so.6", loader}:
+        raise ValueError(f"unexpected controller dependencies for {arch}: {sorted(needed)}")
+    symbols = subprocess.check_output(["readelf", "--version-info", server], text=True, env=env)
     glibc = max(tuple(map(int, v.split("."))) for v in re.findall(r"GLIBC_([0-9.]+)", symbols))
     print(f"Linux {arch} controller requires glibc {'.'.join(map(str, glibc))}", flush=True)
+    if glibc > (2, 34):
+        raise ValueError("controller requires a newer glibc than our published minimum")
     for target in ("linux", "darwin"):
         kit = build_kit(source, work, target, arch, server, version, commit)
         name = kit.name

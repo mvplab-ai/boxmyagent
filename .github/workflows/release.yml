@@ -23,7 +23,6 @@ jobs:
     uses: ./.github/workflows/ci.yml
 
   build:
-    needs: checks
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
@@ -78,7 +77,7 @@ jobs:
           retention-days: 1
 
   draft:
-    needs: build
+    needs: [checks, build]
     if: >-
       github.event_name == 'push' && github.repository == 'mvplab-ai/boxmyagent' &&
       github.ref_type == 'tag' && github.event.created && !github.event.deleted && !github.event.forced &&
