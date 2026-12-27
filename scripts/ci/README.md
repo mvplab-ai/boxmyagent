@@ -14,7 +14,7 @@ Choose the branch or tag with `--ref`. The optional override above sets the vers
 
 The x86-64 runner executes the Linux amd64 installer directly and the Linux arm64 installer with QEMU. Each check installs and verifies both client tools in a temporary directory, unpacks the kit, checks all four program identities and verifies a real SQLite backup and restore. The arm64 controller uses the cross compiler's glibc sysroot. The two macOS kits receive structural checks for Mach-O architectures, ZIP integrity and matching Linux controllers. These checks provide no macOS runtime or signing evidence.
 
-The native Linux runner also runs the packaged installer demo and [prepared bytecode proof](../../proof/latency/local_cache.py). Both checks use temporary development controllers, bubblewrap and the runner’s system Python. They verify the failing cart, the corrected cart, collected XML and cleanup. Only the second check enables the read-only cache.
+The native Linux runner also runs the packaged installer demo and [prepared bytecode proof](../../proof/latency/local_cache.py). Both checks use temporary development controllers, bubblewrap and the runner’s system Python. They verify the failing cart, the corrected cart, collected XML and cleanup. Only the second check enables the read-only cache. The disposable Ubuntu build job loads a temporary AppArmor profile for these two non-root test processes to create user namespaces. The job removes it on exit. The installer does not set host policy.
 
 ## Review a release draft
 

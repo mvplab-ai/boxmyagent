@@ -52,6 +52,8 @@ A successful `--demo` reports **Both tests passed** and **Demo complete**. It re
 
 If it stopped early, [check the runtime requirements](install.md#run-the-bundled-demo). On Linux, confirm glibc 2.34 or later with `getconf GNU_LIBC_VERSION` and check `/usr/bin/python3`, `bwrap`, `unshare` and support for unprivileged user and network namespaces. On a Mac check the same tools and glibc version inside the running Podman machine and confirm SSH and shared home access. The bundled demo does not need a Go image.
 
+If the Linux namespace probe fails, check whether the host permits unprivileged user and network namespaces. Ubuntu can restrict user namespaces through [AppArmor](https://documentation.ubuntu.com/release-notes/24.04/). The demo also needs bubblewrap with `--disable-userns` and `--sync-fd`. Use a compatible development VM or ask your administrator to review the controller’s permissions. The installer leaves system policy unchanged.
+
 ## The controller is unreachable
 
 Installing the client alone starts no service. First [connect to your project](install.md#connect-to-a-private-controller) or [start a temporary controller](quickstart.md#choose-a-starting-point).

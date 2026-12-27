@@ -61,9 +61,20 @@ jobs:
       - name: Verify the native Linux demo and read-only Python cache
         run: |
           installer="$RUNNER_TEMP/release/boxmyagent-install-linux-amd64"
-          "$installer" --demo
           "$installer" --unpack "$RUNNER_TEMP/local-kit"
-          python3 -I -B proof/latency/local_cache.py "$RUNNER_TEMP/local-kit"
+          # Ubuntu restricts unprivileged user namespaces. Apply the exception
+          # only to the two non-root tests on this disposable build runner.
+          profile="$RUNNER_TEMP/boxmyagent-ci"
+          cat > "$profile" <<'PROFILE'
+          abi <abi/4.0>,
+          profile boxmyagent-ci flags=(unconfined) {
+            userns,
+          }
+          PROFILE
+          sudo apparmor_parser -a "$profile"
+          trap 'sudo apparmor_parser -R "$profile"' EXIT
+          aa-exec -p boxmyagent-ci -- "$installer" --demo
+          aa-exec -p boxmyagent-ci -- python3 -I -B proof/latency/local_cache.py "$RUNNER_TEMP/local-kit"
       - name: Transfer verified Linux assets only for a new upstream tag
         if: >-
           github.event_name == 'push' && github.repository == 'mvplab-ai/boxmyagent' &&
