@@ -16,11 +16,17 @@ def require(ok, reason):
         raise RuntimeError(reason)
 
 
-def get(path, media, *, agent="BoxMyAgent-Site-Check", span=None):
-    headers = {"Accept": media, "User-Agent": agent}
+def fetch(url, **headers):
+    # Identify our monitoring client consistently, even across different hostnames.
+    request = Request(url, headers={"User-Agent": "BoxMyAgent-Site-Check/1.0", **headers})
+    return urlopen(request, timeout=20)
+
+
+def get(path, media, *, span=None):
+    headers = {"Accept": media}
     if span:
         headers["Range"] = "bytes=" + span
-    with urlopen(Request(ORIGIN + path, headers=headers), timeout=20) as response:
+    with fetch(ORIGIN + path, **headers) as response:
         require(response.url == ORIGIN + path, "unexpected redirect for " + path)
         require(response.status == (206 if span else 200), "wrong status for " + path)
         require(response.headers.get_content_type() == media, "wrong type for " + path)
@@ -36,7 +42,7 @@ def main():
     require(len(urls) == len(manifest) and urls == {page["url"] for page in manifest},
             "canonical map and sitemap disagree")
     require(ORIGIN + "/sitemap.xml" in get("/robots.txt", "text/plain").decode(), "missing sitemap")
-    guide = get("/llms.txt", "text/plain", agent="OAI-SearchBot").decode()
+    guide = get("/llms.txt", "text/plain").decode()
     require("BoxMyAgent" in get("/AGENTS.md", "text/markdown").decode(), "missing agent guide")
     require("linkset" in json.loads(get("/.well-known/api-catalog", "application/linkset+json")),
             "missing API discovery")
@@ -51,11 +57,11 @@ def main():
         md = get(path, "text/markdown").decode()
         require(md.startswith("# " + page["title"] + "\n"), path)
         time.sleep(.15)
-    with urlopen("https://www.boxmyagent.com/docs/?source=check", timeout=20) as redirected:
+    with fetch("https://www.boxmyagent.com/docs/?source=check") as redirected:
         require(redirected.url == ORIGIN + "/docs/?source=check", "www redirect lost path or query")
     video = get("/demos/first-run.mp4", "video/mp4", span="0-127")
     require(len(video) == 128 and b"ftyp" in video, "video seeking failed")
-    with urlopen("https://get.boxmyagent.com/", timeout=20) as helper:
+    with fetch("https://get.boxmyagent.com/") as helper:
         require(helper.read(100_000) == (ROOT / "scripts/install.sh").read_bytes(),
                 "installer hostname differs from the reviewed script")
     print(f"PASS {len(urls)} canonical pages and Markdown versions, sitemap, robots, agent guide, "
