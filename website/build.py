@@ -88,6 +88,7 @@ NAV = {
         ("errors", "Error reference", "help"),
     ],
     "Contributing": [
+        ("roadmap", "Roadmap and issues", "layers"),
         ("contributing", "Contributor guide", "book"),
         ("code-tour", "Source code tour", "layers"),
         ("change-guide", "A first change", "code"),
@@ -154,6 +155,8 @@ def target(url, home, markdown=False):
     if url.startswith(("https://", "http://", "#")):
         return url
     name, _, anchor = url.partition("#")
+    if name == "../../ROADMAP.md":
+        name = "roadmap.md"
     if name.endswith(".md") and name[:-3] in LABELS:
         return (
             home
@@ -405,10 +408,11 @@ def document(slug, page, home, origin, raw):
     nav = "".join(
         f'<a class="{"active" if active else ""}" href="{home + route(k)}index.html">{name}</a>'
         for k, name, active in [
-            ("intro", "Documentation", not landing and not api and slug not in ("demos", "for-agents")),
+            ("intro", "Documentation", not landing and not api and slug not in ("demos", "for-agents", "roadmap")),
             ("demos", "Demos", slug == "demos"),
             ("api", "API reference", api),
             ("for-agents", "For agents", slug == "for-agents"),
+            ("roadmap", "Roadmap", slug == "roadmap"),
         ]
     )
     top = f'<a class="identity" href="{home}index.html">{logo()}<span>{NAME}</span></a>'
@@ -487,6 +491,8 @@ def generate(destination, origin=""):
     contract = PROJECT / "docs/openapi.json"
     spec = json.loads(contract.read_text())
     sources = {p.stem: p.read_text() for p in (ROOT / "pages").glob("*.md")}
+    # Keep the repository and the handbook on one list of contributor tasks.
+    sources["roadmap"] = (PROJECT / "ROADMAP.md").read_text().replace("](website/pages/", "](")
     sources.update(reference(spec))
     if sources.keys() != LABELS.keys():
         raise ValueError("Update navigation for " + str(sources.keys() ^ LABELS.keys()))

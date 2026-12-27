@@ -237,6 +237,29 @@ class Site(unittest.TestCase):
                 self.assertTrue((root / "home.js").is_file())
                 self.assertTrue((root / "home.css").is_file())
 
+    def test_roadmap_uses_repository_tasks_in_both_exports(self):
+        source = (build.PROJECT / "ROADMAP.md").read_text()
+        issues = set(re.findall(r"https://github.com/mvplab-ai/boxmyagent/issues/\d+", source))
+        self.assertTrue(issues, "Link the current tasks from ROADMAP.md")
+        for origin in ("", "https://boxmyagent.com"):
+            with self.subTest(origin=origin), tempfile.TemporaryDirectory() as output:
+                root = Path(output)
+                build.generate(root, origin)
+                guide = root / "docs/roadmap"
+                page = (guide / "index.html").read_text()
+                markdown = (guide / "index.md").read_text()
+                for url in issues:
+                    self.assertIn(f'href="{url}"', page)
+                    self.assertIn(url, markdown)
+                self.assertNotIn("](website/pages/", markdown)
+                self.assertIn("docs/contributing/index.md", markdown)
+                self.assertIn("docs/roadmap/index.md", (root / "llms.txt").read_text())
+                self.assertIn("docs/roadmap/index.md", (root / "docs/contributing/index.md").read_text())
+                self.assertIn("docs/roadmap/", (root / "index.html").read_text())
+                if origin:
+                    self.assertIn("docs/roadmap/", (root / "sitemap.xml").read_text())
+                    self.assertIn("docs/roadmap/index.md", (root / "AGENTS.md").read_text())
+
     def test_benchmark_evidence_is_shipped_and_matches_pages(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

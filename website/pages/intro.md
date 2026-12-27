@@ -37,6 +37,7 @@ BoxMyAgent is free to self-host. You supply compute, storage and any model you c
 | Understand the system | [Architecture diagram](architecture.md) | [Follow the state transitions](lifecycle.md) |
 | Train an agent | [Build an RL environment](rl-environment.md) | [Replay a trajectory](rl-replay.md) |
 | Operate a service | [Host checklist](host-checklist.md) | [Run a restore drill](backup-restore.md) |
+| Pick a task | [Roadmap and first issues](../../ROADMAP.md) | [Open tasks without a server](https://github.com/mvplab-ai/boxmyagent/labels/no%20server%20needed) |
 | Submit a change | [Contributor guide](contributing.md) | [Source tour](code-tour.md) and [first change](change-guide.md) |
 
 Use the [ID glossary](glossary.md) to interpret a receipt, [error reference](errors.md) to investigate a failure or [agent guide](for-agents.md) to navigate the same documentation as Markdown.

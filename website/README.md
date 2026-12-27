@@ -16,6 +16,8 @@ Open the loopback server in your browser for the homepage, or visit `/docs/` for
 
 ## Maintain the reference
 
+The site builds [the contributor roadmap](../ROADMAP.md) from the repository root. Edit that file once for GitHub, the website and the offline handbook. Use `website/pages/name.md` links to handbook pages from the roadmap, `../../ROADMAP.md` in the other direction, and full HTTPS links for issues and milestones. When a task closes, update the starter list and the README together.
+
 - Edit source pages in `website/pages/`. Use one title, a short introductory paragraph and descriptive second-level headings. The small renderer supports paragraphs, flat lists, inline code, emphasis with double asterisks, fenced code, simple tables, and local Markdown links by filename. Use one source line per paragraph or list item. Embed no HTML. Use the existing architecture drawing or a reviewed SVG under `pages/figures/` for diagrams. Link to `../../docs/openapi.json` in page sources so both GitHub and the site can resolve the contract.
 - Add pages to `NAV` in `build.py`. Use durable slugs. Keep linked guides and examples current when changing the CLI. Run the tests before pushing.
 - Edit the controller's `docs/openapi.json` when API routes change. Run `make docs-reference` after changing the contract or its renderer. Commit the five matching route groups and the data model chapter under `website/pages/api-*.md` so GitHub readers and local builds use the same schema. Avoid editing these six generated pages by hand. The self-hosted site reads the live contract during generation. The test checks every operation and generated link.

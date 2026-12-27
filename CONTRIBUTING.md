@@ -1,43 +1,43 @@
 # Contributing to BoxMyAgent
 
-[First contribution](website/pages/contributing.md) · [Source tour](website/pages/code-tour.md) · [Practice change](website/pages/change-guide.md) · [Test selection](website/pages/testing.md) · [Handbook](docs/README.md)
+[Find a good first issue](https://github.com/mvplab-ai/boxmyagent/labels/good%20first%20issue) · [Roadmap](ROADMAP.md) · [Source tour](website/pages/code-tour.md) · [Test guide](website/pages/testing.md)
 
-A good first change fixes one observable problem and leaves a small test that would catch it again. You can work on checkout selection, client behavior, documentation or recovery tests without running a cloud machine. Use a local checkout and synthetic inputs.
+You can improve the CLI, an SDK or the docs on a laptop. The starting checks below use local fixtures. You do not need a cloud account, a controller or a GPU.
 
-[Issues](https://github.com/mvplab-ai/boxmyagent/issues) · [Roadmap](ROADMAP.md) · [Developer wiki](wiki/Home.md) · [Security](SECURITY.md)
+## Pick one issue
 
-## Pick a starting point
+Read the acceptance criteria and check the assignee, recent comments and linked pull requests. If someone is working on it, offer a separate test or choose another issue. Otherwise, leave a short comment explaining the case you plan to cover. For example, “I’ll test whether the SDK preserves the request ID when a run fails. I’ll also cover a response with no ID.”
 
-| If you want to… | Start here | A useful first contribution |
-| --- | --- | --- |
-| Walk through your first review | [From issue to pull request](website/pages/contributing.md) | Reproduce an issue and define success in the reporter's terms. |
-| Understand a request | [Source tour](website/pages/code-tour.md) | Trace a run ID from client submission to artifact recovery. |
-| Write a small regression test | [Worked change](website/pages/change-guide.md) | Practice changing a local preview using a temporary fixture. |
-| Pick a test environment | [Test matrix](website/pages/testing.md) | Identify the smallest check that would fail for the reported reason. |
-| Improve a guide | [Website conventions](website/README.md) | Follow the example from a clean checkout, then fix the first unclear step. |
+If you want to practice first, follow the [local CLI exercise](website/pages/change-guide.md). To propose a different task, [search the issues](https://github.com/mvplab-ai/boxmyagent/issues) and [describe the problem](#describe-the-problem-before-the-patch).
 
-For suspected data exposure, lost isolation or unauthorized execution, stop and use [SECURITY.md](SECURITY.md). Ordinary issues and pull requests are public. Keep technical disclosure and routine bug triage separate.
+For suspected data exposure, lost isolation or unauthorized execution, follow [SECURITY.md](SECURITY.md) privately. Ordinary issues and pull requests are public.
 
 ## Set up the checkout
 
-Run commands from the directory containing `go.mod`, `Makefile` and `website/`. Start by checking the revision and any local work you need to preserve.
+[Fork BoxMyAgent](https://github.com/mvplab-ai/boxmyagent/fork) on GitHub. Copy the HTTPS clone URL from your fork’s **Code** menu. For the default repository name, replace `YOUR-USERNAME` below with your GitHub name. If you already have a clone, check your local changes and remotes before switching branches.
 
 ```sh
+git clone https://github.com/YOUR-USERNAME/boxmyagent.git
+cd boxmyagent
+git switch -c first-contribution
 git status --short --branch
 git rev-parse HEAD
 ```
 
-- **Documentation** uses Python 3.10 or later and Make. No service or package install is needed. If the OpenAPI schema or reference generator changed, run `make docs-reference` and review the generated Markdown diff. Run `make docs-test`, then `make docs`. Open `bin/docs/index.html` for the homepage and `bin/docs/docs/index.html` for the reference.
-- **CLI and SDK work** uses Go 1.26.12 or later, a C toolchain for the race detector and SQLite, Python 3.10 or later, and Node.js 22.18 or later with TypeScript support. The installation tests also exercise OpenSSL. Use a reviewed dependency cache or download modules through your normal trusted Go configuration.
-- **A real guest** needs a Linux environment. The [Mac setup](website/pages/install.md) uses an existing Podman machine and a cached build image. The [Linux guide](docs/self-host.md) covers a single host. Keep development workloads restricted to trusted fixtures.
+## Run the check for your change
 
-For a code change, check the baseline before editing. Fetch dependencies only when needed.
+Run one matching command from the directory containing `go.mod` and `Makefile` before editing. Run it again after your change.
 
-```sh
-go mod download
-go mod verify
-make test
-```
+| Area | Tools | Starting check |
+| --- | --- | --- |
+| Documentation and navigation | Python 3.10+ and Make | `make docs-test` |
+| Python client | Python 3.10+ | `python3 -B -m unittest discover -s sdk/python -p test_boxmyagent.py` |
+| TypeScript client | Node.js 22.18+ with TypeScript support | `node --test sdk/typescript/boxmyagent.test.ts` |
+| CLI | Go 1.26.12+ | `go test -count=1 ./internal/cli` |
+
+For docs, run `make docs` and open `bin/docs/index.html`. Check the edited page and its Markdown version. Follow the [website conventions](website/README.md) and run `make docs-reference` if the OpenAPI schema or reference generator changed.
+
+For the wider code suite, `make test` uses all the tools above plus a C toolchain for the race detector and SQLite, and OpenSSL for installer tests. Use `go mod download` and `go mod verify` to prepare the Go modules if needed. A real guest needs a [Linux environment](docs/self-host.md) or the [Mac development setup](website/pages/install.md). Keep development workloads restricted to trusted fixtures.
 
 If a baseline check fails, record the command, revision, platform and first relevant error. Check the [troubleshooting guide](website/pages/troubleshooting.md). Separate that failure from the behavior you intend to change.
 
@@ -52,7 +52,7 @@ For example, “download failed” leaves the reviewer guessing. “After the di
 
 ## Make one reviewable change
 
-1. Use a topic branch in the authorized repository. Check the issue for any work already in progress. Keep generated files, credentials, snapshots and unrelated cleanup outside the patch.
+1. Keep the diff focused on the issue. Leave out generated build output, credentials, snapshots and unrelated cleanup.
 2. Add the smallest failing regression test beside the affected behavior. Confirm it fails for the intended reason. For a new feature, include the refusal path and the existing behavior callers rely on.
 3. Implement the change at the boundary responsible for it. Reuse established validation, retry and cleanup paths. Avoid introducing a dependency when the existing runtime already provides the behavior.
 4. Update the nearest example or guide in the same change. When a request or response changes, review the [OpenAPI contract](docs/openapi.json), [CLI](internal/cli/), [Python client](sdk/python/), [TypeScript client](sdk/typescript/) and [MCP adapter](internal/mcp/). Explain which clients are affected.
@@ -82,6 +82,8 @@ git diff --stat
 git diff --cached --stat
 ```
 
-Use the [pull request template](.github/pull_request_template.md). Link the issue, summarize the user-visible effect and provide a minimal verification sequence. Include a test that failed before the change, the observed result afterward, remaining gaps and cleanup status. State whether the change affects permissions, disk format, stored state or compatibility. Explain how to return to the previous behavior without losing work.
+Commit the files you reviewed. Confirm that `origin` points to your fork with `git remote get-url origin`, then publish your branch with `git push -u origin HEAD`. Open a pull request from that branch into `mvplab-ai/boxmyagent` on `main`.
+
+Use the [pull request template](.github/pull_request_template.md). Write `Closes #123` with the real issue number when your patch satisfies all the acceptance criteria. For partial work, use `Refs #123` and name the remaining step. Include the original failure, the command a reviewer can repeat, the result after the change, and any untested behavior. See the [first contribution walkthrough](website/pages/contributing.md) for an example.
 
 After review, repeat affected checks on the final revision. Record any change in scope or remaining prerequisite on the issue. Keep sensitive evidence and confidential reports private. Producing a build does not authorize publishing it.

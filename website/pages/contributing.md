@@ -1,37 +1,41 @@
 # From your first issue to a reviewed change
 
-Turn a user report into a focused patch, verify the behavior and give a reviewer a reproducible way to check the result.
+Pick a task you can test on your laptop, check what happens today and give a reviewer a way to repeat your result.
 
 ## Choose a task you can finish
 
-Begin with the repository's issue list and `ROADMAP.md`. Read the issue discussion before starting. If someone is already editing the same area, agree on a separate piece of work. A good first contribution has an observable result and a rollback you can describe in one sentence.
+Start with the [roadmap](../../ROADMAP.md) or [good first issues on GitHub](https://github.com/mvplab-ai/boxmyagent/labels/good%20first%20issue). Read the acceptance criteria, comments and linked pull requests. If someone has started, agree on a separate piece of work. Otherwise, comment with the behavior you plan to change and the test you’ll use.
 
-| Your environment | Good first task | Evidence to aim for |
-| --- | --- | --- |
-| Python and Make | Clarify a broken link, a missing prerequisite or a confusing error message in the docs | A working path through the offline site and the same instructions in Markdown |
-| A Go development machine | Reproduce a checkout selection or flag parsing problem | A focused test with a tiny temporary directory and no API credentials |
-| A prepared Linux development VM | Check a failed run, reattach to its logs and retrieve a report | The original IDs, expected exit code and verified cleanup using synthetic data |
-| Access to a qualified runtime | Extend an existing provider check in a disposable project | A positive test, a refusal case and evidence that all trial resources were retired |
+For example, “I’ll check how the SDK handles a missing request ID using a local HTTP fixture. I’ll verify that the original error message survives.”
 
-If the report involves an exposed credential, unexpected access to a different workspace or a possible isolation failure, stop ordinary triage. Follow the confidential reporting instructions in the checkout's `SECURITY.md`. Read the [security model](security.md) before reproducing anything involving real data.
+For suspected data exposure, lost isolation or unauthorized execution, use the [private reporting instructions](https://github.com/mvplab-ai/boxmyagent/blob/main/SECURITY.md). Keep credentials, private inputs and real customer data out of public issues and pull requests.
 
 ## Establish the starting point
 
-Use the [installation guide](install.md) to obtain an authorized checkout. Run these commands from its root. Note the branch and exact revision before changing anything.
+[Fork BoxMyAgent](https://github.com/mvplab-ai/boxmyagent/fork) on GitHub. Replace `YOUR-USERNAME` with your GitHub name in the clone URL or use the HTTPS URL from your fork’s Code menu. If you have a checkout already, check your local work before creating a new branch.
 
 ```sh
+git clone https://github.com/YOUR-USERNAME/boxmyagent.git
+cd boxmyagent
+git switch -c first-contribution
 git status --short --branch
 git rev-parse HEAD
-python3 --version
 ```
 
-Preserve any existing local changes. Use a topic branch for your work. For a documentation correction, Python 3.10 or later and Make are enough to exercise the renderer. For code changes, use the [test matrix](testing.md) to match the toolchain to the area you are editing.
+Pick the row that matches your issue. Run the command from the repository root and save the result. These checks need no cloud account or running sandbox.
 
-A first pass through the [cart example](quickstart.md) teaches a useful distinction. One test is supposed to fail. The controller can report that failure, save the XML and remove the workspace correctly. Treat each of those as a separate observation. The [two-patch comparison](compare-runs.md) adds a second checkout and a fresh terminal when you need to reproduce a reconnect problem.
+| Area | Tools | First check |
+| --- | --- | --- |
+| Documentation | Python 3.10+ and Make | `make docs-test` |
+| Python client | Python 3.10+ | `python3 -B -m unittest discover -s sdk/python -p test_boxmyagent.py` |
+| TypeScript client | Node.js 22.18+ | `node --test sdk/typescript/boxmyagent.test.ts` |
+| CLI | Go 1.26.12+ | `go test -count=1 ./internal/cli` |
+
+The [test matrix](testing.md) covers wider checks and environment requirements. If you have a prepared Linux development host, the [two-patch example](compare-runs.md) demonstrates how to verify a run after its client exits.
 
 ## Write a useful issue
 
-Use the **Reproducible problem** template when you can describe a failure. Use **Workflow request** for a missing capability. Both live in `.github/ISSUE_TEMPLATE/`. Keep the title focused on the user action and the unexpected result.
+Search the [existing issues](https://github.com/mvplab-ai/boxmyagent/issues) first. If you need to [open a new issue](https://github.com/mvplab-ai/boxmyagent/issues/new/choose), choose **Reproducible problem** for a failure or **Workflow request** for a missing capability. Keep the title focused on the user action and the unexpected result.
 
 Consider a report about a refused pull preview. Here is how to turn it into a check a second person can run.
 
@@ -42,7 +46,7 @@ Consider a report about a refused pull preview. Here is how to turn it into a ch
 - **Observed** — Record the actual client message and whether either copy changed.
 - **Cleanup** — Record whether you recovered both versions and removed the test workspace.
 
-This refusal is expected when the local checkout changes after a preview. Read the [workspace guide](workspaces.md) and inspect the relevant test before proposing a fix. If the refusal protected a local edit, the useful change may be to explain how to recover, rather than to remove the check.
+This refusal is expected when the local checkout changes after a preview. Read the [workspace guide](workspaces.md) and inspect the relevant test before proposing a fix. If the refusal protected a local edit, explain how to recover both versions in the guide.
 
 ## Trace one request
 
@@ -75,7 +79,9 @@ Open `bin/docs/index.html` and follow the documentation link. Search for the ter
 
 Read the entire diff. Check for changes to ignored-file handling, new network access, credential storage, stale state and cleanup on errors. Include untracked files in your review. Use `git diff --check` and `git diff --cached --check` to catch whitespace errors in both sets of changes.
 
-Use the repository's pull request template. A reviewer should be able to answer each question without guessing.
+Commit the files you reviewed. Check that `git remote get-url origin` points to your fork. Push your branch with `git push -u origin HEAD`. On GitHub, open a pull request into `mvplab-ai/boxmyagent` on `main` and fill in the [review template](https://github.com/mvplab-ai/boxmyagent/blob/main/.github/pull_request_template.md).
+
+Use `Closes #123` with the real issue number if your patch completes the task. For a partial contribution, use `Refs #123` and explain what remains.
 
 | Question | Include |
 | --- | --- |

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Find a first contribution
+    url: https://boxmyagent.com/docs/roadmap/
+    about: Choose an existing task by language, environment and acceptance criteria.
+  - name: Report a security concern privately
+    url: https://github.com/mvplab-ai/boxmyagent/blob/main/SECURITY.md
+    about: Follow the private reporting instructions for potential data exposure or isolation issues.

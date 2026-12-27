@@ -2,7 +2,7 @@
 
 Run code in disposable Linux sandboxes on your own hardware. Give two coding agents the same checkout, compare their fixes and keep the reports after cleanup. Free to self-host.
 
-[Website](https://boxmyagent.com/) · [Documentation](https://boxmyagent.com/docs/) · [Self-host on Linux](https://boxmyagent.com/docs/self-host/) · [Agent index](https://boxmyagent.com/llms.txt) · [OpenAPI JSON](https://boxmyagent.com/openapi.json)
+[Website](https://boxmyagent.com/) · [Documentation](https://boxmyagent.com/docs/) · [Roadmap](ROADMAP.md) · [Good first issues](https://github.com/mvplab-ai/boxmyagent/labels/good%20first%20issue) · [Self-host on Linux](https://boxmyagent.com/docs/self-host/) · [Agent index](https://boxmyagent.com/llms.txt) · [OpenAPI JSON](https://boxmyagent.com/openapi.json)
 
 ## BoxMyAgent or Boxfork?
 
@@ -159,6 +159,8 @@ Keep optional capabilities disabled until you qualify the target environment. Th
 
 ## Contribute
 
-Start with the [contributor guide](CONTRIBUTING.md), [source tour](website/pages/code-tour.md) and [first change](website/pages/change-guide.md). Use the [testing guide](website/pages/testing.md) to find the smallest check that exercises your change.
+Our next goal is a [runnable comparison of two agent fixes](https://github.com/mvplab-ai/boxmyagent/issues/5). Submit both candidates, close the terminal and recover the original reports without repeating either job.
+
+**First contribution?** Pick a [docs](https://github.com/mvplab-ai/boxmyagent/issues/1), [Go](https://github.com/mvplab-ai/boxmyagent/issues/2), [Python](https://github.com/mvplab-ai/boxmyagent/issues/3) or [TypeScript](https://github.com/mvplab-ai/boxmyagent/issues/4) task. All four start on a laptop without a controller. Check the issue for current work, then follow the [contributor guide](CONTRIBUTING.md) to run the relevant test and open a pull request.
 
 [Roadmap](ROADMAP.md) · [Issues](https://github.com/mvplab-ai/boxmyagent/issues) · [Security](SECURITY.md) · [Apache 2.0 license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)

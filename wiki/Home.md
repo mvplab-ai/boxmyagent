@@ -14,6 +14,10 @@ How do you tell which agent change actually worked when the terminal disappears 
 | Decide which isolation you need | [Choose a runtime](choose-a-runtime.md) | A list of host checks and supported fork modes |
 | Repeat a policy evaluation | [Replay an evaluation](replay-an-evaluation.md) | A saved trajectory and a verified replay in a fresh workspace |
 
+## Contribute to BoxMyAgent
+
+Start with the [roadmap](../ROADMAP.md) or [good first issues](https://github.com/mvplab-ai/boxmyagent/labels/good%20first%20issue). Choose a language, check the issue for work in progress and use the [contributor guide](../CONTRIBUTING.md) to run a focused check. The introductory tasks need no controller or cloud account.
+
 ## Use the full handbook
 
 The [guide index](../docs/README.md) links the tutorials and API reference. Start with the [architecture diagram](../website/pages/architecture.md) to follow a checkout, the [glossary](../website/pages/glossary.md) to decode a receipt or the [error guide](../website/pages/errors.md) to investigate an unexpected status. Use the [contributor walkthrough](../website/pages/contributing.md) to reproduce a bug and send a change for review.

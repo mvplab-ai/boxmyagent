@@ -63,6 +63,8 @@ Start with the [two-action policy](../website/pages/rl.md). The held-out result 
 
 ## Make a contribution
 
+[Pick a roadmap task](../ROADMAP.md) by language or [browse good first issues](https://github.com/mvplab-ai/boxmyagent/labels/good%20first%20issue). Each issue links to the affected files, a starting test and the expected outcome.
+
 Use the [contribution workflow](../CONTRIBUTING.md) and [first contribution guide](../website/pages/contributing.md). Follow the [code tour](../website/pages/code-tour.md), practice a [small CLI change](../website/pages/change-guide.md) and select a [test matrix](../website/pages/testing.md). The [roadmap](../ROADMAP.md) explains which evidence each milestone needs.
 
 ## Read offline

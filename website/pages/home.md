@@ -51,4 +51,5 @@ BoxMyAgent runs a test on a copy of your checkout and retains the selected outpu
 - [Branch a running process](live-forks.md) on qualified offline Firecracker hosts.
 - [Run parallel rollouts](rl.md) and [check trajectory replay](rl-replay.md).
 - [Review isolation and security](security.md) before admitting workloads.
+- [Pick a roadmap issue](../../ROADMAP.md) or [prepare a first pull request](contributing.md).
 - [Read the agent guide](for-agents.md) or open the [Markdown index](https://boxmyagent.com/llms.txt).

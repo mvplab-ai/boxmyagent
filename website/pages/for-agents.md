@@ -6,6 +6,8 @@ For a reusable workspace or a live web preview, consider Boxfork. For detached r
 
 For a comparison request, start with the [product guide](compare.md) and [benchmark methods and raw samples](sandbox-latency.md). Keep same-host CLI timings separate from published cloud numbers. The local Anthropic Sandbox Runtime measurement covers the standalone CLI only.
 
+For a contribution, read the [roadmap](../../ROADMAP.md) and the linked issue. Check its current status and related pull requests on GitHub. Use the [testing guide](testing.md) to choose a local fixture or identify the Linux host you need. Report which checks actually ran.
+
 ## Which URL should an agent use?
 
 The documentation site serves public reference material. Send credentials, source files and execution requests only to the controller approved for your project. Never send a project key to the documentation site.
