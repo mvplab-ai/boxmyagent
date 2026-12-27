@@ -1,0 +1,6 @@
+#!/usr/bin/bash
+set -eu
+umask 077
+base=${0%/*}
+cd "$base/work"
+exec env -i PATH="$base/node/bin:$base/rg:$base/tools/node_modules/.bin:/usr/bin:/bin" HOME="$base/home" TMPDIR="$base/tmp" LANG=C.UTF-8 SHELL=/usr/bin/bash "$base/tools/node_modules/.bin/srt" --settings "$base/settings.json" -- "$@"

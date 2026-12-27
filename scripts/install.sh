@@ -2,7 +2,9 @@
 # Download the native installer for the current OS and CPU. Read before running.
 set -eu
 umask 077
-tag=v0.1.0-alpha.2
+# The release builder updates the Linux tag. Keep macOS on its compatible release.
+tag=v0.1.0-alpha.4
+mac_tag=v0.1.0-alpha.2
 repo=mvplab-ai/boxmyagent
 
 # Parse the entire function before doing work, including when read from a pipe.
@@ -12,8 +14,8 @@ install_boxmyagent() {
         exit 1
     fi
     case "$(uname -s)" in
-        Darwin) os=darwin ;;
-        Linux) os=linux ;;
+        Darwin) os=darwin; version=$mac_tag ;;
+        Linux) os=linux; version=$tag ;;
         *) echo 'Supported systems are macOS and Linux.' >&2; exit 1 ;;
     esac
     case "$(uname -m)" in
@@ -25,7 +27,7 @@ install_boxmyagent() {
     work=$(mktemp -d /tmp/boxmyagent.XXXXXXXX)
     trap 'rm -f "$work/$asset" "$work/SHA256SUMS" "$work/selected.sha256"; rmdir "$work"' EXIT
     trap 'exit 1' HUP INT TERM
-    base="https://github.com/$repo/releases/download/$tag"
+    base="https://github.com/$repo/releases/download/$version"
     for name in "$asset" SHA256SUMS; do
         curl -qfsSL --proto '=https' --proto-redir '=https' --retry 2 \
             --output "$work/$name" "$base/$name"

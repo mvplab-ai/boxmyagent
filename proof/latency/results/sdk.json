@@ -1,0 +1,4199 @@
+{
+  "rounds": 30,
+  "seed": 45,
+  "actions": [
+    1,
+    -1,
+    2
+  ],
+  "samples": [
+    {
+      "workload": "run",
+      "client": "after",
+      "round": 1,
+      "ok": true,
+      "ms": 11.829758,
+      "wait_ms": 8.304968,
+      "status_gets": {
+        "commands": 0,
+        "runs": 1,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "run",
+      "client": "before",
+      "round": 1,
+      "ok": true,
+      "ms": 218.036631,
+      "wait_ms": 214.072711,
+      "status_gets": {
+        "commands": 0,
+        "runs": 2,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "after",
+      "round": 1,
+      "ok": true,
+      "ms": 463.31511,
+      "reset_ms": 135.035609,
+      "steps_ms": [
+        105.799987,
+        107.361713,
+        110.460831
+      ],
+      "close_ms": 4.646052,
+      "seed": 45,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 1,
+      "step_gets": [
+        1,
+        1,
+        1
+      ],
+      "status_gets": {
+        "commands": 4,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "before",
+      "round": 1,
+      "ok": true,
+      "ms": 898.160274,
+      "reset_ms": 235.515619,
+      "steps_ms": [
+        221.507878,
+        220.131612,
+        215.3481
+      ],
+      "close_ms": 5.646981,
+      "seed": 45,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 2,
+      "step_gets": [
+        2,
+        2,
+        2
+      ],
+      "status_gets": {
+        "commands": 8,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "before",
+      "round": 1,
+      "ok": true,
+      "ms": 215.439017,
+      "wait_ms": 212.926947,
+      "status_gets": {
+        "commands": 2,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "after",
+      "round": 1,
+      "ok": true,
+      "ms": 10.621411,
+      "wait_ms": 7.586585,
+      "status_gets": {
+        "commands": 1,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "run",
+      "client": "after",
+      "round": 2,
+      "ok": true,
+      "ms": 14.467955,
+      "wait_ms": 10.448493,
+      "status_gets": {
+        "commands": 0,
+        "runs": 1,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "run",
+      "client": "before",
+      "round": 2,
+      "ok": true,
+      "ms": 210.187834,
+      "wait_ms": 205.830284,
+      "status_gets": {
+        "commands": 0,
+        "runs": 2,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "after",
+      "round": 2,
+      "ok": true,
+      "ms": 11.71209,
+      "wait_ms": 8.709973,
+      "status_gets": {
+        "commands": 1,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "before",
+      "round": 2,
+      "ok": true,
+      "ms": 210.024749,
+      "wait_ms": 207.2233,
+      "status_gets": {
+        "commands": 2,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "before",
+      "round": 2,
+      "ok": true,
+      "ms": 894.518483,
+      "reset_ms": 241.216309,
+      "steps_ms": [
+        215.872772,
+        213.769373,
+        218.530428
+      ],
+      "close_ms": 5.121016,
+      "seed": 46,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 2,
+      "step_gets": [
+        2,
+        2,
+        2
+      ],
+      "status_gets": {
+        "commands": 8,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "after",
+      "round": 2,
+      "ok": true,
+      "ms": 466.984568,
+      "reset_ms": 132.971794,
+      "steps_ms": [
+        109.599822,
+        109.227485,
+        108.683062
+      ],
+      "close_ms": 6.492656,
+      "seed": 46,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 1,
+      "step_gets": [
+        1,
+        1,
+        1
+      ],
+      "status_gets": {
+        "commands": 4,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "run",
+      "client": "after",
+      "round": 3,
+      "ok": true,
+      "ms": 14.276286,
+      "wait_ms": 9.826569,
+      "status_gets": {
+        "commands": 0,
+        "runs": 1,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "run",
+      "client": "before",
+      "round": 3,
+      "ok": true,
+      "ms": 212.943198,
+      "wait_ms": 207.996851,
+      "status_gets": {
+        "commands": 0,
+        "runs": 2,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "after",
+      "round": 3,
+      "ok": true,
+      "ms": 12.429807,
+      "wait_ms": 9.789736,
+      "status_gets": {
+        "commands": 1,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "before",
+      "round": 3,
+      "ok": true,
+      "ms": 216.631156,
+      "wait_ms": 213.980918,
+      "status_gets": {
+        "commands": 2,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "before",
+      "round": 3,
+      "ok": true,
+      "ms": 898.213274,
+      "reset_ms": 240.899138,
+      "steps_ms": [
+        223.086604,
+        211.454014,
+        216.087483
+      ],
+      "close_ms": 6.679575,
+      "seed": 47,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 2,
+      "step_gets": [
+        2,
+        2,
+        2
+      ],
+      "status_gets": {
+        "commands": 8,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "after",
+      "round": 3,
+      "ok": true,
+      "ms": 467.590242,
+      "reset_ms": 130.357806,
+      "steps_ms": [
+        105.893196,
+        110.885336,
+        115.494306
+      ],
+      "close_ms": 4.952473,
+      "seed": 47,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 1,
+      "step_gets": [
+        1,
+        1,
+        1
+      ],
+      "status_gets": {
+        "commands": 4,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "after",
+      "round": 4,
+      "ok": true,
+      "ms": 12.257431,
+      "wait_ms": 9.288189,
+      "status_gets": {
+        "commands": 1,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "before",
+      "round": 4,
+      "ok": true,
+      "ms": 207.040214,
+      "wait_ms": 204.125681,
+      "status_gets": {
+        "commands": 2,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "run",
+      "client": "before",
+      "round": 4,
+      "ok": true,
+      "ms": 216.420487,
+      "wait_ms": 212.69882,
+      "status_gets": {
+        "commands": 0,
+        "runs": 2,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "run",
+      "client": "after",
+      "round": 4,
+      "ok": true,
+      "ms": 15.961098,
+      "wait_ms": 10.72033,
+      "status_gets": {
+        "commands": 0,
+        "runs": 1,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "before",
+      "round": 4,
+      "ok": true,
+      "ms": 880.727036,
+      "reset_ms": 238.198692,
+      "steps_ms": [
+        214.815219,
+        210.320085,
+        212.228648
+      ],
+      "close_ms": 5.158059,
+      "seed": 48,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 2,
+      "step_gets": [
+        2,
+        2,
+        2
+      ],
+      "status_gets": {
+        "commands": 8,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "after",
+      "round": 4,
+      "ok": true,
+      "ms": 460.661747,
+      "reset_ms": 131.467902,
+      "steps_ms": [
+        108.99094,
+        104.28922,
+        109.794574
+      ],
+      "close_ms": 6.110652,
+      "seed": 48,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 1,
+      "step_gets": [
+        1,
+        1,
+        1
+      ],
+      "status_gets": {
+        "commands": 4,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "run",
+      "client": "after",
+      "round": 5,
+      "ok": true,
+      "ms": 16.427685,
+      "wait_ms": 10.022905,
+      "status_gets": {
+        "commands": 0,
+        "runs": 1,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "run",
+      "client": "before",
+      "round": 5,
+      "ok": true,
+      "ms": 211.504807,
+      "wait_ms": 206.576584,
+      "status_gets": {
+        "commands": 0,
+        "runs": 2,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "after",
+      "round": 5,
+      "ok": true,
+      "ms": 431.98059,
+      "reset_ms": 127.106103,
+      "steps_ms": [
+        100.16184,
+        100.852639,
+        98.666282
+      ],
+      "close_ms": 5.186559,
+      "seed": 49,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 1,
+      "step_gets": [
+        1,
+        1,
+        1
+      ],
+      "status_gets": {
+        "commands": 4,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "before",
+      "round": 5,
+      "ok": true,
+      "ms": 878.355842,
+      "reset_ms": 229.267049,
+      "steps_ms": [
+        209.090905,
+        219.04435,
+        214.501716
+      ],
+      "close_ms": 6.443156,
+      "seed": 49,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 2,
+      "step_gets": [
+        2,
+        2,
+        2
+      ],
+      "status_gets": {
+        "commands": 8,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "before",
+      "round": 5,
+      "ok": true,
+      "ms": 212.922573,
+      "wait_ms": 209.829163,
+      "status_gets": {
+        "commands": 2,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "after",
+      "round": 5,
+      "ok": true,
+      "ms": 11.047916,
+      "wait_ms": 8.02734,
+      "status_gets": {
+        "commands": 1,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "after",
+      "round": 6,
+      "ok": true,
+      "ms": 12.729144,
+      "wait_ms": 9.980613,
+      "status_gets": {
+        "commands": 1,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "before",
+      "round": 6,
+      "ok": true,
+      "ms": 216.366945,
+      "wait_ms": 213.654081,
+      "status_gets": {
+        "commands": 2,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "after",
+      "round": 6,
+      "ok": true,
+      "ms": 453.485166,
+      "reset_ms": 133.200339,
+      "steps_ms": [
+        109.833324,
+        106.055407,
+        100.581345
+      ],
+      "close_ms": 3.805876,
+      "seed": 50,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 1,
+      "step_gets": [
+        1,
+        1,
+        1
+      ],
+      "status_gets": {
+        "commands": 4,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "before",
+      "round": 6,
+      "ok": true,
+      "ms": 894.366565,
+      "reset_ms": 247.628507,
+      "steps_ms": [
+        212.655986,
+        213.307493,
+        216.283986
+      ],
+      "close_ms": 4.481967,
+      "seed": 50,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 2,
+      "step_gets": [
+        2,
+        2,
+        2
+      ],
+      "status_gets": {
+        "commands": 8,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "run",
+      "client": "after",
+      "round": 6,
+      "ok": true,
+      "ms": 12.078887,
+      "wait_ms": 8.923809,
+      "status_gets": {
+        "commands": 0,
+        "runs": 1,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "run",
+      "client": "before",
+      "round": 6,
+      "ok": true,
+      "ms": 207.36751,
+      "wait_ms": 204.247266,
+      "status_gets": {
+        "commands": 0,
+        "runs": 2,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "run",
+      "client": "before",
+      "round": 7,
+      "ok": true,
+      "ms": 209.463409,
+      "wait_ms": 206.509959,
+      "status_gets": {
+        "commands": 0,
+        "runs": 2,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "run",
+      "client": "after",
+      "round": 7,
+      "ok": true,
+      "ms": 10.746913,
+      "wait_ms": 7.666003,
+      "status_gets": {
+        "commands": 0,
+        "runs": 1,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "before",
+      "round": 7,
+      "ok": true,
+      "ms": 209.471908,
+      "wait_ms": 206.473875,
+      "status_gets": {
+        "commands": 2,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "after",
+      "round": 7,
+      "ok": true,
+      "ms": 9.987863,
+      "wait_ms": 7.884922,
+      "status_gets": {
+        "commands": 1,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "after",
+      "round": 7,
+      "ok": true,
+      "ms": 442.177913,
+      "reset_ms": 127.821694,
+      "steps_ms": [
+        101.870067,
+        106.102616,
+        101.037767
+      ],
+      "close_ms": 5.338268,
+      "seed": 51,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 1,
+      "step_gets": [
+        1,
+        1,
+        1
+      ],
+      "status_gets": {
+        "commands": 4,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "before",
+      "round": 7,
+      "ok": true,
+      "ms": 888.221703,
+      "reset_ms": 237.385141,
+      "steps_ms": [
+        218.380551,
+        212.212773,
+        215.103597
+      ],
+      "close_ms": 5.130808,
+      "seed": 51,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 2,
+      "step_gets": [
+        2,
+        2,
+        2
+      ],
+      "status_gets": {
+        "commands": 8,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "run",
+      "client": "before",
+      "round": 8,
+      "ok": true,
+      "ms": 213.969751,
+      "wait_ms": 208.874069,
+      "status_gets": {
+        "commands": 0,
+        "runs": 2,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "run",
+      "client": "after",
+      "round": 8,
+      "ok": true,
+      "ms": 11.450796,
+      "wait_ms": 7.575044,
+      "status_gets": {
+        "commands": 0,
+        "runs": 1,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "before",
+      "round": 8,
+      "ok": true,
+      "ms": 217.622959,
+      "wait_ms": 214.15642,
+      "status_gets": {
+        "commands": 2,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "after",
+      "round": 8,
+      "ok": true,
+      "ms": 10.56687,
+      "wait_ms": 7.92784,
+      "status_gets": {
+        "commands": 1,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "before",
+      "round": 8,
+      "ok": true,
+      "ms": 919.510224,
+      "reset_ms": 247.537089,
+      "steps_ms": [
+        219.849276,
+        223.511901,
+        223.441191
+      ],
+      "close_ms": 5.163225,
+      "seed": 52,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 2,
+      "step_gets": [
+        2,
+        2,
+        2
+      ],
+      "status_gets": {
+        "commands": 8,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "after",
+      "round": 8,
+      "ok": true,
+      "ms": 463.006399,
+      "reset_ms": 126.711349,
+      "steps_ms": [
+        113.769869,
+        107.148627,
+        110.077994
+      ],
+      "close_ms": 5.289768,
+      "seed": 52,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 1,
+      "step_gets": [
+        1,
+        1,
+        1
+      ],
+      "status_gets": {
+        "commands": 4,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "after",
+      "round": 9,
+      "ok": true,
+      "ms": 461.575216,
+      "reset_ms": 133.372258,
+      "steps_ms": [
+        106.062657,
+        103.089998,
+        113.431823
+      ],
+      "close_ms": 5.607855,
+      "seed": 53,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 1,
+      "step_gets": [
+        1,
+        1,
+        1
+      ],
+      "status_gets": {
+        "commands": 4,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "before",
+      "round": 9,
+      "ok": true,
+      "ms": 895.566994,
+      "reset_ms": 241.766815,
+      "steps_ms": [
+        213.886001,
+        223.45715,
+        211.085052
+      ],
+      "close_ms": 5.36456,
+      "seed": 53,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 2,
+      "step_gets": [
+        2,
+        2,
+        2
+      ],
+      "status_gets": {
+        "commands": 8,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "run",
+      "client": "before",
+      "round": 9,
+      "ok": true,
+      "ms": 213.526996,
+      "wait_ms": 208.990861,
+      "status_gets": {
+        "commands": 0,
+        "runs": 2,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "run",
+      "client": "after",
+      "round": 9,
+      "ok": true,
+      "ms": 15.53305,
+      "wait_ms": 11.891967,
+      "status_gets": {
+        "commands": 0,
+        "runs": 1,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "after",
+      "round": 9,
+      "ok": true,
+      "ms": 12.985439,
+      "wait_ms": 8.804725,
+      "status_gets": {
+        "commands": 1,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "before",
+      "round": 9,
+      "ok": true,
+      "ms": 213.830249,
+      "wait_ms": 211.636891,
+      "status_gets": {
+        "commands": 2,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "before",
+      "round": 10,
+      "ok": true,
+      "ms": 895.574203,
+      "reset_ms": 248.110762,
+      "steps_ms": [
+        211.58214,
+        214.487382,
+        215.290933
+      ],
+      "close_ms": 6.09611,
+      "seed": 54,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 2,
+      "step_gets": [
+        2,
+        2,
+        2
+      ],
+      "status_gets": {
+        "commands": 8,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "after",
+      "round": 10,
+      "ok": true,
+      "ms": 459.54311,
+      "reset_ms": 129.978761,
+      "steps_ms": [
+        112.324061,
+        107.107377,
+        105.260856
+      ],
+      "close_ms": 4.863055,
+      "seed": 54,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 1,
+      "step_gets": [
+        1,
+        1,
+        1
+      ],
+      "status_gets": {
+        "commands": 4,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "before",
+      "round": 10,
+      "ok": true,
+      "ms": 212.657694,
+      "wait_ms": 210.032248,
+      "status_gets": {
+        "commands": 2,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "after",
+      "round": 10,
+      "ok": true,
+      "ms": 10.53641,
+      "wait_ms": 8.106841,
+      "status_gets": {
+        "commands": 1,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "run",
+      "client": "after",
+      "round": 10,
+      "ok": true,
+      "ms": 12.774145,
+      "wait_ms": 8.576472,
+      "status_gets": {
+        "commands": 0,
+        "runs": 1,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "run",
+      "client": "before",
+      "round": 10,
+      "ok": true,
+      "ms": 215.700729,
+      "wait_ms": 212.721821,
+      "status_gets": {
+        "commands": 0,
+        "runs": 2,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "before",
+      "round": 11,
+      "ok": true,
+      "ms": 207.688514,
+      "wait_ms": 204.253309,
+      "status_gets": {
+        "commands": 2,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "after",
+      "round": 11,
+      "ok": true,
+      "ms": 11.328462,
+      "wait_ms": 9.201438,
+      "status_gets": {
+        "commands": 1,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "before",
+      "round": 11,
+      "ok": true,
+      "ms": 885.519714,
+      "reset_ms": 242.720451,
+      "steps_ms": [
+        211.793769,
+        212.874947,
+        211.606432
+      ],
+      "close_ms": 6.516907,
+      "seed": 55,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 2,
+      "step_gets": [
+        2,
+        2,
+        2
+      ],
+      "status_gets": {
+        "commands": 8,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "after",
+      "round": 11,
+      "ok": true,
+      "ms": 449.861333,
+      "reset_ms": 132.405871,
+      "steps_ms": [
+        108.641853,
+        106.697539,
+        95.937626
+      ],
+      "close_ms": 6.170319,
+      "seed": 55,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 1,
+      "step_gets": [
+        1,
+        1,
+        1
+      ],
+      "status_gets": {
+        "commands": 4,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "run",
+      "client": "before",
+      "round": 11,
+      "ok": true,
+      "ms": 218.935557,
+      "wait_ms": 215.059263,
+      "status_gets": {
+        "commands": 0,
+        "runs": 2,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "run",
+      "client": "after",
+      "round": 11,
+      "ok": true,
+      "ms": 15.452967,
+      "wait_ms": 10.468244,
+      "status_gets": {
+        "commands": 0,
+        "runs": 1,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "after",
+      "round": 12,
+      "ok": true,
+      "ms": 481.331064,
+      "reset_ms": 135.195403,
+      "steps_ms": [
+        115.210593,
+        110.759044,
+        113.491074
+      ],
+      "close_ms": 6.667075,
+      "seed": 56,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 1,
+      "step_gets": [
+        1,
+        1,
+        1
+      ],
+      "status_gets": {
+        "commands": 4,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "before",
+      "round": 12,
+      "ok": true,
+      "ms": 906.827164,
+      "reset_ms": 244.905768,
+      "steps_ms": [
+        218.913765,
+        216.838492,
+        221.238292
+      ],
+      "close_ms": 4.923847,
+      "seed": 56,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 2,
+      "step_gets": [
+        2,
+        2,
+        2
+      ],
+      "status_gets": {
+        "commands": 8,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "run",
+      "client": "after",
+      "round": 12,
+      "ok": true,
+      "ms": 12.645767,
+      "wait_ms": 9.254896,
+      "status_gets": {
+        "commands": 0,
+        "runs": 1,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "run",
+      "client": "before",
+      "round": 12,
+      "ok": true,
+      "ms": 215.563811,
+      "wait_ms": 212.058938,
+      "status_gets": {
+        "commands": 0,
+        "runs": 2,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "before",
+      "round": 12,
+      "ok": true,
+      "ms": 227.237277,
+      "wait_ms": 213.124075,
+      "status_gets": {
+        "commands": 2,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "after",
+      "round": 12,
+      "ok": true,
+      "ms": 14.104202,
+      "wait_ms": 10.116031,
+      "status_gets": {
+        "commands": 1,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "before",
+      "round": 13,
+      "ok": true,
+      "ms": 211.320512,
+      "wait_ms": 207.749597,
+      "status_gets": {
+        "commands": 2,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "after",
+      "round": 13,
+      "ok": true,
+      "ms": 13.434069,
+      "wait_ms": 10.255658,
+      "status_gets": {
+        "commands": 1,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "run",
+      "client": "after",
+      "round": 13,
+      "ok": true,
+      "ms": 12.392306,
+      "wait_ms": 8.957726,
+      "status_gets": {
+        "commands": 0,
+        "runs": 1,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "run",
+      "client": "before",
+      "round": 13,
+      "ok": true,
+      "ms": 216.257194,
+      "wait_ms": 212.392275,
+      "status_gets": {
+        "commands": 0,
+        "runs": 2,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "before",
+      "round": 13,
+      "ok": true,
+      "ms": 912.132724,
+      "reset_ms": 248.884313,
+      "steps_ms": [
+        222.315095,
+        219.31752,
+        215.694229
+      ],
+      "close_ms": 5.914234,
+      "seed": 57,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 2,
+      "step_gets": [
+        2,
+        2,
+        2
+      ],
+      "status_gets": {
+        "commands": 8,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "after",
+      "round": 13,
+      "ok": true,
+      "ms": 454.946974,
+      "reset_ms": 129.836842,
+      "steps_ms": [
+        110.49329,
+        107.52484,
+        101.64319
+      ],
+      "close_ms": 5.439728,
+      "seed": 57,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 1,
+      "step_gets": [
+        1,
+        1,
+        1
+      ],
+      "status_gets": {
+        "commands": 4,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "before",
+      "round": 14,
+      "ok": true,
+      "ms": 887.614447,
+      "reset_ms": 238.818074,
+      "steps_ms": [
+        213.961501,
+        212.86028,
+        215.361434
+      ],
+      "close_ms": 6.603991,
+      "seed": 58,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 2,
+      "step_gets": [
+        2,
+        2,
+        2
+      ],
+      "status_gets": {
+        "commands": 8,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "after",
+      "round": 14,
+      "ok": true,
+      "ms": 465.505302,
+      "reset_ms": 126.62614,
+      "steps_ms": [
+        109.240109,
+        107.971845,
+        113.998747
+      ],
+      "close_ms": 7.660503,
+      "seed": 58,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 1,
+      "step_gets": [
+        1,
+        1,
+        1
+      ],
+      "status_gets": {
+        "commands": 4,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "before",
+      "round": 14,
+      "ok": true,
+      "ms": 210.825757,
+      "wait_ms": 207.645888,
+      "status_gets": {
+        "commands": 2,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "after",
+      "round": 14,
+      "ok": true,
+      "ms": 12.047678,
+      "wait_ms": 9.310188,
+      "status_gets": {
+        "commands": 1,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "run",
+      "client": "before",
+      "round": 14,
+      "ok": true,
+      "ms": 211.884019,
+      "wait_ms": 208.542898,
+      "status_gets": {
+        "commands": 0,
+        "runs": 2,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "run",
+      "client": "after",
+      "round": 14,
+      "ok": true,
+      "ms": 12.783811,
+      "wait_ms": 9.582983,
+      "status_gets": {
+        "commands": 0,
+        "runs": 1,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "after",
+      "round": 15,
+      "ok": true,
+      "ms": 9.973863,
+      "wait_ms": 7.63517,
+      "status_gets": {
+        "commands": 1,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "before",
+      "round": 15,
+      "ok": true,
+      "ms": 207.836057,
+      "wait_ms": 205.14061,
+      "status_gets": {
+        "commands": 2,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "after",
+      "round": 15,
+      "ok": true,
+      "ms": 444.045726,
+      "reset_ms": 126.706016,
+      "steps_ms": [
+        100.364717,
+        101.231644,
+        108.714812
+      ],
+      "close_ms": 7.020246,
+      "seed": 59,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 1,
+      "step_gets": [
+        1,
+        1,
+        1
+      ],
+      "status_gets": {
+        "commands": 4,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "before",
+      "round": 15,
+      "ok": true,
+      "ms": 891.84737,
+      "reset_ms": 242.798494,
+      "steps_ms": [
+        211.805393,
+        214.383839,
+        216.850075
+      ],
+      "close_ms": 6.002943,
+      "seed": 59,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 2,
+      "step_gets": [
+        2,
+        2,
+        2
+      ],
+      "status_gets": {
+        "commands": 8,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "run",
+      "client": "after",
+      "round": 15,
+      "ok": true,
+      "ms": 15.803637,
+      "wait_ms": 11.724966,
+      "status_gets": {
+        "commands": 0,
+        "runs": 1,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "run",
+      "client": "before",
+      "round": 15,
+      "ok": true,
+      "ms": 219.844317,
+      "wait_ms": 214.492507,
+      "status_gets": {
+        "commands": 0,
+        "runs": 2,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "after",
+      "round": 16,
+      "ok": true,
+      "ms": 448.062355,
+      "reset_ms": 137.939225,
+      "steps_ms": [
+        107.36938,
+        99.667876,
+        98.975035
+      ],
+      "close_ms": 4.103505,
+      "seed": 60,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 1,
+      "step_gets": [
+        1,
+        1,
+        1
+      ],
+      "status_gets": {
+        "commands": 4,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "before",
+      "round": 16,
+      "ok": true,
+      "ms": 899.470122,
+      "reset_ms": 240.216006,
+      "steps_ms": [
+        216.528239,
+        223.696444,
+        213.703957
+      ],
+      "close_ms": 5.31881,
+      "seed": 60,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 2,
+      "step_gets": [
+        2,
+        2,
+        2
+      ],
+      "status_gets": {
+        "commands": 8,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "run",
+      "client": "after",
+      "round": 16,
+      "ok": true,
+      "ms": 15.810262,
+      "wait_ms": 10.900164,
+      "status_gets": {
+        "commands": 0,
+        "runs": 1,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "run",
+      "client": "before",
+      "round": 16,
+      "ok": true,
+      "ms": 221.736381,
+      "wait_ms": 214.699134,
+      "status_gets": {
+        "commands": 0,
+        "runs": 2,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "after",
+      "round": 16,
+      "ok": true,
+      "ms": 14.298828,
+      "wait_ms": 12.045261,
+      "status_gets": {
+        "commands": 1,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "before",
+      "round": 16,
+      "ok": true,
+      "ms": 212.636403,
+      "wait_ms": 208.563524,
+      "status_gets": {
+        "commands": 2,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "before",
+      "round": 17,
+      "ok": true,
+      "ms": 212.601653,
+      "wait_ms": 210.116166,
+      "status_gets": {
+        "commands": 2,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "after",
+      "round": 17,
+      "ok": true,
+      "ms": 11.465671,
+      "wait_ms": 8.617931,
+      "status_gets": {
+        "commands": 1,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "run",
+      "client": "after",
+      "round": 17,
+      "ok": true,
+      "ms": 12.697602,
+      "wait_ms": 8.536472,
+      "status_gets": {
+        "commands": 0,
+        "runs": 1,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "run",
+      "client": "before",
+      "round": 17,
+      "ok": true,
+      "ms": 213.246076,
+      "wait_ms": 208.413272,
+      "status_gets": {
+        "commands": 0,
+        "runs": 2,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "before",
+      "round": 17,
+      "ok": true,
+      "ms": 902.949078,
+      "reset_ms": 237.715061,
+      "steps_ms": [
+        215.566852,
+        225.212836,
+        216.642864
+      ],
+      "close_ms": 7.803547,
+      "seed": 61,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 2,
+      "step_gets": [
+        2,
+        2,
+        2
+      ],
+      "status_gets": {
+        "commands": 8,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "after",
+      "round": 17,
+      "ok": true,
+      "ms": 463.851242,
+      "reset_ms": 132.501914,
+      "steps_ms": [
+        106.465078,
+        112.954526,
+        106.259867
+      ],
+      "close_ms": 5.663189,
+      "seed": 61,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 1,
+      "step_gets": [
+        1,
+        1,
+        1
+      ],
+      "status_gets": {
+        "commands": 4,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "run",
+      "client": "before",
+      "round": 18,
+      "ok": true,
+      "ms": 212.012604,
+      "wait_ms": 207.109757,
+      "status_gets": {
+        "commands": 0,
+        "runs": 2,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "run",
+      "client": "after",
+      "round": 18,
+      "ok": true,
+      "ms": 17.214778,
+      "wait_ms": 12.468057,
+      "status_gets": {
+        "commands": 0,
+        "runs": 1,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "before",
+      "round": 18,
+      "ok": true,
+      "ms": 902.973829,
+      "reset_ms": 246.418535,
+      "steps_ms": [
+        223.763528,
+        212.170814,
+        213.375453
+      ],
+      "close_ms": 7.237915,
+      "seed": 62,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 2,
+      "step_gets": [
+        2,
+        2,
+        2
+      ],
+      "status_gets": {
+        "commands": 8,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "after",
+      "round": 18,
+      "ok": true,
+      "ms": 490.142205,
+      "reset_ms": 143.697374,
+      "steps_ms": [
+        116.921279,
+        116.898987,
+        106.899583
+      ],
+      "close_ms": 5.715315,
+      "seed": 62,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 1,
+      "step_gets": [
+        1,
+        1,
+        1
+      ],
+      "status_gets": {
+        "commands": 4,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "before",
+      "round": 18,
+      "ok": true,
+      "ms": 211.542141,
+      "wait_ms": 208.556065,
+      "status_gets": {
+        "commands": 2,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "after",
+      "round": 18,
+      "ok": true,
+      "ms": 14.394454,
+      "wait_ms": 11.200668,
+      "status_gets": {
+        "commands": 1,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "after",
+      "round": 19,
+      "ok": true,
+      "ms": 480.264844,
+      "reset_ms": 138.094435,
+      "steps_ms": [
+        110.574166,
+        113.830161,
+        109.934909
+      ],
+      "close_ms": 7.821714,
+      "seed": 63,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 1,
+      "step_gets": [
+        1,
+        1,
+        1
+      ],
+      "status_gets": {
+        "commands": 4,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "before",
+      "round": 19,
+      "ok": true,
+      "ms": 890.283018,
+      "reset_ms": 233.201635,
+      "steps_ms": [
+        218.494302,
+        219.055183,
+        213.709706
+      ],
+      "close_ms": 5.815774,
+      "seed": 63,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 2,
+      "step_gets": [
+        2,
+        2,
+        2
+      ],
+      "status_gets": {
+        "commands": 8,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "before",
+      "round": 19,
+      "ok": true,
+      "ms": 209.593118,
+      "wait_ms": 206.362832,
+      "status_gets": {
+        "commands": 2,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "after",
+      "round": 19,
+      "ok": true,
+      "ms": 10.898915,
+      "wait_ms": 8.031758,
+      "status_gets": {
+        "commands": 1,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "run",
+      "client": "after",
+      "round": 19,
+      "ok": true,
+      "ms": 14.451205,
+      "wait_ms": 10.3092,
+      "status_gets": {
+        "commands": 0,
+        "runs": 1,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "run",
+      "client": "before",
+      "round": 19,
+      "ok": true,
+      "ms": 214.077461,
+      "wait_ms": 209.073446,
+      "status_gets": {
+        "commands": 0,
+        "runs": 2,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "run",
+      "client": "before",
+      "round": 20,
+      "ok": true,
+      "ms": 213.425579,
+      "wait_ms": 208.019184,
+      "status_gets": {
+        "commands": 0,
+        "runs": 2,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "run",
+      "client": "after",
+      "round": 20,
+      "ok": true,
+      "ms": 12.858354,
+      "wait_ms": 8.136425,
+      "status_gets": {
+        "commands": 0,
+        "runs": 1,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "before",
+      "round": 20,
+      "ok": true,
+      "ms": 215.3971,
+      "wait_ms": 210.79034,
+      "status_gets": {
+        "commands": 2,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "after",
+      "round": 20,
+      "ok": true,
+      "ms": 12.496141,
+      "wait_ms": 9.652192,
+      "status_gets": {
+        "commands": 1,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "after",
+      "round": 20,
+      "ok": true,
+      "ms": 468.842506,
+      "reset_ms": 141.13797,
+      "steps_ms": [
+        116.070103,
+        101.821693,
+        101.542772
+      ],
+      "close_ms": 8.262385,
+      "seed": 64,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 1,
+      "step_gets": [
+        1,
+        1,
+        1
+      ],
+      "status_gets": {
+        "commands": 4,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "before",
+      "round": 20,
+      "ok": true,
+      "ms": 895.938916,
+      "reset_ms": 230.494605,
+      "steps_ms": [
+        215.456352,
+        218.635012,
+        223.728237
+      ],
+      "close_ms": 7.616503,
+      "seed": 64,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 2,
+      "step_gets": [
+        2,
+        2,
+        2
+      ],
+      "status_gets": {
+        "commands": 8,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "after",
+      "round": 21,
+      "ok": true,
+      "ms": 485.083023,
+      "reset_ms": 141.937353,
+      "steps_ms": [
+        116.898779,
+        109.359277,
+        111.107256
+      ],
+      "close_ms": 5.771399,
+      "seed": 65,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 1,
+      "step_gets": [
+        1,
+        1,
+        1
+      ],
+      "status_gets": {
+        "commands": 4,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "before",
+      "round": 21,
+      "ok": true,
+      "ms": 891.344947,
+      "reset_ms": 236.987886,
+      "steps_ms": [
+        219.574647,
+        211.511265,
+        216.084192
+      ],
+      "close_ms": 7.178665,
+      "seed": 65,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 2,
+      "step_gets": [
+        2,
+        2,
+        2
+      ],
+      "status_gets": {
+        "commands": 8,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "run",
+      "client": "after",
+      "round": 21,
+      "ok": true,
+      "ms": 16.580229,
+      "wait_ms": 11.843717,
+      "status_gets": {
+        "commands": 0,
+        "runs": 1,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "run",
+      "client": "before",
+      "round": 21,
+      "ok": true,
+      "ms": 212.598319,
+      "wait_ms": 207.338552,
+      "status_gets": {
+        "commands": 0,
+        "runs": 2,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "after",
+      "round": 21,
+      "ok": true,
+      "ms": 12.423849,
+      "wait_ms": 9.401148,
+      "status_gets": {
+        "commands": 1,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "before",
+      "round": 21,
+      "ok": true,
+      "ms": 214.829678,
+      "wait_ms": 211.842602,
+      "status_gets": {
+        "commands": 2,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "run",
+      "client": "after",
+      "round": 22,
+      "ok": true,
+      "ms": 12.922229,
+      "wait_ms": 8.666514,
+      "status_gets": {
+        "commands": 0,
+        "runs": 1,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "run",
+      "client": "before",
+      "round": 22,
+      "ok": true,
+      "ms": 208.773984,
+      "wait_ms": 203.745927,
+      "status_gets": {
+        "commands": 0,
+        "runs": 2,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "before",
+      "round": 22,
+      "ok": true,
+      "ms": 892.402709,
+      "reset_ms": 239.176369,
+      "steps_ms": [
+        214.72551,
+        215.64127,
+        216.972702
+      ],
+      "close_ms": 5.87665,
+      "seed": 66,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 2,
+      "step_gets": [
+        2,
+        2,
+        2
+      ],
+      "status_gets": {
+        "commands": 8,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "after",
+      "round": 22,
+      "ok": true,
+      "ms": 440.504936,
+      "reset_ms": 122.711887,
+      "steps_ms": [
+        95.761457,
+        102.674202,
+        113.708952
+      ],
+      "close_ms": 5.641564,
+      "seed": 66,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 1,
+      "step_gets": [
+        1,
+        1,
+        1
+      ],
+      "status_gets": {
+        "commands": 4,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "before",
+      "round": 22,
+      "ok": true,
+      "ms": 210.109666,
+      "wait_ms": 206.812629,
+      "status_gets": {
+        "commands": 2,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "after",
+      "round": 22,
+      "ok": true,
+      "ms": 14.963628,
+      "wait_ms": 11.138751,
+      "status_gets": {
+        "commands": 1,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "before",
+      "round": 23,
+      "ok": true,
+      "ms": 913.890535,
+      "reset_ms": 249.024106,
+      "steps_ms": [
+        214.665092,
+        221.004747,
+        221.748756
+      ],
+      "close_ms": 7.439459,
+      "seed": 67,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 2,
+      "step_gets": [
+        2,
+        2,
+        2
+      ],
+      "status_gets": {
+        "commands": 8,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "after",
+      "round": 23,
+      "ok": true,
+      "ms": 464.528541,
+      "reset_ms": 130.638351,
+      "steps_ms": [
+        111.969098,
+        106.721164,
+        109.105983
+      ],
+      "close_ms": 6.087111,
+      "seed": 67,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 1,
+      "step_gets": [
+        1,
+        1,
+        1
+      ],
+      "status_gets": {
+        "commands": 4,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "run",
+      "client": "after",
+      "round": 23,
+      "ok": true,
+      "ms": 11.974093,
+      "wait_ms": 8.240259,
+      "status_gets": {
+        "commands": 0,
+        "runs": 1,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "run",
+      "client": "before",
+      "round": 23,
+      "ok": true,
+      "ms": 219.278061,
+      "wait_ms": 214.198379,
+      "status_gets": {
+        "commands": 0,
+        "runs": 2,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "after",
+      "round": 23,
+      "ok": true,
+      "ms": 14.164827,
+      "wait_ms": 10.900373,
+      "status_gets": {
+        "commands": 1,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "before",
+      "round": 23,
+      "ok": true,
+      "ms": 209.144905,
+      "wait_ms": 206.349999,
+      "status_gets": {
+        "commands": 2,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "run",
+      "client": "before",
+      "round": 24,
+      "ok": true,
+      "ms": 220.309407,
+      "wait_ms": 215.021763,
+      "status_gets": {
+        "commands": 0,
+        "runs": 2,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "run",
+      "client": "after",
+      "round": 24,
+      "ok": true,
+      "ms": 14.081826,
+      "wait_ms": 9.545816,
+      "status_gets": {
+        "commands": 0,
+        "runs": 1,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "before",
+      "round": 24,
+      "ok": true,
+      "ms": 212.217523,
+      "wait_ms": 208.938236,
+      "status_gets": {
+        "commands": 2,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "after",
+      "round": 24,
+      "ok": true,
+      "ms": 15.03567,
+      "wait_ms": 10.600954,
+      "status_gets": {
+        "commands": 1,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "before",
+      "round": 24,
+      "ok": true,
+      "ms": 907.723091,
+      "reset_ms": 243.276166,
+      "steps_ms": [
+        224.465412,
+        217.923129,
+        215.208849
+      ],
+      "close_ms": 6.841452,
+      "seed": 68,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 2,
+      "step_gets": [
+        2,
+        2,
+        2
+      ],
+      "status_gets": {
+        "commands": 8,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "after",
+      "round": 24,
+      "ok": true,
+      "ms": 448.674362,
+      "reset_ms": 132.195911,
+      "steps_ms": [
+        101.716691,
+        99.988671,
+        107.309754
+      ],
+      "close_ms": 7.456293,
+      "seed": 68,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 1,
+      "step_gets": [
+        1,
+        1,
+        1
+      ],
+      "status_gets": {
+        "commands": 4,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "before",
+      "round": 25,
+      "ok": true,
+      "ms": 922.068377,
+      "reset_ms": 249.770489,
+      "steps_ms": [
+        226.345516,
+        222.835518,
+        215.762355
+      ],
+      "close_ms": 7.347583,
+      "seed": 69,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 2,
+      "step_gets": [
+        2,
+        2,
+        2
+      ],
+      "status_gets": {
+        "commands": 8,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "after",
+      "round": 25,
+      "ok": true,
+      "ms": 470.406482,
+      "reset_ms": 127.936112,
+      "steps_ms": [
+        111.465302,
+        112.864858,
+        111.285424
+      ],
+      "close_ms": 6.846411,
+      "seed": 69,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 1,
+      "step_gets": [
+        1,
+        1,
+        1
+      ],
+      "status_gets": {
+        "commands": 4,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "before",
+      "round": 25,
+      "ok": true,
+      "ms": 217.546208,
+      "wait_ms": 213.817916,
+      "status_gets": {
+        "commands": 2,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "after",
+      "round": 25,
+      "ok": true,
+      "ms": 15.990222,
+      "wait_ms": 11.464088,
+      "status_gets": {
+        "commands": 1,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "run",
+      "client": "after",
+      "round": 25,
+      "ok": true,
+      "ms": 16.262267,
+      "wait_ms": 9.830695,
+      "status_gets": {
+        "commands": 0,
+        "runs": 1,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "run",
+      "client": "before",
+      "round": 25,
+      "ok": true,
+      "ms": 214.816177,
+      "wait_ms": 208.731567,
+      "status_gets": {
+        "commands": 0,
+        "runs": 2,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "after",
+      "round": 26,
+      "ok": true,
+      "ms": 15.268673,
+      "wait_ms": 11.114668,
+      "status_gets": {
+        "commands": 1,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "before",
+      "round": 26,
+      "ok": true,
+      "ms": 207.687847,
+      "wait_ms": 205.073151,
+      "status_gets": {
+        "commands": 2,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "run",
+      "client": "before",
+      "round": 26,
+      "ok": true,
+      "ms": 219.595981,
+      "wait_ms": 213.388161,
+      "status_gets": {
+        "commands": 0,
+        "runs": 2,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "run",
+      "client": "after",
+      "round": 26,
+      "ok": true,
+      "ms": 14.378579,
+      "wait_ms": 10.32145,
+      "status_gets": {
+        "commands": 0,
+        "runs": 1,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "after",
+      "round": 26,
+      "ok": true,
+      "ms": 472.985928,
+      "reset_ms": 132.415955,
+      "steps_ms": [
+        109.800199,
+        111.844722,
+        111.422842
+      ],
+      "close_ms": 7.493335,
+      "seed": 70,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 1,
+      "step_gets": [
+        1,
+        1,
+        1
+      ],
+      "status_gets": {
+        "commands": 4,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "before",
+      "round": 26,
+      "ok": true,
+      "ms": 904.498304,
+      "reset_ms": 243.734796,
+      "steps_ms": [
+        217.608667,
+        217.066203,
+        218.027089
+      ],
+      "close_ms": 8.052258,
+      "seed": 70,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 2,
+      "step_gets": [
+        2,
+        2,
+        2
+      ],
+      "status_gets": {
+        "commands": 8,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "run",
+      "client": "after",
+      "round": 27,
+      "ok": true,
+      "ms": 18.050371,
+      "wait_ms": 13.028856,
+      "status_gets": {
+        "commands": 0,
+        "runs": 1,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "run",
+      "client": "before",
+      "round": 27,
+      "ok": true,
+      "ms": 210.73084,
+      "wait_ms": 204.155599,
+      "status_gets": {
+        "commands": 0,
+        "runs": 2,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "after",
+      "round": 27,
+      "ok": true,
+      "ms": 484.670726,
+      "reset_ms": 138.618566,
+      "steps_ms": [
+        117.353951,
+        114.749671,
+        107.555007
+      ],
+      "close_ms": 6.385905,
+      "seed": 71,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 1,
+      "step_gets": [
+        1,
+        1,
+        1
+      ],
+      "status_gets": {
+        "commands": 4,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "before",
+      "round": 27,
+      "ok": true,
+      "ms": 917.282073,
+      "reset_ms": 248.566058,
+      "steps_ms": [
+        225.129961,
+        218.369509,
+        217.554416
+      ],
+      "close_ms": 7.654003,
+      "seed": 71,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 2,
+      "step_gets": [
+        2,
+        2,
+        2
+      ],
+      "status_gets": {
+        "commands": 8,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "before",
+      "round": 27,
+      "ok": true,
+      "ms": 214.875845,
+      "wait_ms": 210.958884,
+      "status_gets": {
+        "commands": 2,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "after",
+      "round": 27,
+      "ok": true,
+      "ms": 12.68206,
+      "wait_ms": 8.922226,
+      "status_gets": {
+        "commands": 1,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "after",
+      "round": 28,
+      "ok": true,
+      "ms": 11.880843,
+      "wait_ms": 9.197437,
+      "status_gets": {
+        "commands": 1,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "before",
+      "round": 28,
+      "ok": true,
+      "ms": 218.307217,
+      "wait_ms": 214.272504,
+      "status_gets": {
+        "commands": 2,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "run",
+      "client": "before",
+      "round": 28,
+      "ok": true,
+      "ms": 216.207485,
+      "wait_ms": 207.437386,
+      "status_gets": {
+        "commands": 0,
+        "runs": 2,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "run",
+      "client": "after",
+      "round": 28,
+      "ok": true,
+      "ms": 16.545478,
+      "wait_ms": 11.562089,
+      "status_gets": {
+        "commands": 0,
+        "runs": 1,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "after",
+      "round": 28,
+      "ok": true,
+      "ms": 469.01355,
+      "reset_ms": 140.786299,
+      "steps_ms": [
+        105.178105,
+        104.013342,
+        112.921109
+      ],
+      "close_ms": 6.106528,
+      "seed": 72,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 1,
+      "step_gets": [
+        1,
+        1,
+        1
+      ],
+      "status_gets": {
+        "commands": 4,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "before",
+      "round": 28,
+      "ok": true,
+      "ms": 890.961776,
+      "reset_ms": 236.304462,
+      "steps_ms": [
+        215.61427,
+        215.390892,
+        216.91316
+      ],
+      "close_ms": 6.73091,
+      "seed": 72,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 2,
+      "step_gets": [
+        2,
+        2,
+        2
+      ],
+      "status_gets": {
+        "commands": 8,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "after",
+      "round": 29,
+      "ok": true,
+      "ms": 12.419182,
+      "wait_ms": 9.328272,
+      "status_gets": {
+        "commands": 1,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "before",
+      "round": 29,
+      "ok": true,
+      "ms": 212.435025,
+      "wait_ms": 208.724442,
+      "status_gets": {
+        "commands": 2,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "run",
+      "client": "before",
+      "round": 29,
+      "ok": true,
+      "ms": 217.123828,
+      "wait_ms": 211.197011,
+      "status_gets": {
+        "commands": 0,
+        "runs": 2,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "run",
+      "client": "after",
+      "round": 29,
+      "ok": true,
+      "ms": 17.208653,
+      "wait_ms": 11.610882,
+      "status_gets": {
+        "commands": 0,
+        "runs": 1,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "before",
+      "round": 29,
+      "ok": true,
+      "ms": 898.714447,
+      "reset_ms": 245.457607,
+      "steps_ms": [
+        213.375744,
+        213.362952,
+        215.592144
+      ],
+      "close_ms": 10.918416,
+      "seed": 73,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 2,
+      "step_gets": [
+        2,
+        2,
+        2
+      ],
+      "status_gets": {
+        "commands": 8,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "after",
+      "round": 29,
+      "ok": true,
+      "ms": 483.498713,
+      "reset_ms": 142.024313,
+      "steps_ms": [
+        105.193313,
+        120.044857,
+        109.457779
+      ],
+      "close_ms": 6.770618,
+      "seed": 73,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 1,
+      "step_gets": [
+        1,
+        1,
+        1
+      ],
+      "status_gets": {
+        "commands": 4,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "after",
+      "round": 30,
+      "ok": true,
+      "ms": 12.900813,
+      "wait_ms": 9.60565,
+      "status_gets": {
+        "commands": 1,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "exec",
+      "client": "before",
+      "round": 30,
+      "ok": true,
+      "ms": 209.563618,
+      "wait_ms": 206.119413,
+      "status_gets": {
+        "commands": 2,
+        "runs": 0,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "run",
+      "client": "before",
+      "round": 30,
+      "ok": true,
+      "ms": 211.573599,
+      "wait_ms": 206.290206,
+      "status_gets": {
+        "commands": 0,
+        "runs": 2,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "run",
+      "client": "after",
+      "round": 30,
+      "ok": true,
+      "ms": 20.184186,
+      "wait_ms": 13.000605,
+      "status_gets": {
+        "commands": 0,
+        "runs": 1,
+        "operations": 0
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "before",
+      "round": 30,
+      "ok": true,
+      "ms": 898.328067,
+      "reset_ms": 241.481853,
+      "steps_ms": [
+        216.151318,
+        214.986137,
+        218.494136
+      ],
+      "close_ms": 7.204498,
+      "seed": 74,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 2,
+      "step_gets": [
+        2,
+        2,
+        2
+      ],
+      "status_gets": {
+        "commands": 8,
+        "runs": 0,
+        "operations": 2
+      }
+    },
+    {
+      "workload": "episode",
+      "client": "after",
+      "round": 30,
+      "ok": true,
+      "ms": 480.916517,
+      "reset_ms": 140.213626,
+      "steps_ms": [
+        108.958981,
+        108.498101,
+        114.624045
+      ],
+      "close_ms": 8.612931,
+      "seed": 74,
+      "rewards": [
+        -1,
+        -2,
+        10
+      ],
+      "reset_gets": 1,
+      "step_gets": [
+        1,
+        1,
+        1
+      ],
+      "status_gets": {
+        "commands": 4,
+        "runs": 0,
+        "operations": 2
+      }
+    }
+  ],
+  "results": [
+    {
+      "client": "after",
+      "workload": "close",
+      "attempts": 30,
+      "durations_ms": [
+        4.646052,
+        6.492656,
+        4.952473,
+        6.110652,
+        5.186559,
+        3.805876,
+        5.338268,
+        5.289768,
+        5.607855,
+        4.863055,
+        6.170319,
+        6.667075,
+        5.439728,
+        7.660503,
+        7.020246,
+        4.103505,
+        5.663189,
+        5.715315,
+        7.821714,
+        8.262385,
+        5.771399,
+        5.641564,
+        6.087111,
+        7.456293,
+        6.846411,
+        7.493335,
+        6.385905,
+        6.106528,
+        6.770618,
+        8.612931
+      ],
+      "p50_ms": 6.09682,
+      "p95_ms": 8.064083
+    },
+    {
+      "client": "after",
+      "workload": "episode",
+      "attempts": 30,
+      "durations_ms": [
+        463.31511,
+        466.984568,
+        467.590242,
+        460.661747,
+        431.98059,
+        453.485166,
+        442.177913,
+        463.006399,
+        461.575216,
+        459.54311,
+        449.861333,
+        481.331064,
+        454.946974,
+        465.505302,
+        444.045726,
+        448.062355,
+        463.851242,
+        490.142205,
+        480.264844,
+        468.842506,
+        485.083023,
+        440.504936,
+        464.528541,
+        448.674362,
+        470.406482,
+        472.985928,
+        484.670726,
+        469.01355,
+        483.498713,
+        480.916517
+      ],
+      "p50_ms": 464.189892,
+      "p95_ms": 484.897489
+    },
+    {
+      "client": "after",
+      "workload": "exec",
+      "attempts": 30,
+      "durations_ms": [
+        10.621411,
+        11.71209,
+        12.429807,
+        12.257431,
+        11.047916,
+        12.729144,
+        9.987863,
+        10.56687,
+        12.985439,
+        10.53641,
+        11.328462,
+        14.104202,
+        13.434069,
+        12.047678,
+        9.973863,
+        14.298828,
+        11.465671,
+        14.394454,
+        10.898915,
+        12.496141,
+        12.423849,
+        14.963628,
+        14.164827,
+        15.03567,
+        15.990222,
+        15.268673,
+        12.68206,
+        11.880843,
+        12.419182,
+        12.900813
+      ],
+      "p50_ms": 12.426828,
+      "p95_ms": 15.163822
+    },
+    {
+      "client": "after",
+      "workload": "exec_wait",
+      "attempts": 30,
+      "durations_ms": [
+        7.586585,
+        8.709973,
+        9.789736,
+        9.288189,
+        8.02734,
+        9.980613,
+        7.884922,
+        7.92784,
+        8.804725,
+        8.106841,
+        9.201438,
+        10.116031,
+        10.255658,
+        9.310188,
+        7.63517,
+        12.045261,
+        8.617931,
+        11.200668,
+        8.031758,
+        9.652192,
+        9.401148,
+        11.138751,
+        10.900373,
+        10.600954,
+        11.464088,
+        11.114668,
+        8.922226,
+        9.197437,
+        9.328272,
+        9.60565
+      ],
+      "p50_ms": 9.31923,
+      "p95_ms": 11.345549
+    },
+    {
+      "client": "after",
+      "workload": "reset",
+      "attempts": 30,
+      "durations_ms": [
+        135.035609,
+        132.971794,
+        130.357806,
+        131.467902,
+        127.106103,
+        133.200339,
+        127.821694,
+        126.711349,
+        133.372258,
+        129.978761,
+        132.405871,
+        135.195403,
+        129.836842,
+        126.62614,
+        126.706016,
+        137.939225,
+        132.501914,
+        143.697374,
+        138.094435,
+        141.13797,
+        141.937353,
+        122.711887,
+        130.638351,
+        132.195911,
+        127.936112,
+        132.415955,
+        138.618566,
+        140.786299,
+        142.024313,
+        140.213626
+      ],
+      "p50_ms": 132.458934,
+      "p95_ms": 141.985181
+    },
+    {
+      "client": "after",
+      "workload": "run",
+      "attempts": 30,
+      "durations_ms": [
+        11.829758,
+        14.467955,
+        14.276286,
+        15.961098,
+        16.427685,
+        12.078887,
+        10.746913,
+        11.450796,
+        15.53305,
+        12.774145,
+        15.452967,
+        12.645767,
+        12.392306,
+        12.783811,
+        15.803637,
+        15.810262,
+        12.697602,
+        17.214778,
+        14.451205,
+        12.858354,
+        16.580229,
+        12.922229,
+        11.974093,
+        14.081826,
+        16.262267,
+        14.378579,
+        18.050371,
+        16.545478,
+        17.208653,
+        20.184186
+      ],
+      "p50_ms": 14.414892,
+      "p95_ms": 17.674354
+    },
+    {
+      "client": "after",
+      "workload": "run_wait",
+      "attempts": 30,
+      "durations_ms": [
+        8.304968,
+        10.448493,
+        9.826569,
+        10.72033,
+        10.022905,
+        8.923809,
+        7.666003,
+        7.575044,
+        11.891967,
+        8.576472,
+        10.468244,
+        9.254896,
+        8.957726,
+        9.582983,
+        11.724966,
+        10.900164,
+        8.536472,
+        12.468057,
+        10.3092,
+        8.136425,
+        11.843717,
+        8.666514,
+        8.240259,
+        9.545816,
+        9.830695,
+        10.32145,
+        13.028856,
+        11.562089,
+        11.610882,
+        13.000605
+      ],
+      "p50_ms": 9.9268,
+      "p95_ms": 12.760958
+    },
+    {
+      "client": "after",
+      "workload": "step",
+      "attempts": 90,
+      "durations_ms": [
+        105.799987,
+        107.361713,
+        110.460831,
+        109.599822,
+        109.227485,
+        108.683062,
+        105.893196,
+        110.885336,
+        115.494306,
+        108.99094,
+        104.28922,
+        109.794574,
+        100.16184,
+        100.852639,
+        98.666282,
+        109.833324,
+        106.055407,
+        100.581345,
+        101.870067,
+        106.102616,
+        101.037767,
+        113.769869,
+        107.148627,
+        110.077994,
+        106.062657,
+        103.089998,
+        113.431823,
+        112.324061,
+        107.107377,
+        105.260856,
+        108.641853,
+        106.697539,
+        95.937626,
+        115.210593,
+        110.759044,
+        113.491074,
+        110.49329,
+        107.52484,
+        101.64319,
+        109.240109,
+        107.971845,
+        113.998747,
+        100.364717,
+        101.231644,
+        108.714812,
+        107.36938,
+        99.667876,
+        98.975035,
+        106.465078,
+        112.954526,
+        106.259867,
+        116.921279,
+        116.898987,
+        106.899583,
+        110.574166,
+        113.830161,
+        109.934909,
+        116.070103,
+        101.821693,
+        101.542772,
+        116.898779,
+        109.359277,
+        111.107256,
+        95.761457,
+        102.674202,
+        113.708952,
+        111.969098,
+        106.721164,
+        109.105983,
+        101.716691,
+        99.988671,
+        107.309754,
+        111.465302,
+        112.864858,
+        111.285424,
+        109.800199,
+        111.844722,
+        111.422842,
+        117.353951,
+        114.749671,
+        107.555007,
+        105.178105,
+        104.013342,
+        112.921109,
+        105.193313,
+        120.044857,
+        109.457779,
+        108.958981,
+        108.498101,
+        114.624045
+      ],
+      "p50_ms": 108.698937,
+      "p95_ms": 116.525875
+    },
+    {
+      "client": "before",
+      "workload": "close",
+      "attempts": 30,
+      "durations_ms": [
+        5.646981,
+        5.121016,
+        6.679575,
+        5.158059,
+        6.443156,
+        4.481967,
+        5.130808,
+        5.163225,
+        5.36456,
+        6.09611,
+        6.516907,
+        4.923847,
+        5.914234,
+        6.603991,
+        6.002943,
+        5.31881,
+        7.803547,
+        7.237915,
+        5.815774,
+        7.616503,
+        7.178665,
+        5.87665,
+        7.439459,
+        6.841452,
+        7.347583,
+        8.052258,
+        7.654003,
+        6.73091,
+        10.918416,
+        7.204498
+      ],
+      "p50_ms": 6.480031,
+      "p95_ms": 7.940338
+    },
+    {
+      "client": "before",
+      "workload": "episode",
+      "attempts": 30,
+      "durations_ms": [
+        898.160274,
+        894.518483,
+        898.213274,
+        880.727036,
+        878.355842,
+        894.366565,
+        888.221703,
+        919.510224,
+        895.566994,
+        895.574203,
+        885.519714,
+        906.827164,
+        912.132724,
+        887.614447,
+        891.84737,
+        899.470122,
+        902.949078,
+        902.973829,
+        890.283018,
+        895.938916,
+        891.344947,
+        892.402709,
+        913.890535,
+        907.723091,
+        922.068377,
+        904.498304,
+        917.282073,
+        890.961776,
+        898.714447,
+        898.328067
+      ],
+      "p50_ms": 897.049595,
+      "p95_ms": 918.507556
+    },
+    {
+      "client": "before",
+      "workload": "exec",
+      "attempts": 30,
+      "durations_ms": [
+        215.439017,
+        210.024749,
+        216.631156,
+        207.040214,
+        212.922573,
+        216.366945,
+        209.471908,
+        217.622959,
+        213.830249,
+        212.657694,
+        207.688514,
+        227.237277,
+        211.320512,
+        210.825757,
+        207.836057,
+        212.636403,
+        212.601653,
+        211.542141,
+        209.593118,
+        215.3971,
+        214.829678,
+        210.109666,
+        209.144905,
+        212.217523,
+        217.546208,
+        207.687847,
+        214.875845,
+        218.307217,
+        212.435025,
+        209.563618
+      ],
+      "p50_ms": 212.518339,
+      "p95_ms": 217.999301
+    },
+    {
+      "client": "before",
+      "workload": "exec_wait",
+      "attempts": 30,
+      "durations_ms": [
+        212.926947,
+        207.2233,
+        213.980918,
+        204.125681,
+        209.829163,
+        213.654081,
+        206.473875,
+        214.15642,
+        211.636891,
+        210.032248,
+        204.253309,
+        213.124075,
+        207.749597,
+        207.645888,
+        205.14061,
+        208.563524,
+        210.116166,
+        208.556065,
+        206.362832,
+        210.79034,
+        211.842602,
+        206.812629,
+        206.349999,
+        208.938236,
+        213.817916,
+        205.073151,
+        210.958884,
+        214.272504,
+        208.724442,
+        206.119413
+      ],
+      "p50_ms": 208.831339,
+      "p95_ms": 214.077444
+    },
+    {
+      "client": "before",
+      "workload": "reset",
+      "attempts": 30,
+      "durations_ms": [
+        235.515619,
+        241.216309,
+        240.899138,
+        238.198692,
+        229.267049,
+        247.628507,
+        237.385141,
+        247.537089,
+        241.766815,
+        248.110762,
+        242.720451,
+        244.905768,
+        248.884313,
+        238.818074,
+        242.798494,
+        240.216006,
+        237.715061,
+        246.418535,
+        233.201635,
+        230.494605,
+        236.987886,
+        239.176369,
+        249.024106,
+        243.276166,
+        249.770489,
+        243.734796,
+        248.566058,
+        236.304462,
+        245.457607,
+        241.481853
+      ],
+      "p50_ms": 241.624334,
+      "p95_ms": 248.961199
+    },
+    {
+      "client": "before",
+      "workload": "run",
+      "attempts": 30,
+      "durations_ms": [
+        218.036631,
+        210.187834,
+        212.943198,
+        216.420487,
+        211.504807,
+        207.36751,
+        209.463409,
+        213.969751,
+        213.526996,
+        215.700729,
+        218.935557,
+        215.563811,
+        216.257194,
+        211.884019,
+        219.844317,
+        221.736381,
+        213.246076,
+        212.012604,
+        214.077461,
+        213.425579,
+        212.598319,
+        208.773984,
+        219.278061,
+        220.309407,
+        214.816177,
+        219.595981,
+        210.73084,
+        216.207485,
+        217.123828,
+        211.573599
+      ],
+      "p50_ms": 214.023606,
+      "p95_ms": 220.100116
+    },
+    {
+      "client": "before",
+      "workload": "run_wait",
+      "attempts": 30,
+      "durations_ms": [
+        214.072711,
+        205.830284,
+        207.996851,
+        212.69882,
+        206.576584,
+        204.247266,
+        206.509959,
+        208.874069,
+        208.990861,
+        212.721821,
+        215.059263,
+        212.058938,
+        212.392275,
+        208.542898,
+        214.492507,
+        214.699134,
+        208.413272,
+        207.109757,
+        209.073446,
+        208.019184,
+        207.338552,
+        203.745927,
+        214.198379,
+        215.021763,
+        208.731567,
+        213.388161,
+        204.155599,
+        207.437386,
+        211.197011,
+        206.290206
+      ],
+      "p50_ms": 208.802818,
+      "p95_ms": 214.87658
+    },
+    {
+      "client": "before",
+      "workload": "step",
+      "attempts": 90,
+      "durations_ms": [
+        221.507878,
+        220.131612,
+        215.3481,
+        215.872772,
+        213.769373,
+        218.530428,
+        223.086604,
+        211.454014,
+        216.087483,
+        214.815219,
+        210.320085,
+        212.228648,
+        209.090905,
+        219.04435,
+        214.501716,
+        212.655986,
+        213.307493,
+        216.283986,
+        218.380551,
+        212.212773,
+        215.103597,
+        219.849276,
+        223.511901,
+        223.441191,
+        213.886001,
+        223.45715,
+        211.085052,
+        211.58214,
+        214.487382,
+        215.290933,
+        211.793769,
+        212.874947,
+        211.606432,
+        218.913765,
+        216.838492,
+        221.238292,
+        222.315095,
+        219.31752,
+        215.694229,
+        213.961501,
+        212.86028,
+        215.361434,
+        211.805393,
+        214.383839,
+        216.850075,
+        216.528239,
+        223.696444,
+        213.703957,
+        215.566852,
+        225.212836,
+        216.642864,
+        223.763528,
+        212.170814,
+        213.375453,
+        218.494302,
+        219.055183,
+        213.709706,
+        215.456352,
+        218.635012,
+        223.728237,
+        219.574647,
+        211.511265,
+        216.084192,
+        214.72551,
+        215.64127,
+        216.972702,
+        214.665092,
+        221.004747,
+        221.748756,
+        224.465412,
+        217.923129,
+        215.208849,
+        226.345516,
+        222.835518,
+        215.762355,
+        217.608667,
+        217.066203,
+        218.027089,
+        225.129961,
+        218.369509,
+        217.554416,
+        215.61427,
+        215.390892,
+        216.91316,
+        213.375744,
+        213.362952,
+        215.592144,
+        216.151318,
+        214.986137,
+        218.494136
+      ],
+      "p50_ms": 215.978482,
+      "p95_ms": 223.747647
+    }
+  ],
+  "cleanup_verified": true,
+  "kernel": "7.1.8-200.fc44.aarch64",
+  "arch": "aarch64",
+  "python": "3.14.7",
+  "environment_sha256": "858a5c5eeb996abf5fab7fd23355d6e5ed4dc82a0bbf462dadc28d9efa17cd71",
+  "setup": "Paired shuffled order, two loopback local controllers, one warm sandbox per kit.",
+  "sdk": "Warm true submission through completion. Separate wait_ms excludes submission.",
+  "episode": "New sandbox per reset, seed + round - 1, three steps and confirmed close.",
+  "stats": "Wall ms, linear p50/p95. Step distribution pools the three calls per episode.",
+  "counts": "Status GET counts from controller audit outside timers. Abort on missing proof.",
+  "sha256": {
+    "before": {
+      "bin/boxmyagentd": "0ee32457e57f9aca32809357e96d382dff116ed224ff602ef695d2aecc59d158",
+      "sdk/python/boxmyagent.py": "737cacdcb7a871386591f4ac637ab0a3cfaff5d53b6496162c2718cf9afa547f",
+      "sdk/python/boxmyagent_rl.py": "c824a37df669603cbce8937e7c3addfd802a29ed60a933c1cff43e6800d67e12"
+    },
+    "after": {
+      "bin/boxmyagentd": "b3b571fa6bee9cd344600462ff419d770df317cdbfc5c3d7b1bbda392be6a519",
+      "sdk/python/boxmyagent.py": "d0b595d23901255ac380541d8c6b56fb4ba5c37b08bddfae79f8e70b9a1c24fb",
+      "sdk/python/boxmyagent_rl.py": "c824a37df669603cbce8937e7c3addfd802a29ed60a933c1cff43e6800d67e12"
+    }
+  }
+}

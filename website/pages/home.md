@@ -38,6 +38,10 @@ boxmyagent run --collect reports -- python3 -B run_tests.py
 
 The first run is expected to fail. Use the [CLI guide](cli.md) to reconnect by ID and retrieve `reports/tests.xml`, then change the calculation and run it again.
 
+## Why use BoxMyAgent?
+
+BoxMyAgent runs a test on a copy of your checkout and retains the selected output when the temporary workspace is removed. In a [same-host benchmark](sandbox-latency.md), the median time to run the failing cart, verify its XML, edit the copy and verify a passing report fell from 926 to 553 ms. Compare the [workflow and measured limits](compare.md) with Claude Platform, E2B, Daytona, OpenSandbox, Modal and Podman.
+
 ## Choose a workflow
 
 - [Set up a Linux host](self-host.md) or [install a client](install.md).

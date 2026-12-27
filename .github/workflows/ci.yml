@@ -41,6 +41,7 @@ jobs:
           BOXMYAGENT_TEST_GPU_CLIENTS: '1'
         run: |
           make test
+          python3 -I -B -m unittest discover -s proof/latency
           python3 -B -m unittest discover -s proof/gpu
           python3 -B -m unittest discover -s proof/kubernetes
       - name: Check the anonymous installer and release staging

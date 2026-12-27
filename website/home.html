@@ -30,6 +30,16 @@
     </div>
     <noscript>JavaScript is required to change the fee and download the simulated report. The real example runs in your own sandbox.</noscript>
   </section>
+  <section class="start" id="latency" aria-labelledby="latency-title">
+    <div>
+      <h2 id="latency-title">How fast is a fresh run?</h2>
+      <p>A Python calculation finished in <strong>51 ms</strong> at the median, down from 235 ms in alpha.2. The controller now wakes waiting clients as soon as the command finishes.</p>
+      <p class="hint">We timed CLI launch to return. BoxMyAgent used a running controller, Podman a cached image and SRT a fresh process. Isolation and startup work differ.</p>
+      <a class="text-link" href="docs/sandbox-latency/index.html">See timings and raw data @next@</a>
+      <a class="text-link" href="docs/compare/index.html">Compare sandbox options @next@</a>
+    </div>
+    @timing-chart@
+  </section>
   <section class="start" id="watch" aria-labelledby="watch-title">
     <div><h2 id="watch-title">Where did the failed test go?</h2>
       <p>Start in the browser, then follow the real Linux test into the terminal. Retrieve the saved XML after cleanup and see both tests pass with the fix.</p>
@@ -56,6 +66,8 @@
         <a href="docs/typescript/index.html">TypeScript SDK</a>
         <a href="docs/mcp/index.html">MCP server</a></div>
       <div><h3>@fork@ Run experiments</h3>
+        <a href="docs/compare/index.html">Compare AI agent sandboxes</a>
+        <a href="docs/sandbox-latency/index.html">Command latency benchmarks</a>
         <a href="docs/compare-runs/index.html">Compare two candidate fixes</a>
         <a href="docs/files-vs-live/index.html">Files or a live process?</a>
         <a href="docs/live-forks/index.html">Live forks with Firecracker</a>

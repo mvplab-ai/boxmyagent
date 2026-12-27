@@ -23,12 +23,13 @@ For a real run ID, start the [terminal quickstart](quickstart.md). A browser dow
 
 ## The installer stopped
 
-- **GitHub returns 404 or access denied.** Open the [alpha release](https://github.com/mvplab-ai/boxmyagent/releases/tag/v0.1.0-alpha.2) and check the exact tag and filename. The files are public. If your network blocks command-line downloads, use [the browser instructions](install.md#download-in-a-browser).
-- **Missing file or checksum mismatch.** Stop. Never make the file executable or run it after a failed check. Download a fresh matching pair from the same release and repeat [verification](install.md#download-and-verify-the-installer). If it fails again, tell the maintainer which asset failed.
+- **GitHub returns 404 or access denied.** Check the tag and filename. The helper and Linux installers use [v0.1.0-alpha.4](https://github.com/mvplab-ai/boxmyagent/releases/tag/v0.1.0-alpha.4). The helper selects [v0.1.0-alpha.2](https://github.com/mvplab-ai/boxmyagent/releases/tag/v0.1.0-alpha.2) for macOS. If your network blocks command-line downloads, use [the browser instructions](install.md#download-in-a-browser).
+- **Missing file or checksum mismatch.** Stop. Never make the file executable or run it after a failed check. Download a fresh installer and its matching [Linux checksums](https://github.com/mvplab-ai/boxmyagent/releases/download/v0.1.0-alpha.4/SHA256SUMS) or [macOS checksums](https://github.com/mvplab-ai/boxmyagent/releases/download/v0.1.0-alpha.2/SHA256SUMS), then repeat [verification](install.md#download-and-verify-the-installer). If it fails again, tell the maintainer which asset failed.
 - **Wrong processor or operating system.** Compare `uname -s` and `uname -m` with the [asset table](install.md#download-in-a-browser). On a Mac, also check that the Podman machine uses the same architecture before running a demo.
 - **macOS blocks the executable.** The Mac installer has no Developer ID signature or notarization. Leave the system protections enabled. Ask your administrator whether this build is approved or use the [reviewed source path](install.md#get-the-source) if permitted.
 - **`install.sh` already exists.** Use a fresh directory for the release download. If you already have the trusted helper, run it in its own directory. The manual verification path uses `"$installer"` instead of `sh install.sh`.
 - **The existing client differs.** Inspect the files in your chosen prefix. You can [choose another destination](install.md#change-the-destination-or-update). Use `--replace` only for an intentional upgrade of files you own. Never use `sudo` with the native installer.
+- **The version looks older than expected.** The macOS installer is pinned to `v0.1.0-alpha.2`. On Linux, run `command -v boxmyagent` and `boxmyagent --version` to check which copy your shell selected. Faster completion updates require `v0.1.0-alpha.4` on both the Linux controller and the client. Ask the operator to check the running service and refresh any SDK copy in your application.
 
 ## The terminal cannot find the tool or sample
 

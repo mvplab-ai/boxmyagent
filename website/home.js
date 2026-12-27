@@ -35,3 +35,18 @@
     setTimeout(() => URL.revokeObjectURL(link.href), 1500);
   };
 })();
+
+(() => {
+  const selector = document.querySelector('.timing-choice');
+  if (!selector) return;
+  const task = selector.querySelector('#workload');
+  const metric = selector.querySelector('#percentile');
+  function showTimings() {
+    for (const panel of document.querySelectorAll('[data-chart]')) {
+      panel.hidden = panel.dataset.chart !== task.value + '-' + metric.value;
+    }
+  }
+  selector.hidden = false;
+  selector.addEventListener('change', showTimings);
+  showTimings();
+})();

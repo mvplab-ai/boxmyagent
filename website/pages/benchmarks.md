@@ -2,6 +2,8 @@
 
 On a 16-vCPU Linux host, 128 lightweight sandbox commands overlapped for 19.779 seconds. The service completed 1,000 commands, recognized 128 duplicate requests and returned to zero active workspaces. Use the timings below to plan a test of your own workload.
 
+For short commands, start with the [same-host latency study and raw results](sandbox-latency.md). It measures fresh invocations, workspace reuse, report collection and RL steps. This chapter covers a different question, how much work can run at once.
+
 ## What the 128-sandbox run measured
 
 The controller used the local Linux namespace backend with trusted Python jobs. The first command in each sandbox printed a unique marker, waited 21 seconds and wrote a receipt to disk. Later commands checked the previous receipts, calculated a digest, appended one record and flushed it to disk.

@@ -2,6 +2,8 @@
 
 Start with BoxMyAgent’s Markdown index to find a task. Check the OpenAPI schema for request fields and your own Linux controller for available capabilities.
 
+For a comparison request, start with the [product guide](compare.md) and [benchmark methods and raw samples](sandbox-latency.md). Keep same-host CLI timings separate from published cloud numbers. The local Anthropic Sandbox Runtime measurement covers the standalone CLI only.
+
 ## Which URL should an agent use?
 
 The documentation site serves public reference material. Send credentials, source files and execution requests only to the controller approved for your project. Never send a project key to the documentation site.

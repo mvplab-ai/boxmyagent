@@ -14,7 +14,7 @@ macOS and Linux · ARM64 and x86-64 · No account, compiler or `sudo`.
 
 Run `boxmyagent --version`. If your shell can’t find it, run `export PATH="$HOME/.local/bin:$PATH"`. The installer puts the CLI and MCP adapter in `~/.local/bin`. [Review the script](scripts/install.sh) or [verify a download yourself](website/pages/install.md#download-and-verify-the-installer).
 
-[Download v0.1.0-alpha.2](https://github.com/mvplab-ai/boxmyagent/releases/tag/v0.1.0-alpha.2) · [Connect a controller](website/pages/install.md#connect-to-a-private-controller) · [Repository guides](docs/README.md) · [Diagrams](website/pages/diagrams.md) · [Developer wiki](wiki/Home.md)
+[Linux alpha.4](https://github.com/mvplab-ai/boxmyagent/releases/tag/v0.1.0-alpha.4) · [Mac alpha.2](https://github.com/mvplab-ai/boxmyagent/releases/tag/v0.1.0-alpha.2) · [Connect a controller](website/pages/install.md#connect-to-a-private-controller) · [Repository guides](docs/README.md) · [Diagrams](website/pages/diagrams.md) · [Developer wiki](wiki/Home.md)
 
 ## Try it without installing
 
@@ -29,6 +29,14 @@ The demo needs Python 3.10+ and a [prepared Linux host or Mac Podman machine](we
 [Watch the 42-second walkthrough](demos/first-run.mp4) · [Read the transcript](demos/README.md#fix-a-failing-cart-test) · [All 34 demos](demos/README.md) · [Run the steps yourself](website/pages/quickstart.md)
 
 **Alpha limits.** The development runtime shares the Linux kernel. Use trusted examples. The packaged Linux controller needs glibc 2.34 or later. The Mac binaries have no Developer ID signature or notarization.
+
+## Why use BoxMyAgent for coding agents?
+
+Keep the test command, exit status, report and cleanup record together. Try [two independent fixes](website/pages/compare-runs.md), close the terminal and come back for each original report. For the faster waits, use the Linux alpha.4 controller and client together. A Mac can also use the updated SDKs from source.
+
+In 30 paired trials, median time to run the failing cart, collect its XML, fix the code and check a passing report fell from **926 ms to 553 ms**. A three-step RL episode fell from **897 ms to 464 ms**. We used a single ARM64 Linux VM with trusted local workloads.
+
+[Compare with Claude Platform, E2B and other options](website/pages/compare.md) · [Results and limits](website/pages/sandbox-latency.md) · [Reproduce the tests](proof/latency/README.md)
 
 ## Start without a server
 

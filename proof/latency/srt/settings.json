@@ -1,0 +1,8 @@
+{
+  "network": {"allowedDomains": [], "deniedDomains": []},
+  "filesystem": {
+    "denyRead": ["/Users", "/home", "/var/home", "/root", "/run/user"],
+    "allowWrite": ["."],
+    "denyWrite": []
+  }
+}

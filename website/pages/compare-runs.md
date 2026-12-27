@@ -2,6 +2,8 @@
 
 Adding 3 makes the paid-shipping test pass. Does it also work when shipping is free? Submit both proposed patches, save their run IDs and compare the XML reports after the sandboxes are gone.
 
+The [latency study](sandbox-latency.md) measures a related two-run workflow. It times one failing cart, a correction, and both downloads in series. This guide compares two candidates independently.
+
 ## Prepare two copies of the same input
 
 Use the [quickstart](quickstart.md) to configure the CLI, a Python 3 guest and an empty test project. Allow two active runs. From the same shell, return to the repository root with `cd "$CART_ROOT"`. Use Python 3.10 or newer on your own machine.

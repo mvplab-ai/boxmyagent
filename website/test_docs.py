@@ -228,6 +228,28 @@ class Site(unittest.TestCase):
                 self.assertTrue((root / "home.js").is_file())
                 self.assertTrue((root / "home.css").is_file())
 
+    def test_benchmark_evidence_is_shipped_and_matches_pages(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            build.generate(root, "https://boxmyagent.com")
+            landing = (root / "index.html").read_text()
+            self.assertIn('href="/docs/compare/"', landing)
+            self.assertIn('href="/docs/sandbox-latency/"', landing)
+            page = (root / "docs/sandbox-latency/index.md").read_text()
+            for filename in ("cli.json", "sdk.json"):
+                public = root / "benchmarks" / filename
+                source = build.PROJECT / "proof/latency/results" / filename
+                self.assertEqual(public.read_bytes(), source.read_bytes())
+                report = json.loads(public.read_text())
+                self.assertTrue(report["cleanup_verified"])
+                for row in report["results"]:
+                    if row["workload"] in ("run_wait", "exec_wait"):
+                        continue
+                    separator = " ms | " if row.get("mode") == "cart" else " / "
+                    self.assertIn(f'{row["p50_ms"]:.1f}{separator}{row["p95_ms"]:.1f}', page)
+                    if row.get("mode") == "new":
+                        self.assertIn(f'{row["p50_ms"]:.1f} ms', landing)
+
     def test_discovery(self):
         origin = "https://boxmyagent.com"
         with tempfile.TemporaryDirectory() as tmp:

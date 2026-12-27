@@ -6,6 +6,15 @@ Use [the installer](../website/pages/install.md) to run the software. This page 
 
 [GitHub Actions](../scripts/ci/README.md) runs the checks for pushes and pull requests. Use the manual release workflow to rehearse the build without publishing. A new upstream version tag stages the verified Linux installers, helper, checksums and offline documentation in a draft for maintainer review. Optional Mac signing uses an independent local step. Apple credentials do not belong on the Linux builder.
 
+The `v0.1.0-alpha.4` prerelease updates Linux. For faster completion updates, deploy both the Linux controller and its matching CLI or SDK. A client upgrade alone leaves the controller unchanged. The one-line installer continues to serve the compatible macOS kit from `v0.1.0-alpha.2`.
+
+| Platform | arm64 | amd64 | Verification |
+| --- | --- | --- | --- |
+| Linux | [Linux arm64](https://github.com/mvplab-ai/boxmyagent/releases/download/v0.1.0-alpha.4/boxmyagent-install-linux-arm64) | [Linux amd64](https://github.com/mvplab-ai/boxmyagent/releases/download/v0.1.0-alpha.4/boxmyagent-install-linux-amd64) | [v0.1.0-alpha.4 SHA256SUMS](https://github.com/mvplab-ai/boxmyagent/releases/download/v0.1.0-alpha.4/SHA256SUMS) |
+| macOS | [Mac arm64](https://github.com/mvplab-ai/boxmyagent/releases/download/v0.1.0-alpha.2/boxmyagent-install-darwin-arm64) | [Mac amd64](https://github.com/mvplab-ai/boxmyagent/releases/download/v0.1.0-alpha.2/boxmyagent-install-darwin-amd64) | [v0.1.0-alpha.2 SHA256SUMS](https://github.com/mvplab-ai/boxmyagent/releases/download/v0.1.0-alpha.2/SHA256SUMS) |
+
+Keep the single top-level `tag=` assignment in [install.sh](../scripts/install.sh). The builder rewrites it for each Linux candidate. The separate `mac_tag=` pin changes only after review of a new macOS release. Never combine the two manifests or fall back to a different release after a failed check.
+
 ## Inputs and boundaries
 
 Use a clean checkout of the exact candidate commit on a Linux builder. The builder needs Git, Go 1.26.12, Python 3.12 or later, binutils, and the GNU C toolchains and glibc development files for arm64 and amd64. The default compiler names are `aarch64-linux-gnu-gcc` and `x86_64-linux-gnu-gcc`. Override them with `--arm64-cc` and `--amd64-cc` if necessary. Prepare the module cache from `go.sum`, then build with network access disabled.
@@ -14,18 +23,22 @@ Use a clean checkout of the exact candidate commit on a Linux builder. The build
 go mod download
 go mod verify
 make test
-make docs-test
-python3 -I -B scripts/release.py --version v0.1.0-alpha.2 --out dist/v0.1.0-alpha.2
+make docs docs-test
+python3 -I -B scripts/release.py --version v0.1.0-alpha.4 --out dist/candidates
+python3 -I -B scripts/ci/stage_release.py --input dist/candidates \
+  --output dist/v0.1.0-alpha.4 --version v0.1.0-alpha.4 --commit "$(git rev-parse HEAD)"
 ```
 
-The output directory must be new. The packager reads tracked files from `HEAD`. It builds the native CLI, MCP adapter and installer without CGO. Each kit includes a matching Linux controller with CGO SQLite and dynamically linked system glibc. Check the highest glibc version printed by the builder against the advertised minimum. The Mac kit places this controller under `bin/linux` for the Podman machine. The Linux kit adds the service launcher, preflight, systemd unit and the staging installer. No VM images or build caches are distributed.
+Use new output directories. Run staging as an ordinary user on Linux amd64 with `qemu-aarch64` and the arm64 sysroot at `/usr/aarch64-linux-gnu`. The packager reads tracked files from `HEAD`. It builds the native CLI, MCP adapter and installer without CGO. Each candidate kit includes a matching Linux controller with CGO SQLite and dynamically linked system glibc. Check the highest glibc version printed by the builder against the advertised minimum. The Mac kit places this controller under `bin/linux` for the Podman machine. The Linux kit adds the service launcher, preflight, systemd unit and the staging installer. No VM images or build caches are distributed.
+
+Review the staged directory `dist/v0.1.0-alpha.4` for the Linux prerelease. It contains two Linux installers, `install.sh`, `boxmyagent-docs.zip` and `SHA256SUMS`. Keep the unsigned Mac candidates in `dist/candidates` out of the release. A later Mac release can use [local signing and notarization](../scripts/ci/README.md#optional-signed-mac-kits).
 
 The helper script selects an installer using the operating system and CPU type and checks it against `SHA256SUMS`. Checksums catch corruption. A checksum served with a compromised asset could also be changed. Use trusted release origins and retain an independently reviewed copy of the hashes. The kit includes [LICENSE](../LICENSE) and [third-party notices](../THIRD_PARTY_NOTICES.md). Update the notices whenever toolchains, build inputs or included dependencies change.
 
 ## Candidate checks
 
 1. From a fresh checkout, verify the source revision, ordinary build, tests, links and exported documentation. Inspect history and archive contents for private data. Confirm the repository owner and target commit before creating a release.
-2. In an empty download directory run `sha256sum -c SHA256SUMS` on Linux or `shasum -a 256 -c SHA256SUMS` on macOS. Check `--version` on the installer, both installed tools and the Linux controller. The target platform, tag and full commit must match.
+2. Download the complete asset set for each release to a separate empty directory. Run `sha256sum -c SHA256SUMS` on Linux or `shasum -a 256 -c SHA256SUMS` on macOS from that directory. For an individual installer, use [the filename-specific verification steps](../website/pages/install.md#download-and-verify-the-installer). Check `--version` on the installer, both installed tools and the Linux controller against the selected kit’s target platform, tag and full commit.
 3. Use a regular user and an empty absolute prefix. Test installation, `--check`, an identical reinstall and refusal to overwrite drifted files without `--replace`. Confirm that a symlink or a mismatched checksum stops the operation.
 4. Run `--unpack` into a new directory. Inspect all bundled paths. Run `--demo` on each available prepared host. Confirm the expected failure, retrieved XML, corrected result and removal of temporary data. Document any emulated targets and missing runtime coverage.
 5. Stage the Linux service with `python3 -I -B scripts/install.py server --destdir "$stage"` from the extracted Linux kit. Use a new, private, absolute directory for `stage`. Repeat with `--check`. Live service upgrades require separate backup and restore evidence.

@@ -12,6 +12,7 @@ from xml.sax.saxutils import escape as xml
 
 import discovery
 import media
+import latency
 from contract import TOPICS, reference
 
 ROOT = Path(__file__).resolve().parent
@@ -26,6 +27,8 @@ NAV = {
         ("install", "Installation", "download"),
         ("first-error", "My first error", "help"),
         ("practice", "Practice exercises", "terminal"),
+        ("compare", "Compare sandboxes", "layers"),
+        ("sandbox-latency", "Command latency", "wave"),
         ("demos", "Feature demos", "wave"),
         ("diagrams", "Diagram library", "layers"),
         ("first-python", "First Python run", "code"),
@@ -157,6 +160,8 @@ def target(url, home, markdown=False):
             + ("index.md" if markdown else "index.html")
             + ("#" + anchor if anchor else "")
         )
+    if name in latency.FILES:
+        return home + latency.FILES[name]
     if name == "../../docs/openapi.json":
         return home + "openapi.json"
     if name.startswith("../../demos/") and name[6:] in media.ASSETS:
@@ -423,6 +428,7 @@ def document(slug, page, home, origin, raw):
         content = re.sub(
             r"@([a-z]+)@", lambda match: icon(match[1]), (ROOT / "home.html").read_text()
         )
+        content = content.replace("@timing-chart@", latency.chart())
         content = content.replace("@first-run@", media.player(media.VIDEOS["first-run"], home))
         extras = '<link rel="stylesheet" href="home.css"><script defer src="home.js"></script>'
     else:
@@ -485,6 +491,7 @@ def generate(destination, origin=""):
         raise ValueError("Update navigation for " + str(sources.keys() ^ LABELS.keys()))
     destination.mkdir(parents=True, exist_ok=True)
     media.export(destination, route)
+    latency.export(destination)
     for asset in ["docs.js", "docs.css", "terminal.js", "home.css", "home.js", "checkout.svg"]:
         shutil.copyfile(ROOT / asset, destination / asset)
     shutil.copyfile(ROOT / "pages/architecture.svg", destination / "architecture.svg")
@@ -563,6 +570,7 @@ def generate(destination, origin=""):
                     "install-the-cli": "install",
                     "try-the-prebuilt-demo": "watch",
                     "compare-two-runs": "comparison",
+                    "why-use-boxmyagent": "latency",
                     "choose-a-workflow": "explore",
                 }.get(anchor, "")
             search.append(

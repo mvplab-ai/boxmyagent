@@ -2,6 +2,8 @@
 
 BoxMyAgent lets you run agent code in Linux workspaces you control. Install a Mac or Linux client, connect to a controller and recover a test report.
 
+[Compare AI agent sandboxes](compare.md) or [check the measured CLI and SDK timings](sandbox-latency.md). Both guides explain when these results apply to your workload.
+
 ## First time here?
 
 [Install the CLI in one command](install.md#one-line-install) to connect to your own controller, or [try the cart without installing](install.md#run-the-bundled-demo).

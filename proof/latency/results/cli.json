@@ -1,0 +1,9309 @@
+{
+  "rounds": 30,
+  "seed": 45,
+  "cart": true,
+  "image": "docker.io/library/python:3.12-slim",
+  "kernel": "7.1.8-200.fc44.aarch64",
+  "arch": "aarch64",
+  "python": "3.14.7",
+  "samples": [
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "srt",
+      "round": 1,
+      "ok": true,
+      "ms": 182.106891,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "after",
+      "round": 1,
+      "ok": true,
+      "ms": 33.455378,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "before",
+      "round": 1,
+      "ok": true,
+      "ms": 233.19726,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "podman",
+      "round": 1,
+      "ok": true,
+      "ms": 156.002055,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "after",
+      "round": 1,
+      "ok": true,
+      "ms": 232.247874,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "srt",
+      "round": 1,
+      "ok": true,
+      "ms": 371.14586,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "before",
+      "round": 1,
+      "ok": true,
+      "ms": 234.876904,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 1,
+      "ok": true,
+      "ms": 309.400246,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 1,
+      "ok": true,
+      "ms": 43.120445,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 1,
+      "ok": true,
+      "ms": 163.557557,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 1,
+      "ok": true,
+      "ms": 233.165843,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "srt",
+      "round": 1,
+      "ok": true,
+      "ms": 191.945211,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "srt",
+      "round": 1,
+      "ok": true,
+      "ms": 203.30488,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "after",
+      "round": 1,
+      "ok": true,
+      "ms": 50.475945,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "before",
+      "round": 1,
+      "ok": true,
+      "ms": 229.935056,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "podman",
+      "round": 1,
+      "ok": true,
+      "ms": 147.306331,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 2,
+      "ok": true,
+      "ms": 133.133962,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 2,
+      "ok": true,
+      "ms": 234.216188,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "srt",
+      "round": 2,
+      "ok": true,
+      "ms": 179.207609,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 2,
+      "ok": true,
+      "ms": 42.639649,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "before",
+      "round": 2,
+      "ok": true,
+      "ms": 226.406475,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "srt",
+      "round": 2,
+      "ok": true,
+      "ms": 366.751935,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 2,
+      "ok": true,
+      "ms": 316.604452,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "after",
+      "round": 2,
+      "ok": true,
+      "ms": 218.418968,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "srt",
+      "round": 2,
+      "ok": true,
+      "ms": 201.276525,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "after",
+      "round": 2,
+      "ok": true,
+      "ms": 53.479021,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "podman",
+      "round": 2,
+      "ok": true,
+      "ms": 143.100075,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "before",
+      "round": 2,
+      "ok": true,
+      "ms": 235.143907,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "srt",
+      "round": 2,
+      "ok": true,
+      "ms": 165.598455,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "before",
+      "round": 2,
+      "ok": true,
+      "ms": 232.74638,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "podman",
+      "round": 2,
+      "ok": true,
+      "ms": 139.270657,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "after",
+      "round": 2,
+      "ok": true,
+      "ms": 29.677335,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "before",
+      "round": 3,
+      "ok": true,
+      "ms": 234.806861,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "srt",
+      "round": 3,
+      "ok": true,
+      "ms": 194.804451,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "after",
+      "round": 3,
+      "ok": true,
+      "ms": 52.770263,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "podman",
+      "round": 3,
+      "ok": true,
+      "ms": 156.96494,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 3,
+      "ok": true,
+      "ms": 149.694858,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "srt",
+      "round": 3,
+      "ok": true,
+      "ms": 197.533524,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 3,
+      "ok": true,
+      "ms": 56.317428,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 3,
+      "ok": true,
+      "ms": 239.295704,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "srt",
+      "round": 3,
+      "ok": true,
+      "ms": 343.186961,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 3,
+      "ok": true,
+      "ms": 318.899603,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "after",
+      "round": 3,
+      "ok": true,
+      "ms": 212.014979,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "before",
+      "round": 3,
+      "ok": true,
+      "ms": 228.785877,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "before",
+      "round": 3,
+      "ok": true,
+      "ms": 226.964982,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "after",
+      "round": 3,
+      "ok": true,
+      "ms": 38.729979,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "podman",
+      "round": 3,
+      "ok": true,
+      "ms": 135.032025,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "srt",
+      "round": 3,
+      "ok": true,
+      "ms": 173.564711,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 4,
+      "ok": true,
+      "ms": 311.569354,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "before",
+      "round": 4,
+      "ok": true,
+      "ms": 231.730952,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "srt",
+      "round": 4,
+      "ok": true,
+      "ms": 334.60103,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "after",
+      "round": 4,
+      "ok": true,
+      "ms": 220.365448,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "podman",
+      "round": 4,
+      "ok": true,
+      "ms": 150.540117,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "after",
+      "round": 4,
+      "ok": true,
+      "ms": 50.899033,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "srt",
+      "round": 4,
+      "ok": true,
+      "ms": 192.547801,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "before",
+      "round": 4,
+      "ok": true,
+      "ms": 239.895919,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 4,
+      "ok": true,
+      "ms": 156.502768,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 4,
+      "ok": true,
+      "ms": 232.005413,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 4,
+      "ok": true,
+      "ms": 53.746107,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "srt",
+      "round": 4,
+      "ok": true,
+      "ms": 202.283995,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "before",
+      "round": 4,
+      "ok": true,
+      "ms": 229.002921,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "podman",
+      "round": 4,
+      "ok": true,
+      "ms": 119.847437,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "after",
+      "round": 4,
+      "ok": true,
+      "ms": 31.087143,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "srt",
+      "round": 4,
+      "ok": true,
+      "ms": 178.107054,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "srt",
+      "round": 5,
+      "ok": true,
+      "ms": 173.516461,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "after",
+      "round": 5,
+      "ok": true,
+      "ms": 29.392624,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "podman",
+      "round": 5,
+      "ok": true,
+      "ms": 138.17927,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "before",
+      "round": 5,
+      "ok": true,
+      "ms": 231.286364,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "after",
+      "round": 5,
+      "ok": true,
+      "ms": 203.187963,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "srt",
+      "round": 5,
+      "ok": true,
+      "ms": 348.586856,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 5,
+      "ok": true,
+      "ms": 305.335576,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "before",
+      "round": 5,
+      "ok": true,
+      "ms": 227.663115,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "before",
+      "round": 5,
+      "ok": true,
+      "ms": 232.836756,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "srt",
+      "round": 5,
+      "ok": true,
+      "ms": 195.121664,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "after",
+      "round": 5,
+      "ok": true,
+      "ms": 49.629936,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "podman",
+      "round": 5,
+      "ok": true,
+      "ms": 146.736158,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "srt",
+      "round": 5,
+      "ok": true,
+      "ms": 187.959291,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 5,
+      "ok": true,
+      "ms": 144.940971,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 5,
+      "ok": true,
+      "ms": 234.493275,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 5,
+      "ok": true,
+      "ms": 46.671569,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 6,
+      "ok": true,
+      "ms": 311.106724,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "after",
+      "round": 6,
+      "ok": true,
+      "ms": 195.629544,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "srt",
+      "round": 6,
+      "ok": true,
+      "ms": 340.190386,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "before",
+      "round": 6,
+      "ok": true,
+      "ms": 226.672353,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 6,
+      "ok": true,
+      "ms": 241.63173,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "srt",
+      "round": 6,
+      "ok": true,
+      "ms": 201.520028,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 6,
+      "ok": true,
+      "ms": 49.104638,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 6,
+      "ok": true,
+      "ms": 145.907607,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "before",
+      "round": 6,
+      "ok": true,
+      "ms": 227.656948,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "podman",
+      "round": 6,
+      "ok": true,
+      "ms": 145.538145,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "srt",
+      "round": 6,
+      "ok": true,
+      "ms": 169.949503,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "after",
+      "round": 6,
+      "ok": true,
+      "ms": 30.253342,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "srt",
+      "round": 6,
+      "ok": true,
+      "ms": 181.896222,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "before",
+      "round": 6,
+      "ok": true,
+      "ms": 226.990981,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "podman",
+      "round": 6,
+      "ok": true,
+      "ms": 149.243895,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "after",
+      "round": 6,
+      "ok": true,
+      "ms": 44.491128,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "srt",
+      "round": 7,
+      "ok": true,
+      "ms": 200.174804,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 7,
+      "ok": true,
+      "ms": 50.70874,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 7,
+      "ok": true,
+      "ms": 151.490045,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 7,
+      "ok": true,
+      "ms": 235.926416,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "after",
+      "round": 7,
+      "ok": true,
+      "ms": 55.036122,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "podman",
+      "round": 7,
+      "ok": true,
+      "ms": 142.629487,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "before",
+      "round": 7,
+      "ok": true,
+      "ms": 233.697432,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "srt",
+      "round": 7,
+      "ok": true,
+      "ms": 180.039493,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "srt",
+      "round": 7,
+      "ok": true,
+      "ms": 170.68147,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "podman",
+      "round": 7,
+      "ok": true,
+      "ms": 134.875357,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "before",
+      "round": 7,
+      "ok": true,
+      "ms": 228.215079,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "after",
+      "round": 7,
+      "ok": true,
+      "ms": 34.963478,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "after",
+      "round": 7,
+      "ok": true,
+      "ms": 209.222114,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "srt",
+      "round": 7,
+      "ok": true,
+      "ms": 367.351109,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 7,
+      "ok": true,
+      "ms": 293.180563,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "before",
+      "round": 7,
+      "ok": true,
+      "ms": 231.136404,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "srt",
+      "round": 8,
+      "ok": true,
+      "ms": 203.50605,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 8,
+      "ok": true,
+      "ms": 49.763229,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 8,
+      "ok": true,
+      "ms": 154.027157,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 8,
+      "ok": true,
+      "ms": 234.059312,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "before",
+      "round": 8,
+      "ok": true,
+      "ms": 235.653538,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "after",
+      "round": 8,
+      "ok": true,
+      "ms": 30.96885,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "podman",
+      "round": 8,
+      "ok": true,
+      "ms": 130.029344,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "srt",
+      "round": 8,
+      "ok": true,
+      "ms": 179.125524,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "before",
+      "round": 8,
+      "ok": true,
+      "ms": 235.659496,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "podman",
+      "round": 8,
+      "ok": true,
+      "ms": 154.947084,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "after",
+      "round": 8,
+      "ok": true,
+      "ms": 44.404793,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "srt",
+      "round": 8,
+      "ok": true,
+      "ms": 191.783125,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "srt",
+      "round": 8,
+      "ok": true,
+      "ms": 372.827713,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "before",
+      "round": 8,
+      "ok": true,
+      "ms": 234.933822,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 8,
+      "ok": true,
+      "ms": 308.141732,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "after",
+      "round": 8,
+      "ok": true,
+      "ms": 214.29238,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "before",
+      "round": 9,
+      "ok": true,
+      "ms": 232.063456,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 9,
+      "ok": true,
+      "ms": 308.481777,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "srt",
+      "round": 9,
+      "ok": true,
+      "ms": 347.975099,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "after",
+      "round": 9,
+      "ok": true,
+      "ms": 213.179201,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "after",
+      "round": 9,
+      "ok": true,
+      "ms": 51.522624,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "before",
+      "round": 9,
+      "ok": true,
+      "ms": 237.183181,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "podman",
+      "round": 9,
+      "ok": true,
+      "ms": 143.279619,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "srt",
+      "round": 9,
+      "ok": true,
+      "ms": 171.631148,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 9,
+      "ok": true,
+      "ms": 43.065237,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 9,
+      "ok": true,
+      "ms": 232.67992,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 9,
+      "ok": true,
+      "ms": 162.70663,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "srt",
+      "round": 9,
+      "ok": true,
+      "ms": 174.794142,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "after",
+      "round": 9,
+      "ok": true,
+      "ms": 32.123488,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "before",
+      "round": 9,
+      "ok": true,
+      "ms": 236.369421,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "podman",
+      "round": 9,
+      "ok": true,
+      "ms": 124.985204,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "srt",
+      "round": 9,
+      "ok": true,
+      "ms": 177.30392,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "srt",
+      "round": 10,
+      "ok": true,
+      "ms": 189.38389,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 10,
+      "ok": true,
+      "ms": 232.381376,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 10,
+      "ok": true,
+      "ms": 138.557066,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 10,
+      "ok": true,
+      "ms": 45.405805,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "srt",
+      "round": 10,
+      "ok": true,
+      "ms": 167.472434,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "podman",
+      "round": 10,
+      "ok": true,
+      "ms": 134.374936,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "before",
+      "round": 10,
+      "ok": true,
+      "ms": 239.490789,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "after",
+      "round": 10,
+      "ok": true,
+      "ms": 35.026354,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "srt",
+      "round": 10,
+      "ok": true,
+      "ms": 219.456855,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "after",
+      "round": 10,
+      "ok": true,
+      "ms": 47.353618,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "podman",
+      "round": 10,
+      "ok": true,
+      "ms": 151.317709,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "before",
+      "round": 10,
+      "ok": true,
+      "ms": 228.975962,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "before",
+      "round": 10,
+      "ok": true,
+      "ms": 230.37652,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "srt",
+      "round": 10,
+      "ok": true,
+      "ms": 376.512754,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "after",
+      "round": 10,
+      "ok": true,
+      "ms": 207.941308,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 10,
+      "ok": true,
+      "ms": 308.018648,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 11,
+      "ok": true,
+      "ms": 238.612905,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 11,
+      "ok": true,
+      "ms": 55.277916,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 11,
+      "ok": true,
+      "ms": 160.63144,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "srt",
+      "round": 11,
+      "ok": true,
+      "ms": 179.277942,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "after",
+      "round": 11,
+      "ok": true,
+      "ms": 30.347009,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "before",
+      "round": 11,
+      "ok": true,
+      "ms": 233.069008,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "podman",
+      "round": 11,
+      "ok": true,
+      "ms": 131.108773,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "srt",
+      "round": 11,
+      "ok": true,
+      "ms": 179.056565,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "podman",
+      "round": 11,
+      "ok": true,
+      "ms": 161.703035,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "after",
+      "round": 11,
+      "ok": true,
+      "ms": 49.311099,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "before",
+      "round": 11,
+      "ok": true,
+      "ms": 225.971761,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "srt",
+      "round": 11,
+      "ok": true,
+      "ms": 189.06872,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 11,
+      "ok": true,
+      "ms": 293.549025,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "after",
+      "round": 11,
+      "ok": true,
+      "ms": 207.372635,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "srt",
+      "round": 11,
+      "ok": true,
+      "ms": 341.136105,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "before",
+      "round": 11,
+      "ok": true,
+      "ms": 233.603848,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 12,
+      "ok": true,
+      "ms": 152.939645,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 12,
+      "ok": true,
+      "ms": 231.207321,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 12,
+      "ok": true,
+      "ms": 50.857158,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "srt",
+      "round": 12,
+      "ok": true,
+      "ms": 190.806406,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "srt",
+      "round": 12,
+      "ok": true,
+      "ms": 322.732605,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 12,
+      "ok": true,
+      "ms": 292.943477,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "after",
+      "round": 12,
+      "ok": true,
+      "ms": 208.832734,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "before",
+      "round": 12,
+      "ok": true,
+      "ms": 229.663095,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "srt",
+      "round": 12,
+      "ok": true,
+      "ms": 178.057137,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "before",
+      "round": 12,
+      "ok": true,
+      "ms": 234.143062,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "podman",
+      "round": 12,
+      "ok": true,
+      "ms": 139.312491,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "after",
+      "round": 12,
+      "ok": true,
+      "ms": 32.346199,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "after",
+      "round": 12,
+      "ok": true,
+      "ms": 51.503707,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "before",
+      "round": 12,
+      "ok": true,
+      "ms": 237.065013,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "podman",
+      "round": 12,
+      "ok": true,
+      "ms": 160.875318,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "srt",
+      "round": 12,
+      "ok": true,
+      "ms": 177.310712,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "after",
+      "round": 13,
+      "ok": true,
+      "ms": 204.05464,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "srt",
+      "round": 13,
+      "ok": true,
+      "ms": 365.81805,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 13,
+      "ok": true,
+      "ms": 318.069303,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "before",
+      "round": 13,
+      "ok": true,
+      "ms": 226.837397,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "before",
+      "round": 13,
+      "ok": true,
+      "ms": 226.743062,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "srt",
+      "round": 13,
+      "ok": true,
+      "ms": 173.773797,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "podman",
+      "round": 13,
+      "ok": true,
+      "ms": 124.413698,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "after",
+      "round": 13,
+      "ok": true,
+      "ms": 30.702472,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "after",
+      "round": 13,
+      "ok": true,
+      "ms": 44.038497,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "before",
+      "round": 13,
+      "ok": true,
+      "ms": 227.262443,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "srt",
+      "round": 13,
+      "ok": true,
+      "ms": 180.590207,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "podman",
+      "round": 13,
+      "ok": true,
+      "ms": 162.851424,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 13,
+      "ok": true,
+      "ms": 232.211457,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "srt",
+      "round": 13,
+      "ok": true,
+      "ms": 206.132662,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 13,
+      "ok": true,
+      "ms": 57.242314,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 13,
+      "ok": true,
+      "ms": 150.716411,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "srt",
+      "round": 14,
+      "ok": true,
+      "ms": 189.740894,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 14,
+      "ok": true,
+      "ms": 151.926216,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 14,
+      "ok": true,
+      "ms": 232.523377,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 14,
+      "ok": true,
+      "ms": 54.895454,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "podman",
+      "round": 14,
+      "ok": true,
+      "ms": 158.645126,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "srt",
+      "round": 14,
+      "ok": true,
+      "ms": 208.817485,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "after",
+      "round": 14,
+      "ok": true,
+      "ms": 56.102051,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "before",
+      "round": 14,
+      "ok": true,
+      "ms": 239.781543,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "before",
+      "round": 14,
+      "ok": true,
+      "ms": 240.09238,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "after",
+      "round": 14,
+      "ok": true,
+      "ms": 48.07171,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "podman",
+      "round": 14,
+      "ok": true,
+      "ms": 137.942267,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "srt",
+      "round": 14,
+      "ok": true,
+      "ms": 176.461078,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "before",
+      "round": 14,
+      "ok": true,
+      "ms": 234.655943,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "srt",
+      "round": 14,
+      "ok": true,
+      "ms": 374.480065,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "after",
+      "round": 14,
+      "ok": true,
+      "ms": 218.877848,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 14,
+      "ok": true,
+      "ms": 303.960852,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 15,
+      "ok": true,
+      "ms": 298.21937,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "before",
+      "round": 15,
+      "ok": true,
+      "ms": 229.273466,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "after",
+      "round": 15,
+      "ok": true,
+      "ms": 210.208375,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "srt",
+      "round": 15,
+      "ok": true,
+      "ms": 361.150623,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "before",
+      "round": 15,
+      "ok": true,
+      "ms": 239.887294,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "after",
+      "round": 15,
+      "ok": true,
+      "ms": 38.224099,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "podman",
+      "round": 15,
+      "ok": true,
+      "ms": 128.72483,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "srt",
+      "round": 15,
+      "ok": true,
+      "ms": 169.214037,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "srt",
+      "round": 15,
+      "ok": true,
+      "ms": 185.015091,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 15,
+      "ok": true,
+      "ms": 230.510396,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 15,
+      "ok": true,
+      "ms": 155.779469,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 15,
+      "ok": true,
+      "ms": 44.472752,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "before",
+      "round": 15,
+      "ok": true,
+      "ms": 225.567965,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "srt",
+      "round": 15,
+      "ok": true,
+      "ms": 183.662284,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "podman",
+      "round": 15,
+      "ok": true,
+      "ms": 148.851224,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "after",
+      "round": 15,
+      "ok": true,
+      "ms": 48.811427,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 16,
+      "ok": true,
+      "ms": 165.332618,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 16,
+      "ok": true,
+      "ms": 237.896939,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 16,
+      "ok": true,
+      "ms": 53.36902,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "srt",
+      "round": 16,
+      "ok": true,
+      "ms": 293.206313,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "srt",
+      "round": 16,
+      "ok": true,
+      "ms": 173.85159,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "after",
+      "round": 16,
+      "ok": true,
+      "ms": 47.253992,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "before",
+      "round": 16,
+      "ok": true,
+      "ms": 232.991675,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "podman",
+      "round": 16,
+      "ok": true,
+      "ms": 149.998111,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "srt",
+      "round": 16,
+      "ok": true,
+      "ms": 180.361163,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "after",
+      "round": 16,
+      "ok": true,
+      "ms": 36.953876,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "podman",
+      "round": 16,
+      "ok": true,
+      "ms": 138.138311,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "before",
+      "round": 16,
+      "ok": true,
+      "ms": 234.930613,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "before",
+      "round": 16,
+      "ok": true,
+      "ms": 229.008379,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "srt",
+      "round": 16,
+      "ok": true,
+      "ms": 360.46024,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 16,
+      "ok": true,
+      "ms": 305.052655,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "after",
+      "round": 16,
+      "ok": true,
+      "ms": 197.909444,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "after",
+      "round": 17,
+      "ok": true,
+      "ms": 45.595349,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "before",
+      "round": 17,
+      "ok": true,
+      "ms": 230.803483,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "srt",
+      "round": 17,
+      "ok": true,
+      "ms": 196.527304,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "podman",
+      "round": 17,
+      "ok": true,
+      "ms": 149.814776,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "after",
+      "round": 17,
+      "ok": true,
+      "ms": 30.385344,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "srt",
+      "round": 17,
+      "ok": true,
+      "ms": 164.450442,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "before",
+      "round": 17,
+      "ok": true,
+      "ms": 233.12526,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "podman",
+      "round": 17,
+      "ok": true,
+      "ms": 149.244728,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "before",
+      "round": 17,
+      "ok": true,
+      "ms": 237.700478,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "srt",
+      "round": 17,
+      "ok": true,
+      "ms": 334.785533,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 17,
+      "ok": true,
+      "ms": 301.745493,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "after",
+      "round": 17,
+      "ok": true,
+      "ms": 217.162996,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 17,
+      "ok": true,
+      "ms": 149.176102,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 17,
+      "ok": true,
+      "ms": 233.660265,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 17,
+      "ok": true,
+      "ms": 58.61737,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "srt",
+      "round": 17,
+      "ok": true,
+      "ms": 201.969282,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "after",
+      "round": 18,
+      "ok": true,
+      "ms": 225.866719,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "before",
+      "round": 18,
+      "ok": true,
+      "ms": 229.919973,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "srt",
+      "round": 18,
+      "ok": true,
+      "ms": 348.551314,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 18,
+      "ok": true,
+      "ms": 296.329098,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 18,
+      "ok": true,
+      "ms": 235.762248,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "srt",
+      "round": 18,
+      "ok": true,
+      "ms": 189.323723,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 18,
+      "ok": true,
+      "ms": 163.08451,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 18,
+      "ok": true,
+      "ms": 51.027202,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "srt",
+      "round": 18,
+      "ok": true,
+      "ms": 185.443721,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "podman",
+      "round": 18,
+      "ok": true,
+      "ms": 138.067352,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "after",
+      "round": 18,
+      "ok": true,
+      "ms": 32.744579,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "before",
+      "round": 18,
+      "ok": true,
+      "ms": 237.176389,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "before",
+      "round": 18,
+      "ok": true,
+      "ms": 236.993595,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "podman",
+      "round": 18,
+      "ok": true,
+      "ms": 162.571379,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "srt",
+      "round": 18,
+      "ok": true,
+      "ms": 177.052709,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "after",
+      "round": 18,
+      "ok": true,
+      "ms": 48.127086,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 19,
+      "ok": true,
+      "ms": 163.468722,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "srt",
+      "round": 19,
+      "ok": true,
+      "ms": 190.484694,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 19,
+      "ok": true,
+      "ms": 234.821112,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 19,
+      "ok": true,
+      "ms": 49.031971,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "before",
+      "round": 19,
+      "ok": true,
+      "ms": 230.786149,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "after",
+      "round": 19,
+      "ok": true,
+      "ms": 46.998907,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "podman",
+      "round": 19,
+      "ok": true,
+      "ms": 151.64938,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "srt",
+      "round": 19,
+      "ok": true,
+      "ms": 193.83294,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "after",
+      "round": 19,
+      "ok": true,
+      "ms": 39.48478,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "srt",
+      "round": 19,
+      "ok": true,
+      "ms": 174.005799,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "before",
+      "round": 19,
+      "ok": true,
+      "ms": 235.430535,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "podman",
+      "round": 19,
+      "ok": true,
+      "ms": 145.106098,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 19,
+      "ok": true,
+      "ms": 280.10579,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "before",
+      "round": 19,
+      "ok": true,
+      "ms": 233.149634,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "after",
+      "round": 19,
+      "ok": true,
+      "ms": 209.652619,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "srt",
+      "round": 19,
+      "ok": true,
+      "ms": 360.232112,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "before",
+      "round": 20,
+      "ok": true,
+      "ms": 248.887062,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "after",
+      "round": 20,
+      "ok": true,
+      "ms": 36.392037,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "podman",
+      "round": 20,
+      "ok": true,
+      "ms": 119.200388,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "srt",
+      "round": 20,
+      "ok": true,
+      "ms": 163.209427,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 20,
+      "ok": true,
+      "ms": 136.571877,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 20,
+      "ok": true,
+      "ms": 229.216632,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "srt",
+      "round": 20,
+      "ok": true,
+      "ms": 179.928741,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 20,
+      "ok": true,
+      "ms": 49.094388,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "srt",
+      "round": 20,
+      "ok": true,
+      "ms": 201.787072,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "after",
+      "round": 20,
+      "ok": true,
+      "ms": 57.711818,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "before",
+      "round": 20,
+      "ok": true,
+      "ms": 240.23084,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "podman",
+      "round": 20,
+      "ok": true,
+      "ms": 161.172196,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "srt",
+      "round": 20,
+      "ok": true,
+      "ms": 344.120931,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 20,
+      "ok": true,
+      "ms": 302.810463,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "after",
+      "round": 20,
+      "ok": true,
+      "ms": 203.020044,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "before",
+      "round": 20,
+      "ok": true,
+      "ms": 226.500059,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 21,
+      "ok": true,
+      "ms": 232.721255,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "srt",
+      "round": 21,
+      "ok": true,
+      "ms": 199.477504,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 21,
+      "ok": true,
+      "ms": 142.832989,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 21,
+      "ok": true,
+      "ms": 59.153502,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "after",
+      "round": 21,
+      "ok": true,
+      "ms": 51.194578,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "podman",
+      "round": 21,
+      "ok": true,
+      "ms": 142.187649,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "srt",
+      "round": 21,
+      "ok": true,
+      "ms": 190.364942,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "before",
+      "round": 21,
+      "ok": true,
+      "ms": 241.439645,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 21,
+      "ok": true,
+      "ms": 303.195218,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "srt",
+      "round": 21,
+      "ok": true,
+      "ms": 336.560845,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "after",
+      "round": 21,
+      "ok": true,
+      "ms": 202.450371,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "before",
+      "round": 21,
+      "ok": true,
+      "ms": 231.337281,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "before",
+      "round": 21,
+      "ok": true,
+      "ms": 240.263257,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "after",
+      "round": 21,
+      "ok": true,
+      "ms": 40.040619,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "podman",
+      "round": 21,
+      "ok": true,
+      "ms": 123.955109,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "srt",
+      "round": 21,
+      "ok": true,
+      "ms": 164.382024,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "srt",
+      "round": 22,
+      "ok": true,
+      "ms": 169.278537,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "before",
+      "round": 22,
+      "ok": true,
+      "ms": 234.536192,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "after",
+      "round": 22,
+      "ok": true,
+      "ms": 38.63627,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "podman",
+      "round": 22,
+      "ok": true,
+      "ms": 134.869732,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "srt",
+      "round": 22,
+      "ok": true,
+      "ms": 340.835185,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "after",
+      "round": 22,
+      "ok": true,
+      "ms": 211.29943,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "before",
+      "round": 22,
+      "ok": true,
+      "ms": 227.247485,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 22,
+      "ok": true,
+      "ms": 330.48661,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "podman",
+      "round": 22,
+      "ok": true,
+      "ms": 149.722233,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "before",
+      "round": 22,
+      "ok": true,
+      "ms": 235.377743,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "after",
+      "round": 22,
+      "ok": true,
+      "ms": 56.259886,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "srt",
+      "round": 22,
+      "ok": true,
+      "ms": 196.458761,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 22,
+      "ok": true,
+      "ms": 240.746928,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 22,
+      "ok": true,
+      "ms": 158.949379,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "srt",
+      "round": 22,
+      "ok": true,
+      "ms": 176.922291,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 22,
+      "ok": true,
+      "ms": 56.273677,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "before",
+      "round": 23,
+      "ok": true,
+      "ms": 232.998007,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "podman",
+      "round": 23,
+      "ok": true,
+      "ms": 130.908021,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "srt",
+      "round": 23,
+      "ok": true,
+      "ms": 169.51029,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "after",
+      "round": 23,
+      "ok": true,
+      "ms": 46.087896,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 23,
+      "ok": true,
+      "ms": 150.09203,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 23,
+      "ok": true,
+      "ms": 233.569847,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "srt",
+      "round": 23,
+      "ok": true,
+      "ms": 190.231358,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 23,
+      "ok": true,
+      "ms": 56.381929,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "srt",
+      "round": 23,
+      "ok": true,
+      "ms": 355.243931,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "before",
+      "round": 23,
+      "ok": true,
+      "ms": 232.458627,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 23,
+      "ok": true,
+      "ms": 304.490857,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "after",
+      "round": 23,
+      "ok": true,
+      "ms": 210.226625,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "podman",
+      "round": 23,
+      "ok": true,
+      "ms": 155.969679,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "after",
+      "round": 23,
+      "ok": true,
+      "ms": 53.001515,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "srt",
+      "round": 23,
+      "ok": true,
+      "ms": 201.196024,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "before",
+      "round": 23,
+      "ok": true,
+      "ms": 229.2978,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "after",
+      "round": 24,
+      "ok": true,
+      "ms": 36.505912,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "srt",
+      "round": 24,
+      "ok": true,
+      "ms": 175.762069,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "before",
+      "round": 24,
+      "ok": true,
+      "ms": 244.821225,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "podman",
+      "round": 24,
+      "ok": true,
+      "ms": 155.684926,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "before",
+      "round": 24,
+      "ok": true,
+      "ms": 235.910957,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 24,
+      "ok": true,
+      "ms": 285.798313,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "srt",
+      "round": 24,
+      "ok": true,
+      "ms": 349.662492,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "after",
+      "round": 24,
+      "ok": true,
+      "ms": 227.44232,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 24,
+      "ok": true,
+      "ms": 142.533902,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 24,
+      "ok": true,
+      "ms": 233.638473,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 24,
+      "ok": true,
+      "ms": 60.390932,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "srt",
+      "round": 24,
+      "ok": true,
+      "ms": 201.81453,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "podman",
+      "round": 24,
+      "ok": true,
+      "ms": 135.264153,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "before",
+      "round": 24,
+      "ok": true,
+      "ms": 233.729099,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "srt",
+      "round": 24,
+      "ok": true,
+      "ms": 190.678405,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "after",
+      "round": 24,
+      "ok": true,
+      "ms": 58.808289,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 25,
+      "ok": true,
+      "ms": 233.841517,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "srt",
+      "round": 25,
+      "ok": true,
+      "ms": 191.086742,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 25,
+      "ok": true,
+      "ms": 169.196453,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 25,
+      "ok": true,
+      "ms": 49.569852,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "before",
+      "round": 25,
+      "ok": true,
+      "ms": 230.516022,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "after",
+      "round": 25,
+      "ok": true,
+      "ms": 40.23508,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "srt",
+      "round": 25,
+      "ok": true,
+      "ms": 171.284269,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "podman",
+      "round": 25,
+      "ok": true,
+      "ms": 133.65226,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "srt",
+      "round": 25,
+      "ok": true,
+      "ms": 181.748429,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "after",
+      "round": 25,
+      "ok": true,
+      "ms": 55.112998,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "before",
+      "round": 25,
+      "ok": true,
+      "ms": 236.194253,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "podman",
+      "round": 25,
+      "ok": true,
+      "ms": 134.026473,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 25,
+      "ok": true,
+      "ms": 280.97055,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "after",
+      "round": 25,
+      "ok": true,
+      "ms": 208.657525,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "srt",
+      "round": 25,
+      "ok": true,
+      "ms": 366.70106,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "before",
+      "round": 25,
+      "ok": true,
+      "ms": 238.338277,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "before",
+      "round": 26,
+      "ok": true,
+      "ms": 243.803339,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "after",
+      "round": 26,
+      "ok": true,
+      "ms": 56.095926,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "srt",
+      "round": 26,
+      "ok": true,
+      "ms": 193.913608,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "podman",
+      "round": 26,
+      "ok": true,
+      "ms": 152.965103,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 26,
+      "ok": true,
+      "ms": 318.185304,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "after",
+      "round": 26,
+      "ok": true,
+      "ms": 211.23972,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "srt",
+      "round": 26,
+      "ok": true,
+      "ms": 353.960458,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "before",
+      "round": 26,
+      "ok": true,
+      "ms": 232.825631,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 26,
+      "ok": true,
+      "ms": 236.399838,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "srt",
+      "round": 26,
+      "ok": true,
+      "ms": 200.951771,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 26,
+      "ok": true,
+      "ms": 130.252305,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 26,
+      "ok": true,
+      "ms": 48.407589,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "before",
+      "round": 26,
+      "ok": true,
+      "ms": 235.958541,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "srt",
+      "round": 26,
+      "ok": true,
+      "ms": 173.120414,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "podman",
+      "round": 26,
+      "ok": true,
+      "ms": 129.015083,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "after",
+      "round": 26,
+      "ok": true,
+      "ms": 44.960508,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 27,
+      "ok": true,
+      "ms": 295.388338,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "before",
+      "round": 27,
+      "ok": true,
+      "ms": 230.440604,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "srt",
+      "round": 27,
+      "ok": true,
+      "ms": 353.60012,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "after",
+      "round": 27,
+      "ok": true,
+      "ms": 226.112639,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "before",
+      "round": 27,
+      "ok": true,
+      "ms": 238.162566,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "podman",
+      "round": 27,
+      "ok": true,
+      "ms": 152.706768,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "srt",
+      "round": 27,
+      "ok": true,
+      "ms": 186.00656,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "after",
+      "round": 27,
+      "ok": true,
+      "ms": 58.455827,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "before",
+      "round": 27,
+      "ok": true,
+      "ms": 233.390554,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "podman",
+      "round": 27,
+      "ok": true,
+      "ms": 123.34606,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "after",
+      "round": 27,
+      "ok": true,
+      "ms": 34.213345,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "srt",
+      "round": 27,
+      "ok": true,
+      "ms": 166.598674,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 27,
+      "ok": true,
+      "ms": 234.97678,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 27,
+      "ok": true,
+      "ms": 59.881052,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "srt",
+      "round": 27,
+      "ok": true,
+      "ms": 195.489126,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 27,
+      "ok": true,
+      "ms": 151.719631,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "srt",
+      "round": 28,
+      "ok": true,
+      "ms": 196.960642,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "after",
+      "round": 28,
+      "ok": true,
+      "ms": 52.512636,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "before",
+      "round": 28,
+      "ok": true,
+      "ms": 238.732739,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "podman",
+      "round": 28,
+      "ok": true,
+      "ms": 154.435037,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 28,
+      "ok": true,
+      "ms": 48.42138,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 28,
+      "ok": true,
+      "ms": 231.041194,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 28,
+      "ok": true,
+      "ms": 141.19672,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "srt",
+      "round": 28,
+      "ok": true,
+      "ms": 180.82846,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "podman",
+      "round": 28,
+      "ok": true,
+      "ms": 126.855808,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "after",
+      "round": 28,
+      "ok": true,
+      "ms": 42.606815,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "before",
+      "round": 28,
+      "ok": true,
+      "ms": 230.960193,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "srt",
+      "round": 28,
+      "ok": true,
+      "ms": 185.528805,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 28,
+      "ok": true,
+      "ms": 355.486433,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "before",
+      "round": 28,
+      "ok": true,
+      "ms": 237.774312,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "after",
+      "round": 28,
+      "ok": true,
+      "ms": 232.274249,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "srt",
+      "round": 28,
+      "ok": true,
+      "ms": 361.72017,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "srt",
+      "round": 29,
+      "ok": true,
+      "ms": 161.68741,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "before",
+      "round": 29,
+      "ok": true,
+      "ms": 235.842874,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "podman",
+      "round": 29,
+      "ok": true,
+      "ms": 140.301252,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "after",
+      "round": 29,
+      "ok": true,
+      "ms": 35.838905,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 29,
+      "ok": true,
+      "ms": 307.231013,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "after",
+      "round": 29,
+      "ok": true,
+      "ms": 229.917848,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "before",
+      "round": 29,
+      "ok": true,
+      "ms": 233.672848,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "srt",
+      "round": 29,
+      "ok": true,
+      "ms": 358.722178,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 29,
+      "ok": true,
+      "ms": 55.624879,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "srt",
+      "round": 29,
+      "ok": true,
+      "ms": 190.966158,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 29,
+      "ok": true,
+      "ms": 137.557887,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 29,
+      "ok": true,
+      "ms": 231.138695,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "before",
+      "round": 29,
+      "ok": true,
+      "ms": 236.773051,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "podman",
+      "round": 29,
+      "ok": true,
+      "ms": 149.407813,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "srt",
+      "round": 29,
+      "ok": true,
+      "ms": 185.23051,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "after",
+      "round": 29,
+      "ok": true,
+      "ms": 66.539669,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "before",
+      "round": 30,
+      "ok": true,
+      "ms": 242.363489,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "podman",
+      "round": 30,
+      "ok": true,
+      "ms": 150.710869,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "srt",
+      "round": 30,
+      "ok": true,
+      "ms": 173.200999,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "after",
+      "round": 30,
+      "ok": true,
+      "ms": 40.088536,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 30,
+      "ok": true,
+      "ms": 52.480634,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "srt",
+      "round": 30,
+      "ok": true,
+      "ms": 184.953048,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 30,
+      "ok": true,
+      "ms": 231.297114,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 30,
+      "ok": true,
+      "ms": 146.767784,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "after",
+      "round": 30,
+      "ok": true,
+      "ms": 214.614216,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "srt",
+      "round": 30,
+      "ok": true,
+      "ms": 377.107969,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "before",
+      "round": 30,
+      "ok": true,
+      "ms": 242.483615,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 30,
+      "ok": true,
+      "ms": 316.539577,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "before",
+      "round": 30,
+      "ok": true,
+      "ms": 239.145619,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "srt",
+      "round": 30,
+      "ok": true,
+      "ms": 190.686363,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "after",
+      "round": 30,
+      "ok": true,
+      "ms": 47.221284,
+      "exit": 0
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "podman",
+      "round": 30,
+      "ok": true,
+      "ms": 133.292298,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 1,
+      "ok": true,
+      "ms": 221.504919,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 1,
+      "ok": true,
+      "ms": 101.651399,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 1,
+      "ok": true,
+      "ms": 34.715101,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "after",
+      "round": 1,
+      "ok": true,
+      "ms": 190.065231,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 1,
+      "ok": true,
+      "ms": 257.460076,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "before",
+      "round": 1,
+      "ok": true,
+      "ms": 213.862083,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "before",
+      "round": 1,
+      "ok": true,
+      "ms": 221.697671,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "after",
+      "round": 1,
+      "ok": true,
+      "ms": 39.222902,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "podman",
+      "round": 1,
+      "ok": true,
+      "ms": 105.186064,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "podman",
+      "round": 1,
+      "ok": true,
+      "ms": 108.95819,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "before",
+      "round": 1,
+      "ok": true,
+      "ms": 216.247486,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "after",
+      "round": 1,
+      "ok": true,
+      "ms": 20.898027,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 2,
+      "ok": true,
+      "ms": 94.047229,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 2,
+      "ok": true,
+      "ms": 33.582463,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 2,
+      "ok": true,
+      "ms": 219.976402,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "after",
+      "round": 2,
+      "ok": true,
+      "ms": 21.08503,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "before",
+      "round": 2,
+      "ok": true,
+      "ms": 220.583909,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "podman",
+      "round": 2,
+      "ok": true,
+      "ms": 120.234983,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "after",
+      "round": 2,
+      "ok": true,
+      "ms": 197.168145,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 2,
+      "ok": true,
+      "ms": 254.561876,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "before",
+      "round": 2,
+      "ok": true,
+      "ms": 214.70851,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "podman",
+      "round": 2,
+      "ok": true,
+      "ms": 97.77173,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "after",
+      "round": 2,
+      "ok": true,
+      "ms": 32.209905,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "before",
+      "round": 2,
+      "ok": true,
+      "ms": 216.340944,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 3,
+      "ok": true,
+      "ms": 90.853235,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 3,
+      "ok": true,
+      "ms": 222.064676,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 3,
+      "ok": true,
+      "ms": 39.109776,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "after",
+      "round": 3,
+      "ok": true,
+      "ms": 190.09269,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "before",
+      "round": 3,
+      "ok": true,
+      "ms": 213.164659,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 3,
+      "ok": true,
+      "ms": 269.600422,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "before",
+      "round": 3,
+      "ok": true,
+      "ms": 221.345918,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "after",
+      "round": 3,
+      "ok": true,
+      "ms": 21.273032,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "podman",
+      "round": 3,
+      "ok": true,
+      "ms": 133.696969,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "after",
+      "round": 3,
+      "ok": true,
+      "ms": 31.702525,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "podman",
+      "round": 3,
+      "ok": true,
+      "ms": 99.851795,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "before",
+      "round": 3,
+      "ok": true,
+      "ms": 218.672679,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "before",
+      "round": 4,
+      "ok": true,
+      "ms": 220.414074,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "podman",
+      "round": 4,
+      "ok": true,
+      "ms": 119.764603,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "after",
+      "round": 4,
+      "ok": true,
+      "ms": 25.049492,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "after",
+      "round": 4,
+      "ok": true,
+      "ms": 33.308668,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "before",
+      "round": 4,
+      "ok": true,
+      "ms": 223.376649,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "podman",
+      "round": 4,
+      "ok": true,
+      "ms": 96.581592,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 4,
+      "ok": true,
+      "ms": 100.380092,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 4,
+      "ok": true,
+      "ms": 215.170973,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 4,
+      "ok": true,
+      "ms": 39.277986,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "before",
+      "round": 4,
+      "ok": true,
+      "ms": 217.966505,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "after",
+      "round": 4,
+      "ok": true,
+      "ms": 193.813523,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 4,
+      "ok": true,
+      "ms": 255.646222,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 5,
+      "ok": true,
+      "ms": 100.374926,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 5,
+      "ok": true,
+      "ms": 216.082941,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 5,
+      "ok": true,
+      "ms": 39.352445,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "before",
+      "round": 5,
+      "ok": true,
+      "ms": 222.609599,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "after",
+      "round": 5,
+      "ok": true,
+      "ms": 31.003684,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "podman",
+      "round": 5,
+      "ok": true,
+      "ms": 93.127469,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 5,
+      "ok": true,
+      "ms": 270.980812,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "after",
+      "round": 5,
+      "ok": true,
+      "ms": 191.092867,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "before",
+      "round": 5,
+      "ok": true,
+      "ms": 216.0869,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "after",
+      "round": 5,
+      "ok": true,
+      "ms": 24.148481,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "podman",
+      "round": 5,
+      "ok": true,
+      "ms": 124.477365,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "before",
+      "round": 5,
+      "ok": true,
+      "ms": 222.008842,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "podman",
+      "round": 6,
+      "ok": true,
+      "ms": 104.696891,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "before",
+      "round": 6,
+      "ok": true,
+      "ms": 220.099362,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "after",
+      "round": 6,
+      "ok": true,
+      "ms": 34.546266,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 6,
+      "ok": true,
+      "ms": 96.594883,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 6,
+      "ok": true,
+      "ms": 30.368301,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 6,
+      "ok": true,
+      "ms": 216.608739,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "podman",
+      "round": 6,
+      "ok": true,
+      "ms": 137.864182,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "after",
+      "round": 6,
+      "ok": true,
+      "ms": 17.751117,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "before",
+      "round": 6,
+      "ok": true,
+      "ms": 221.113998,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "before",
+      "round": 6,
+      "ok": true,
+      "ms": 214.845677,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 6,
+      "ok": true,
+      "ms": 266.234384,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "after",
+      "round": 6,
+      "ok": true,
+      "ms": 196.181758,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "after",
+      "round": 7,
+      "ok": true,
+      "ms": 17.413781,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "podman",
+      "round": 7,
+      "ok": true,
+      "ms": 123.747649,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "before",
+      "round": 7,
+      "ok": true,
+      "ms": 215.660437,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 7,
+      "ok": true,
+      "ms": 223.886864,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 7,
+      "ok": true,
+      "ms": 34.455765,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 7,
+      "ok": true,
+      "ms": 110.969296,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "after",
+      "round": 7,
+      "ok": true,
+      "ms": 184.001621,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 7,
+      "ok": true,
+      "ms": 246.971915,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "before",
+      "round": 7,
+      "ok": true,
+      "ms": 214.158879,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "podman",
+      "round": 7,
+      "ok": true,
+      "ms": 87.261278,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "before",
+      "round": 7,
+      "ok": true,
+      "ms": 217.752628,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "after",
+      "round": 7,
+      "ok": true,
+      "ms": 35.293898,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 8,
+      "ok": true,
+      "ms": 214.916179,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 8,
+      "ok": true,
+      "ms": 32.696286,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 8,
+      "ok": true,
+      "ms": 93.43193,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "after",
+      "round": 8,
+      "ok": true,
+      "ms": 193.872191,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "before",
+      "round": 8,
+      "ok": true,
+      "ms": 220.12057,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 8,
+      "ok": true,
+      "ms": 265.434124,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "after",
+      "round": 8,
+      "ok": true,
+      "ms": 32.040404,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "podman",
+      "round": 8,
+      "ok": true,
+      "ms": 86.2386,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "before",
+      "round": 8,
+      "ok": true,
+      "ms": 220.456741,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "podman",
+      "round": 8,
+      "ok": true,
+      "ms": 110.425373,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "after",
+      "round": 8,
+      "ok": true,
+      "ms": 20.603316,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "before",
+      "round": 8,
+      "ok": true,
+      "ms": 218.000964,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 9,
+      "ok": true,
+      "ms": 35.25969,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 9,
+      "ok": true,
+      "ms": 94.291274,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 9,
+      "ok": true,
+      "ms": 220.473158,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "before",
+      "round": 9,
+      "ok": true,
+      "ms": 218.706346,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "after",
+      "round": 9,
+      "ok": true,
+      "ms": 21.878122,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "podman",
+      "round": 9,
+      "ok": true,
+      "ms": 126.312469,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "podman",
+      "round": 9,
+      "ok": true,
+      "ms": 99.022536,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "before",
+      "round": 9,
+      "ok": true,
+      "ms": 217.999713,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "after",
+      "round": 9,
+      "ok": true,
+      "ms": 39.460737,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 9,
+      "ok": true,
+      "ms": 256.538691,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "after",
+      "round": 9,
+      "ok": true,
+      "ms": 187.497743,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "before",
+      "round": 9,
+      "ok": true,
+      "ms": 214.657634,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 10,
+      "ok": true,
+      "ms": 248.015553,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "before",
+      "round": 10,
+      "ok": true,
+      "ms": 219.405563,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "after",
+      "round": 10,
+      "ok": true,
+      "ms": 201.981907,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "after",
+      "round": 10,
+      "ok": true,
+      "ms": 21.141905,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "before",
+      "round": 10,
+      "ok": true,
+      "ms": 222.482806,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "podman",
+      "round": 10,
+      "ok": true,
+      "ms": 109.123108,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "after",
+      "round": 10,
+      "ok": true,
+      "ms": 34.530224,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "podman",
+      "round": 10,
+      "ok": true,
+      "ms": 99.671377,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "before",
+      "round": 10,
+      "ok": true,
+      "ms": 216.386029,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 10,
+      "ok": true,
+      "ms": 217.84942,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 10,
+      "ok": true,
+      "ms": 92.787465,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 10,
+      "ok": true,
+      "ms": 31.380688,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 11,
+      "ok": true,
+      "ms": 214.462798,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 11,
+      "ok": true,
+      "ms": 89.766722,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 11,
+      "ok": true,
+      "ms": 31.505231,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "after",
+      "round": 11,
+      "ok": true,
+      "ms": 18.120455,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "before",
+      "round": 11,
+      "ok": true,
+      "ms": 222.262219,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "podman",
+      "round": 11,
+      "ok": true,
+      "ms": 116.806029,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "before",
+      "round": 11,
+      "ok": true,
+      "ms": 215.20714,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "podman",
+      "round": 11,
+      "ok": true,
+      "ms": 96.997012,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "after",
+      "round": 11,
+      "ok": true,
+      "ms": 35.354941,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "before",
+      "round": 11,
+      "ok": true,
+      "ms": 211.795476,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 11,
+      "ok": true,
+      "ms": 237.131471,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "after",
+      "round": 11,
+      "ok": true,
+      "ms": 208.971611,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "podman",
+      "round": 12,
+      "ok": true,
+      "ms": 123.985984,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "after",
+      "round": 12,
+      "ok": true,
+      "ms": 21.463743,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "before",
+      "round": 12,
+      "ok": true,
+      "ms": 214.204254,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "before",
+      "round": 12,
+      "ok": true,
+      "ms": 214.607175,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "after",
+      "round": 12,
+      "ok": true,
+      "ms": 191.655666,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 12,
+      "ok": true,
+      "ms": 260.428776,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "podman",
+      "round": 12,
+      "ok": true,
+      "ms": 93.725893,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "before",
+      "round": 12,
+      "ok": true,
+      "ms": 214.884387,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "after",
+      "round": 12,
+      "ok": true,
+      "ms": 41.491385,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 12,
+      "ok": true,
+      "ms": 108.220765,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 12,
+      "ok": true,
+      "ms": 38.344225,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 12,
+      "ok": true,
+      "ms": 216.471821,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "podman",
+      "round": 13,
+      "ok": true,
+      "ms": 101.658774,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "before",
+      "round": 13,
+      "ok": true,
+      "ms": 220.483617,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "after",
+      "round": 13,
+      "ok": true,
+      "ms": 32.661411,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "after",
+      "round": 13,
+      "ok": true,
+      "ms": 192.87843,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "before",
+      "round": 13,
+      "ok": true,
+      "ms": 213.302119,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 13,
+      "ok": true,
+      "ms": 255.855433,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 13,
+      "ok": true,
+      "ms": 35.719321,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 13,
+      "ok": true,
+      "ms": 100.735014,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 13,
+      "ok": true,
+      "ms": 217.061327,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "after",
+      "round": 13,
+      "ok": true,
+      "ms": 17.80891,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "podman",
+      "round": 13,
+      "ok": true,
+      "ms": 122.196506,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "before",
+      "round": 13,
+      "ok": true,
+      "ms": 218.322884,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "after",
+      "round": 14,
+      "ok": true,
+      "ms": 41.266091,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "before",
+      "round": 14,
+      "ok": true,
+      "ms": 217.69796,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "podman",
+      "round": 14,
+      "ok": true,
+      "ms": 96.21092,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "after",
+      "round": 14,
+      "ok": true,
+      "ms": 20.374896,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "podman",
+      "round": 14,
+      "ok": true,
+      "ms": 125.72817,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "before",
+      "round": 14,
+      "ok": true,
+      "ms": 219.099393,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "before",
+      "round": 14,
+      "ok": true,
+      "ms": 215.970607,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 14,
+      "ok": true,
+      "ms": 243.10108,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "after",
+      "round": 14,
+      "ok": true,
+      "ms": 194.462281,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 14,
+      "ok": true,
+      "ms": 34.390764,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 14,
+      "ok": true,
+      "ms": 94.289316,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 14,
+      "ok": true,
+      "ms": 218.840848,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "after",
+      "round": 15,
+      "ok": true,
+      "ms": 192.152254,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 15,
+      "ok": true,
+      "ms": 262.760094,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "before",
+      "round": 15,
+      "ok": true,
+      "ms": 214.862344,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "before",
+      "round": 15,
+      "ok": true,
+      "ms": 225.801426,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "after",
+      "round": 15,
+      "ok": true,
+      "ms": 26.175462,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "podman",
+      "round": 15,
+      "ok": true,
+      "ms": 117.459119,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 15,
+      "ok": true,
+      "ms": 88.33504,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 15,
+      "ok": true,
+      "ms": 220.788661,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 15,
+      "ok": true,
+      "ms": 37.824136,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "after",
+      "round": 15,
+      "ok": true,
+      "ms": 35.25519,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "before",
+      "round": 15,
+      "ok": true,
+      "ms": 219.455397,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "podman",
+      "round": 15,
+      "ok": true,
+      "ms": 91.249448,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "before",
+      "round": 16,
+      "ok": true,
+      "ms": 217.875378,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "after",
+      "round": 16,
+      "ok": true,
+      "ms": 18.311623,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "podman",
+      "round": 16,
+      "ok": true,
+      "ms": 113.6157,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "after",
+      "round": 16,
+      "ok": true,
+      "ms": 41.077381,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "before",
+      "round": 16,
+      "ok": true,
+      "ms": 215.376934,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "podman",
+      "round": 16,
+      "ok": true,
+      "ms": 95.61583,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 16,
+      "ok": true,
+      "ms": 260.975657,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "before",
+      "round": 16,
+      "ok": true,
+      "ms": 215.136181,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "after",
+      "round": 16,
+      "ok": true,
+      "ms": 193.002056,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 16,
+      "ok": true,
+      "ms": 92.247959,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 16,
+      "ok": true,
+      "ms": 31.766567,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 16,
+      "ok": true,
+      "ms": 219.282436,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "before",
+      "round": 17,
+      "ok": true,
+      "ms": 217.21633,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 17,
+      "ok": true,
+      "ms": 264.612115,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "after",
+      "round": 17,
+      "ok": true,
+      "ms": 196.70539,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "podman",
+      "round": 17,
+      "ok": true,
+      "ms": 98.970576,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "after",
+      "round": 17,
+      "ok": true,
+      "ms": 33.567963,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "before",
+      "round": 17,
+      "ok": true,
+      "ms": 221.000539,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "after",
+      "round": 17,
+      "ok": true,
+      "ms": 21.372658,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "before",
+      "round": 17,
+      "ok": true,
+      "ms": 218.351384,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "podman",
+      "round": 17,
+      "ok": true,
+      "ms": 117.458661,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 17,
+      "ok": true,
+      "ms": 39.915284,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 17,
+      "ok": true,
+      "ms": 95.210535,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 17,
+      "ok": true,
+      "ms": 222.031968,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "after",
+      "round": 18,
+      "ok": true,
+      "ms": 36.875833,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "before",
+      "round": 18,
+      "ok": true,
+      "ms": 224.264409,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "podman",
+      "round": 18,
+      "ok": true,
+      "ms": 98.218901,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "before",
+      "round": 18,
+      "ok": true,
+      "ms": 215.226599,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "podman",
+      "round": 18,
+      "ok": true,
+      "ms": 119.645561,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "after",
+      "round": 18,
+      "ok": true,
+      "ms": 18.977715,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 18,
+      "ok": true,
+      "ms": 212.76628,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 18,
+      "ok": true,
+      "ms": 41.683638,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 18,
+      "ok": true,
+      "ms": 97.587061,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "before",
+      "round": 18,
+      "ok": true,
+      "ms": 220.051862,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "after",
+      "round": 18,
+      "ok": true,
+      "ms": 197.060769,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 18,
+      "ok": true,
+      "ms": 253.201528,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "after",
+      "round": 19,
+      "ok": true,
+      "ms": 34.395222,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "podman",
+      "round": 19,
+      "ok": true,
+      "ms": 90.881985,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "before",
+      "round": 19,
+      "ok": true,
+      "ms": 215.875814,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "podman",
+      "round": 19,
+      "ok": true,
+      "ms": 120.032065,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "before",
+      "round": 19,
+      "ok": true,
+      "ms": 215.087264,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "after",
+      "round": 19,
+      "ok": true,
+      "ms": 23.299221,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 19,
+      "ok": true,
+      "ms": 251.173255,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "after",
+      "round": 19,
+      "ok": true,
+      "ms": 188.379921,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "before",
+      "round": 19,
+      "ok": true,
+      "ms": 214.357922,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 19,
+      "ok": true,
+      "ms": 36.501704,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 19,
+      "ok": true,
+      "ms": 220.764203,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 19,
+      "ok": true,
+      "ms": 87.980911,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 20,
+      "ok": true,
+      "ms": 221.669504,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 20,
+      "ok": true,
+      "ms": 87.844285,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 20,
+      "ok": true,
+      "ms": 30.775681,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "after",
+      "round": 20,
+      "ok": true,
+      "ms": 189.742977,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "before",
+      "round": 20,
+      "ok": true,
+      "ms": 214.085461,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 20,
+      "ok": true,
+      "ms": 248.329723,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "after",
+      "round": 20,
+      "ok": true,
+      "ms": 17.842868,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "podman",
+      "round": 20,
+      "ok": true,
+      "ms": 109.983118,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "before",
+      "round": 20,
+      "ok": true,
+      "ms": 215.245265,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "podman",
+      "round": 20,
+      "ok": true,
+      "ms": 96.77226,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "after",
+      "round": 20,
+      "ok": true,
+      "ms": 34.708726,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "before",
+      "round": 20,
+      "ok": true,
+      "ms": 219.254228,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 21,
+      "ok": true,
+      "ms": 37.109878,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 21,
+      "ok": true,
+      "ms": 107.796718,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 21,
+      "ok": true,
+      "ms": 221.922133,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "after",
+      "round": 21,
+      "ok": true,
+      "ms": 200.404473,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 21,
+      "ok": true,
+      "ms": 243.948756,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "before",
+      "round": 21,
+      "ok": true,
+      "ms": 215.138473,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "before",
+      "round": 21,
+      "ok": true,
+      "ms": 214.877928,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "after",
+      "round": 21,
+      "ok": true,
+      "ms": 20.776193,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "podman",
+      "round": 21,
+      "ok": true,
+      "ms": 117.2952,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "after",
+      "round": 21,
+      "ok": true,
+      "ms": 35.950823,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "podman",
+      "round": 21,
+      "ok": true,
+      "ms": 93.465098,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "before",
+      "round": 21,
+      "ok": true,
+      "ms": 213.903042,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "after",
+      "round": 22,
+      "ok": true,
+      "ms": 203.5228,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 22,
+      "ok": true,
+      "ms": 251.38709,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "before",
+      "round": 22,
+      "ok": true,
+      "ms": 212.495943,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "before",
+      "round": 22,
+      "ok": true,
+      "ms": 214.400756,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "podman",
+      "round": 22,
+      "ok": true,
+      "ms": 96.165628,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "after",
+      "round": 22,
+      "ok": true,
+      "ms": 35.128396,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "podman",
+      "round": 22,
+      "ok": true,
+      "ms": 113.202821,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "after",
+      "round": 22,
+      "ok": true,
+      "ms": 18.255498,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "before",
+      "round": 22,
+      "ok": true,
+      "ms": 220.570409,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 22,
+      "ok": true,
+      "ms": 86.20564,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 22,
+      "ok": true,
+      "ms": 39.787783,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 22,
+      "ok": true,
+      "ms": 214.045835,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "after",
+      "round": 23,
+      "ok": true,
+      "ms": 38.049555,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "before",
+      "round": 23,
+      "ok": true,
+      "ms": 218.007963,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "podman",
+      "round": 23,
+      "ok": true,
+      "ms": 99.626,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "before",
+      "round": 23,
+      "ok": true,
+      "ms": 218.077881,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 23,
+      "ok": true,
+      "ms": 268.867122,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "after",
+      "round": 23,
+      "ok": true,
+      "ms": 186.527233,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 23,
+      "ok": true,
+      "ms": 85.12967,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 23,
+      "ok": true,
+      "ms": 213.711539,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 23,
+      "ok": true,
+      "ms": 37.464506,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "after",
+      "round": 23,
+      "ok": true,
+      "ms": 25.694165,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "before",
+      "round": 23,
+      "ok": true,
+      "ms": 221.073332,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "podman",
+      "round": 23,
+      "ok": true,
+      "ms": 109.997743,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "after",
+      "round": 24,
+      "ok": true,
+      "ms": 32.482076,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "podman",
+      "round": 24,
+      "ok": true,
+      "ms": 92.942176,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "before",
+      "round": 24,
+      "ok": true,
+      "ms": 222.105968,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "before",
+      "round": 24,
+      "ok": true,
+      "ms": 220.252364,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "after",
+      "round": 24,
+      "ok": true,
+      "ms": 21.601452,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "podman",
+      "round": 24,
+      "ok": true,
+      "ms": 117.682289,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 24,
+      "ok": true,
+      "ms": 225.905261,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 24,
+      "ok": true,
+      "ms": 113.011777,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 24,
+      "ok": true,
+      "ms": 32.721037,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 24,
+      "ok": true,
+      "ms": 248.260722,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "after",
+      "round": 24,
+      "ok": true,
+      "ms": 181.708387,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "before",
+      "round": 24,
+      "ok": true,
+      "ms": 213.140284,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "podman",
+      "round": 25,
+      "ok": true,
+      "ms": 103.536337,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "before",
+      "round": 25,
+      "ok": true,
+      "ms": 215.916565,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "after",
+      "round": 25,
+      "ok": true,
+      "ms": 35.969907,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "after",
+      "round": 25,
+      "ok": true,
+      "ms": 20.565191,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "podman",
+      "round": 25,
+      "ok": true,
+      "ms": 120.21065,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "before",
+      "round": 25,
+      "ok": true,
+      "ms": 217.602584,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 25,
+      "ok": true,
+      "ms": 263.785356,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "before",
+      "round": 25,
+      "ok": true,
+      "ms": 216.496779,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "after",
+      "round": 25,
+      "ok": true,
+      "ms": 195.737753,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 25,
+      "ok": true,
+      "ms": 212.680862,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 25,
+      "ok": true,
+      "ms": 119.278097,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 25,
+      "ok": true,
+      "ms": 34.522848,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 26,
+      "ok": true,
+      "ms": 259.387931,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "before",
+      "round": 26,
+      "ok": true,
+      "ms": 216.288152,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "after",
+      "round": 26,
+      "ok": true,
+      "ms": 202.309869,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "podman",
+      "round": 26,
+      "ok": true,
+      "ms": 86.25635,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "after",
+      "round": 26,
+      "ok": true,
+      "ms": 37.435381,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "before",
+      "round": 26,
+      "ok": true,
+      "ms": 220.318115,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 26,
+      "ok": true,
+      "ms": 36.48312,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 26,
+      "ok": true,
+      "ms": 115.382721,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 26,
+      "ok": true,
+      "ms": 222.913727,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "after",
+      "round": 26,
+      "ok": true,
+      "ms": 23.662225,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "podman",
+      "round": 26,
+      "ok": true,
+      "ms": 116.337148,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "before",
+      "round": 26,
+      "ok": true,
+      "ms": 215.919523,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "before",
+      "round": 27,
+      "ok": true,
+      "ms": 221.795382,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "podman",
+      "round": 27,
+      "ok": true,
+      "ms": 100.481593,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "after",
+      "round": 27,
+      "ok": true,
+      "ms": 32.14753,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "after",
+      "round": 27,
+      "ok": true,
+      "ms": 197.589274,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 27,
+      "ok": true,
+      "ms": 262.697885,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "before",
+      "round": 27,
+      "ok": true,
+      "ms": 217.821003,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 27,
+      "ok": true,
+      "ms": 223.333107,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 27,
+      "ok": true,
+      "ms": 87.908576,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 27,
+      "ok": true,
+      "ms": 32.459117,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "after",
+      "round": 27,
+      "ok": true,
+      "ms": 16.461395,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "podman",
+      "round": 27,
+      "ok": true,
+      "ms": 111.085297,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "before",
+      "round": 27,
+      "ok": true,
+      "ms": 223.451983,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "podman",
+      "round": 28,
+      "ok": true,
+      "ms": 106.246451,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "before",
+      "round": 28,
+      "ok": true,
+      "ms": 227.232109,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "after",
+      "round": 28,
+      "ok": true,
+      "ms": 38.081139,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 28,
+      "ok": true,
+      "ms": 35.749362,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 28,
+      "ok": true,
+      "ms": 95.148034,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 28,
+      "ok": true,
+      "ms": 213.690373,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "before",
+      "round": 28,
+      "ok": true,
+      "ms": 214.389964,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "after",
+      "round": 28,
+      "ok": true,
+      "ms": 201.065272,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 28,
+      "ok": true,
+      "ms": 266.006881,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "podman",
+      "round": 28,
+      "ok": true,
+      "ms": 107.822844,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "after",
+      "round": 28,
+      "ok": true,
+      "ms": 19.511637,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "before",
+      "round": 28,
+      "ok": true,
+      "ms": 217.914713,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "after",
+      "round": 29,
+      "ok": true,
+      "ms": 36.945626,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "before",
+      "round": 29,
+      "ok": true,
+      "ms": 217.843295,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "podman",
+      "round": 29,
+      "ok": true,
+      "ms": 98.231068,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "after",
+      "round": 29,
+      "ok": true,
+      "ms": 17.300696,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "before",
+      "round": 29,
+      "ok": true,
+      "ms": 220.046653,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "podman",
+      "round": 29,
+      "ok": true,
+      "ms": 116.568276,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 29,
+      "ok": true,
+      "ms": 93.787768,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 29,
+      "ok": true,
+      "ms": 34.265263,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 29,
+      "ok": true,
+      "ms": 220.895913,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "after",
+      "round": 29,
+      "ok": true,
+      "ms": 204.897274,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "before",
+      "round": 29,
+      "ok": true,
+      "ms": 219.656482,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 29,
+      "ok": true,
+      "ms": 256.880152,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "podman",
+      "round": 30,
+      "ok": true,
+      "ms": 101.851651,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "after",
+      "round": 30,
+      "ok": true,
+      "ms": 38.731104,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "before",
+      "round": 30,
+      "ok": true,
+      "ms": 222.727267,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "podman",
+      "round": 30,
+      "ok": true,
+      "ms": 257.628495,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "before",
+      "round": 30,
+      "ok": true,
+      "ms": 213.859167,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "after",
+      "round": 30,
+      "ok": true,
+      "ms": 201.905656,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "after",
+      "round": 30,
+      "ok": true,
+      "ms": 20.895069,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "before",
+      "round": 30,
+      "ok": true,
+      "ms": 215.806563,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "podman",
+      "round": 30,
+      "ok": true,
+      "ms": 126.056633,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "before",
+      "round": 30,
+      "ok": true,
+      "ms": 221.249876,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "after",
+      "round": 30,
+      "ok": true,
+      "ms": 45.380846,
+      "exit": 0
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "podman",
+      "round": 30,
+      "ok": true,
+      "ms": 103.580046,
+      "exit": 0
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "after",
+      "round": 1,
+      "ok": true,
+      "ms": 568.659509
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "before",
+      "round": 1,
+      "ok": true,
+      "ms": 944.987054
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "before",
+      "round": 2,
+      "ok": true,
+      "ms": 943.067823
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "after",
+      "round": 2,
+      "ok": true,
+      "ms": 533.553738
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "after",
+      "round": 3,
+      "ok": true,
+      "ms": 529.283439
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "before",
+      "round": 3,
+      "ok": true,
+      "ms": 928.715203
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "before",
+      "round": 4,
+      "ok": true,
+      "ms": 727.963142
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "after",
+      "round": 4,
+      "ok": true,
+      "ms": 546.754387
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "before",
+      "round": 5,
+      "ok": true,
+      "ms": 925.163829
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "after",
+      "round": 5,
+      "ok": true,
+      "ms": 519.844999
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "after",
+      "round": 6,
+      "ok": true,
+      "ms": 557.611801
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "before",
+      "round": 6,
+      "ok": true,
+      "ms": 920.359692
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "before",
+      "round": 7,
+      "ok": true,
+      "ms": 924.193235
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "after",
+      "round": 7,
+      "ok": true,
+      "ms": 552.578827
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "before",
+      "round": 8,
+      "ok": true,
+      "ms": 925.405374
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "after",
+      "round": 8,
+      "ok": true,
+      "ms": 560.574167
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "before",
+      "round": 9,
+      "ok": true,
+      "ms": 923.39881
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "after",
+      "round": 9,
+      "ok": true,
+      "ms": 526.878954
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "after",
+      "round": 10,
+      "ok": true,
+      "ms": 545.895502
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "before",
+      "round": 10,
+      "ok": true,
+      "ms": 918.662922
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "before",
+      "round": 11,
+      "ok": true,
+      "ms": 932.686414
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "after",
+      "round": 11,
+      "ok": true,
+      "ms": 562.26852
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "after",
+      "round": 12,
+      "ok": true,
+      "ms": 566.878322
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "before",
+      "round": 12,
+      "ok": true,
+      "ms": 948.061254
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "before",
+      "round": 13,
+      "ok": true,
+      "ms": 922.459173
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "after",
+      "round": 13,
+      "ok": true,
+      "ms": 532.016345
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "before",
+      "round": 14,
+      "ok": true,
+      "ms": 721.722113
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "after",
+      "round": 14,
+      "ok": true,
+      "ms": 549.303915
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "after",
+      "round": 15,
+      "ok": true,
+      "ms": 564.195166
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "before",
+      "round": 15,
+      "ok": true,
+      "ms": 931.427316
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "before",
+      "round": 16,
+      "ok": true,
+      "ms": 933.835136
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "after",
+      "round": 16,
+      "ok": true,
+      "ms": 524.908556
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "before",
+      "round": 17,
+      "ok": true,
+      "ms": 925.55725
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "after",
+      "round": 17,
+      "ok": true,
+      "ms": 553.472588
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "after",
+      "round": 18,
+      "ok": true,
+      "ms": 525.756233
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "before",
+      "round": 18,
+      "ok": true,
+      "ms": 925.906921
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "after",
+      "round": 19,
+      "ok": true,
+      "ms": 551.156686
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "before",
+      "round": 19,
+      "ok": true,
+      "ms": 716.122634
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "before",
+      "round": 20,
+      "ok": true,
+      "ms": 926.840223
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "after",
+      "round": 20,
+      "ok": true,
+      "ms": 543.772978
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "after",
+      "round": 21,
+      "ok": true,
+      "ms": 555.548777
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "before",
+      "round": 21,
+      "ok": true,
+      "ms": 937.866556
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "after",
+      "round": 22,
+      "ok": true,
+      "ms": 560.732377
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "before",
+      "round": 22,
+      "ok": true,
+      "ms": 717.360689
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "after",
+      "round": 23,
+      "ok": true,
+      "ms": 557.519133
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "before",
+      "round": 23,
+      "ok": true,
+      "ms": 931.853655
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "after",
+      "round": 24,
+      "ok": true,
+      "ms": 571.736252
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "before",
+      "round": 24,
+      "ok": true,
+      "ms": 937.41026
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "before",
+      "round": 25,
+      "ok": true,
+      "ms": 938.372936
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "after",
+      "round": 25,
+      "ok": true,
+      "ms": 570.866492
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "after",
+      "round": 26,
+      "ok": true,
+      "ms": 554.632976
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "before",
+      "round": 26,
+      "ok": true,
+      "ms": 710.503695
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "before",
+      "round": 27,
+      "ok": true,
+      "ms": 947.098369
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "after",
+      "round": 27,
+      "ok": true,
+      "ms": 536.338852
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "after",
+      "round": 28,
+      "ok": true,
+      "ms": 537.996121
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "before",
+      "round": 28,
+      "ok": true,
+      "ms": 934.997774
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "before",
+      "round": 29,
+      "ok": true,
+      "ms": 715.903131
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "after",
+      "round": 29,
+      "ok": true,
+      "ms": 578.1212
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "after",
+      "round": 30,
+      "ok": true,
+      "ms": 586.480502
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "before",
+      "round": 30,
+      "ok": true,
+      "ms": 935.517988
+    }
+  ],
+  "results": [
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "after",
+      "attempts": 30,
+      "failures": 0,
+      "durations_ms": [
+        568.659509,
+        533.553738,
+        529.283439,
+        546.754387,
+        519.844999,
+        557.611801,
+        552.578827,
+        560.574167,
+        526.878954,
+        545.895502,
+        562.26852,
+        566.878322,
+        532.016345,
+        549.303915,
+        564.195166,
+        524.908556,
+        553.472588,
+        525.756233,
+        551.156686,
+        543.772978,
+        555.548777,
+        560.732377,
+        557.519133,
+        571.736252,
+        570.866492,
+        554.632976,
+        536.338852,
+        537.996121,
+        578.1212,
+        586.480502
+      ],
+      "p50_ms": 553.025707,
+      "p95_ms": 575.247973
+    },
+    {
+      "mode": "cart",
+      "workload": "collect",
+      "client": "before",
+      "attempts": 30,
+      "failures": 0,
+      "durations_ms": [
+        944.987054,
+        943.067823,
+        928.715203,
+        727.963142,
+        925.163829,
+        920.359692,
+        924.193235,
+        925.405374,
+        923.39881,
+        918.662922,
+        932.686414,
+        948.061254,
+        922.459173,
+        721.722113,
+        931.427316,
+        933.835136,
+        925.55725,
+        925.906921,
+        716.122634,
+        926.840223,
+        937.866556,
+        717.360689,
+        931.853655,
+        937.41026,
+        938.372936,
+        710.503695,
+        947.098369,
+        934.997774,
+        715.903131,
+        935.517988
+      ],
+      "p50_ms": 926.373572,
+      "p95_ms": 946.148277
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "after",
+      "attempts": 30,
+      "failures": 0,
+      "durations_ms": [
+        50.475945,
+        53.479021,
+        52.770263,
+        50.899033,
+        49.629936,
+        44.491128,
+        55.036122,
+        44.404793,
+        51.522624,
+        47.353618,
+        49.311099,
+        51.503707,
+        44.038497,
+        56.102051,
+        48.811427,
+        47.253992,
+        45.595349,
+        48.127086,
+        46.998907,
+        57.711818,
+        51.194578,
+        56.259886,
+        53.001515,
+        58.808289,
+        55.112998,
+        56.095926,
+        58.455827,
+        52.512636,
+        66.539669,
+        47.221284
+      ],
+      "p50_ms": 51.349142,
+      "p95_ms": 58.649681
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "before",
+      "attempts": 30,
+      "failures": 0,
+      "durations_ms": [
+        229.935056,
+        235.143907,
+        234.806861,
+        239.895919,
+        232.836756,
+        226.990981,
+        233.697432,
+        235.659496,
+        237.183181,
+        228.975962,
+        225.971761,
+        237.065013,
+        227.262443,
+        239.781543,
+        225.567965,
+        232.991675,
+        230.803483,
+        236.993595,
+        230.786149,
+        240.23084,
+        241.439645,
+        235.377743,
+        229.2978,
+        233.729099,
+        236.194253,
+        243.803339,
+        238.162566,
+        238.732739,
+        236.773051,
+        239.145619
+      ],
+      "p50_ms": 235.260825,
+      "p95_ms": 240.895683
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "podman",
+      "attempts": 30,
+      "failures": 0,
+      "durations_ms": [
+        147.306331,
+        143.100075,
+        156.96494,
+        150.540117,
+        146.736158,
+        149.243895,
+        142.629487,
+        154.947084,
+        143.279619,
+        151.317709,
+        161.703035,
+        160.875318,
+        162.851424,
+        158.645126,
+        148.851224,
+        149.998111,
+        149.814776,
+        162.571379,
+        151.64938,
+        161.172196,
+        142.187649,
+        149.722233,
+        155.969679,
+        135.264153,
+        134.026473,
+        152.965103,
+        152.706768,
+        154.435037,
+        149.407813,
+        133.292298
+      ],
+      "p50_ms": 150.269114,
+      "p95_ms": 162.180624
+    },
+    {
+      "mode": "new",
+      "workload": "python",
+      "client": "srt",
+      "attempts": 30,
+      "failures": 0,
+      "durations_ms": [
+        203.30488,
+        201.276525,
+        194.804451,
+        192.547801,
+        195.121664,
+        181.896222,
+        180.039493,
+        191.783125,
+        171.631148,
+        219.456855,
+        189.06872,
+        177.310712,
+        180.590207,
+        208.817485,
+        183.662284,
+        173.85159,
+        196.527304,
+        177.052709,
+        193.83294,
+        201.787072,
+        190.364942,
+        196.458761,
+        201.196024,
+        190.678405,
+        181.748429,
+        193.913608,
+        186.00656,
+        196.960642,
+        185.23051,
+        190.686363
+      ],
+      "p50_ms": 191.234744,
+      "p95_ms": 206.336813
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "after",
+      "attempts": 30,
+      "failures": 0,
+      "durations_ms": [
+        43.120445,
+        42.639649,
+        56.317428,
+        53.746107,
+        46.671569,
+        49.104638,
+        50.70874,
+        49.763229,
+        43.065237,
+        45.405805,
+        55.277916,
+        50.857158,
+        57.242314,
+        54.895454,
+        44.472752,
+        53.36902,
+        58.61737,
+        51.027202,
+        49.031971,
+        49.094388,
+        59.153502,
+        56.273677,
+        56.381929,
+        60.390932,
+        49.569852,
+        48.407589,
+        59.881052,
+        48.42138,
+        55.624879,
+        52.480634
+      ],
+      "p50_ms": 50.94218,
+      "p95_ms": 59.553655
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "before",
+      "attempts": 30,
+      "failures": 0,
+      "durations_ms": [
+        233.165843,
+        234.216188,
+        239.295704,
+        232.005413,
+        234.493275,
+        241.63173,
+        235.926416,
+        234.059312,
+        232.67992,
+        232.381376,
+        238.612905,
+        231.207321,
+        232.211457,
+        232.523377,
+        230.510396,
+        237.896939,
+        233.660265,
+        235.762248,
+        234.821112,
+        229.216632,
+        232.721255,
+        240.746928,
+        233.569847,
+        233.638473,
+        233.841517,
+        236.399838,
+        234.97678,
+        231.041194,
+        231.138695,
+        231.297114
+      ],
+      "p50_ms": 233.649369,
+      "p95_ms": 240.093877
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "podman",
+      "attempts": 30,
+      "failures": 0,
+      "durations_ms": [
+        163.557557,
+        133.133962,
+        149.694858,
+        156.502768,
+        144.940971,
+        145.907607,
+        151.490045,
+        154.027157,
+        162.70663,
+        138.557066,
+        160.63144,
+        152.939645,
+        150.716411,
+        151.926216,
+        155.779469,
+        165.332618,
+        149.176102,
+        163.08451,
+        163.468722,
+        136.571877,
+        142.832989,
+        158.949379,
+        150.09203,
+        142.533902,
+        169.196453,
+        130.252305,
+        151.719631,
+        141.19672,
+        137.557887,
+        146.767784
+      ],
+      "p50_ms": 151.103228,
+      "p95_ms": 164.533841
+    },
+    {
+      "mode": "new",
+      "workload": "python-pass",
+      "client": "srt",
+      "attempts": 30,
+      "failures": 0,
+      "durations_ms": [
+        191.945211,
+        179.207609,
+        197.533524,
+        202.283995,
+        187.959291,
+        201.520028,
+        200.174804,
+        203.50605,
+        174.794142,
+        189.38389,
+        179.277942,
+        190.806406,
+        206.132662,
+        189.740894,
+        185.015091,
+        293.206313,
+        201.969282,
+        189.323723,
+        190.484694,
+        179.928741,
+        199.477504,
+        176.922291,
+        190.231358,
+        201.81453,
+        191.086742,
+        200.951771,
+        195.489126,
+        180.82846,
+        190.966158,
+        184.953048
+      ],
+      "p50_ms": 190.886282,
+      "p95_ms": 204.950687
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "after",
+      "attempts": 30,
+      "failures": 0,
+      "durations_ms": [
+        33.455378,
+        29.677335,
+        38.729979,
+        31.087143,
+        29.392624,
+        30.253342,
+        34.963478,
+        30.96885,
+        32.123488,
+        35.026354,
+        30.347009,
+        32.346199,
+        30.702472,
+        48.07171,
+        38.224099,
+        36.953876,
+        30.385344,
+        32.744579,
+        39.48478,
+        36.392037,
+        40.040619,
+        38.63627,
+        46.087896,
+        36.505912,
+        40.23508,
+        44.960508,
+        34.213345,
+        42.606815,
+        35.838905,
+        40.088536
+      ],
+      "p50_ms": 35.432629,
+      "p95_ms": 45.580571
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "before",
+      "attempts": 30,
+      "failures": 0,
+      "durations_ms": [
+        233.19726,
+        232.74638,
+        226.964982,
+        229.002921,
+        231.286364,
+        227.656948,
+        228.215079,
+        235.653538,
+        236.369421,
+        239.490789,
+        233.069008,
+        234.143062,
+        226.743062,
+        240.09238,
+        239.887294,
+        234.930613,
+        233.12526,
+        237.176389,
+        235.430535,
+        248.887062,
+        240.263257,
+        234.536192,
+        232.998007,
+        244.821225,
+        230.516022,
+        235.958541,
+        233.390554,
+        230.960193,
+        235.842874,
+        242.363489
+      ],
+      "p50_ms": 234.339627,
+      "p95_ms": 243.715244
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "podman",
+      "attempts": 30,
+      "failures": 0,
+      "durations_ms": [
+        156.002055,
+        139.270657,
+        135.032025,
+        119.847437,
+        138.17927,
+        145.538145,
+        134.875357,
+        130.029344,
+        124.985204,
+        134.374936,
+        131.108773,
+        139.312491,
+        124.413698,
+        137.942267,
+        128.72483,
+        138.138311,
+        149.244728,
+        138.067352,
+        145.106098,
+        119.200388,
+        123.955109,
+        134.869732,
+        130.908021,
+        155.684926,
+        133.65226,
+        129.015083,
+        123.34606,
+        126.855808,
+        140.301252,
+        150.710869
+      ],
+      "p50_ms": 134.872545,
+      "p95_ms": 153.4466
+    },
+    {
+      "mode": "new",
+      "workload": "true",
+      "client": "srt",
+      "attempts": 30,
+      "failures": 0,
+      "durations_ms": [
+        182.106891,
+        165.598455,
+        173.564711,
+        178.107054,
+        173.516461,
+        169.949503,
+        170.68147,
+        179.125524,
+        177.30392,
+        167.472434,
+        179.056565,
+        178.057137,
+        173.773797,
+        176.461078,
+        169.214037,
+        180.361163,
+        164.450442,
+        185.443721,
+        174.005799,
+        163.209427,
+        164.382024,
+        169.278537,
+        169.51029,
+        175.762069,
+        171.284269,
+        173.120414,
+        166.598674,
+        185.528805,
+        161.68741,
+        173.200999
+      ],
+      "p50_ms": 173.35873,
+      "p95_ms": 183.942148
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "after",
+      "attempts": 30,
+      "failures": 0,
+      "durations_ms": [
+        232.247874,
+        218.418968,
+        212.014979,
+        220.365448,
+        203.187963,
+        195.629544,
+        209.222114,
+        214.29238,
+        213.179201,
+        207.941308,
+        207.372635,
+        208.832734,
+        204.05464,
+        218.877848,
+        210.208375,
+        197.909444,
+        217.162996,
+        225.866719,
+        209.652619,
+        203.020044,
+        202.450371,
+        211.29943,
+        210.226625,
+        227.44232,
+        208.657525,
+        211.23972,
+        226.112639,
+        232.274249,
+        229.917848,
+        214.614216
+      ],
+      "p50_ms": 211.269575,
+      "p95_ms": 231.199362
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "before",
+      "attempts": 30,
+      "failures": 0,
+      "durations_ms": [
+        234.876904,
+        226.406475,
+        228.785877,
+        231.730952,
+        227.663115,
+        226.672353,
+        231.136404,
+        234.933822,
+        232.063456,
+        230.37652,
+        233.603848,
+        229.663095,
+        226.837397,
+        234.655943,
+        229.273466,
+        229.008379,
+        237.700478,
+        229.919973,
+        233.149634,
+        226.500059,
+        231.337281,
+        227.247485,
+        232.458627,
+        235.910957,
+        238.338277,
+        232.825631,
+        230.440604,
+        237.774312,
+        233.672848,
+        242.483615
+      ],
+      "p50_ms": 231.534116,
+      "p95_ms": 238.084493
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "podman",
+      "attempts": 30,
+      "failures": 0,
+      "durations_ms": [
+        309.400246,
+        316.604452,
+        318.899603,
+        311.569354,
+        305.335576,
+        311.106724,
+        293.180563,
+        308.141732,
+        308.481777,
+        308.018648,
+        293.549025,
+        292.943477,
+        318.069303,
+        303.960852,
+        298.21937,
+        305.052655,
+        301.745493,
+        296.329098,
+        280.10579,
+        302.810463,
+        303.195218,
+        330.48661,
+        304.490857,
+        285.798313,
+        280.97055,
+        318.185304,
+        295.388338,
+        355.486433,
+        307.231013,
+        316.539577
+      ],
+      "p50_ms": 305.194116,
+      "p95_ms": 325.272457
+    },
+    {
+      "mode": "new",
+      "workload": "unittest",
+      "client": "srt",
+      "attempts": 30,
+      "failures": 0,
+      "durations_ms": [
+        371.14586,
+        366.751935,
+        343.186961,
+        334.60103,
+        348.586856,
+        340.190386,
+        367.351109,
+        372.827713,
+        347.975099,
+        376.512754,
+        341.136105,
+        322.732605,
+        365.81805,
+        374.480065,
+        361.150623,
+        360.46024,
+        334.785533,
+        348.551314,
+        360.232112,
+        344.120931,
+        336.560845,
+        340.835185,
+        355.243931,
+        349.662492,
+        366.70106,
+        353.960458,
+        353.60012,
+        361.72017,
+        358.722178,
+        377.107969
+      ],
+      "p50_ms": 354.602194,
+      "p95_ms": 375.598044
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "after",
+      "attempts": 30,
+      "failures": 0,
+      "durations_ms": [
+        39.222902,
+        32.209905,
+        31.702525,
+        33.308668,
+        31.003684,
+        34.546266,
+        35.293898,
+        32.040404,
+        39.460737,
+        34.530224,
+        35.354941,
+        41.491385,
+        32.661411,
+        41.266091,
+        35.25519,
+        41.077381,
+        33.567963,
+        36.875833,
+        34.395222,
+        34.708726,
+        35.950823,
+        35.128396,
+        38.049555,
+        32.482076,
+        35.969907,
+        37.435381,
+        32.14753,
+        38.081139,
+        36.945626,
+        45.380846
+      ],
+      "p50_ms": 35.274544,
+      "p95_ms": 41.390003
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "before",
+      "attempts": 30,
+      "failures": 0,
+      "durations_ms": [
+        221.697671,
+        216.340944,
+        218.672679,
+        223.376649,
+        222.609599,
+        220.099362,
+        217.752628,
+        220.456741,
+        217.999713,
+        216.386029,
+        215.20714,
+        214.884387,
+        220.483617,
+        217.69796,
+        219.455397,
+        215.376934,
+        221.000539,
+        224.264409,
+        215.875814,
+        219.254228,
+        213.903042,
+        214.400756,
+        218.007963,
+        222.105968,
+        215.916565,
+        220.318115,
+        221.795382,
+        227.232109,
+        217.843295,
+        221.249876
+      ],
+      "p50_ms": 218.963454,
+      "p95_ms": 223.864917
+    },
+    {
+      "mode": "warm",
+      "workload": "python",
+      "client": "podman",
+      "attempts": 30,
+      "failures": 0,
+      "durations_ms": [
+        105.186064,
+        97.77173,
+        99.851795,
+        96.581592,
+        93.127469,
+        104.696891,
+        87.261278,
+        86.2386,
+        99.022536,
+        99.671377,
+        96.997012,
+        93.725893,
+        101.658774,
+        96.21092,
+        91.249448,
+        95.61583,
+        98.970576,
+        98.218901,
+        90.881985,
+        96.77226,
+        93.465098,
+        96.165628,
+        99.626,
+        92.942176,
+        103.536337,
+        86.25635,
+        100.481593,
+        106.246451,
+        98.231068,
+        103.580046
+      ],
+      "p50_ms": 97.384371,
+      "p95_ms": 104.965936
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "after",
+      "attempts": 30,
+      "failures": 0,
+      "durations_ms": [
+        34.715101,
+        33.582463,
+        39.109776,
+        39.277986,
+        39.352445,
+        30.368301,
+        34.455765,
+        32.696286,
+        35.25969,
+        31.380688,
+        31.505231,
+        38.344225,
+        35.719321,
+        34.390764,
+        37.824136,
+        31.766567,
+        39.915284,
+        41.683638,
+        36.501704,
+        30.775681,
+        37.109878,
+        39.787783,
+        37.464506,
+        32.721037,
+        34.522848,
+        36.48312,
+        32.459117,
+        35.749362,
+        34.265263,
+        38.731104
+      ],
+      "p50_ms": 35.489505,
+      "p95_ms": 39.857909
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "before",
+      "attempts": 30,
+      "failures": 0,
+      "durations_ms": [
+        221.504919,
+        219.976402,
+        222.064676,
+        215.170973,
+        216.082941,
+        216.608739,
+        223.886864,
+        214.916179,
+        220.473158,
+        217.84942,
+        214.462798,
+        216.471821,
+        217.061327,
+        218.840848,
+        220.788661,
+        219.282436,
+        222.031968,
+        212.76628,
+        220.764203,
+        221.669504,
+        221.922133,
+        214.045835,
+        213.711539,
+        225.905261,
+        212.680862,
+        222.913727,
+        223.333107,
+        213.690373,
+        220.895913,
+        222.727267
+      ],
+      "p50_ms": 219.629419,
+      "p95_ms": 223.637673
+    },
+    {
+      "mode": "warm",
+      "workload": "python-pass",
+      "client": "podman",
+      "attempts": 30,
+      "failures": 0,
+      "durations_ms": [
+        101.651399,
+        94.047229,
+        90.853235,
+        100.380092,
+        100.374926,
+        96.594883,
+        110.969296,
+        93.43193,
+        94.291274,
+        92.787465,
+        89.766722,
+        108.220765,
+        100.735014,
+        94.289316,
+        88.33504,
+        92.247959,
+        95.210535,
+        97.587061,
+        87.980911,
+        87.844285,
+        107.796718,
+        86.20564,
+        85.12967,
+        113.011777,
+        119.278097,
+        115.382721,
+        87.908576,
+        95.148034,
+        93.787768,
+        101.851651
+      ],
+      "p50_ms": 94.719654,
+      "p95_ms": 114.315796
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "after",
+      "attempts": 30,
+      "failures": 0,
+      "durations_ms": [
+        20.898027,
+        21.08503,
+        21.273032,
+        25.049492,
+        24.148481,
+        17.751117,
+        17.413781,
+        20.603316,
+        21.878122,
+        21.141905,
+        18.120455,
+        21.463743,
+        17.80891,
+        20.374896,
+        26.175462,
+        18.311623,
+        21.372658,
+        18.977715,
+        23.299221,
+        17.842868,
+        20.776193,
+        18.255498,
+        25.694165,
+        21.601452,
+        20.565191,
+        23.662225,
+        16.461395,
+        19.511637,
+        17.300696,
+        20.895069
+      ],
+      "p50_ms": 20.835631,
+      "p95_ms": 25.404062
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "before",
+      "attempts": 30,
+      "failures": 0,
+      "durations_ms": [
+        216.247486,
+        220.583909,
+        221.345918,
+        220.414074,
+        222.008842,
+        221.113998,
+        215.660437,
+        218.000964,
+        218.706346,
+        222.482806,
+        222.262219,
+        214.204254,
+        218.322884,
+        219.099393,
+        225.801426,
+        217.875378,
+        218.351384,
+        215.226599,
+        215.087264,
+        215.245265,
+        214.877928,
+        220.570409,
+        221.073332,
+        220.252364,
+        217.602584,
+        215.919523,
+        223.451983,
+        217.914713,
+        220.046653,
+        215.806563
+      ],
+      "p50_ms": 218.528865,
+      "p95_ms": 223.015853
+    },
+    {
+      "mode": "warm",
+      "workload": "true",
+      "client": "podman",
+      "attempts": 30,
+      "failures": 0,
+      "durations_ms": [
+        108.95819,
+        120.234983,
+        133.696969,
+        119.764603,
+        124.477365,
+        137.864182,
+        123.747649,
+        110.425373,
+        126.312469,
+        109.123108,
+        116.806029,
+        123.985984,
+        122.196506,
+        125.72817,
+        117.459119,
+        113.6157,
+        117.458661,
+        119.645561,
+        120.032065,
+        109.983118,
+        117.2952,
+        113.202821,
+        109.997743,
+        117.682289,
+        120.21065,
+        116.337148,
+        111.085297,
+        107.822844,
+        116.568276,
+        126.056633
+      ],
+      "p50_ms": 117.570704,
+      "p95_ms": 130.373944
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "after",
+      "attempts": 30,
+      "failures": 0,
+      "durations_ms": [
+        190.065231,
+        197.168145,
+        190.09269,
+        193.813523,
+        191.092867,
+        196.181758,
+        184.001621,
+        193.872191,
+        187.497743,
+        201.981907,
+        208.971611,
+        191.655666,
+        192.87843,
+        194.462281,
+        192.152254,
+        193.002056,
+        196.70539,
+        197.060769,
+        188.379921,
+        189.742977,
+        200.404473,
+        203.5228,
+        186.527233,
+        181.708387,
+        195.737753,
+        202.309869,
+        197.589274,
+        201.065272,
+        204.897274,
+        201.905656
+      ],
+      "p50_ms": 194.167236,
+      "p95_ms": 204.278761
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "before",
+      "attempts": 30,
+      "failures": 0,
+      "durations_ms": [
+        213.862083,
+        214.70851,
+        213.164659,
+        217.966505,
+        216.0869,
+        214.845677,
+        214.158879,
+        220.12057,
+        214.657634,
+        219.405563,
+        211.795476,
+        214.607175,
+        213.302119,
+        215.970607,
+        214.862344,
+        215.136181,
+        217.21633,
+        220.051862,
+        214.357922,
+        214.085461,
+        215.138473,
+        212.495943,
+        218.077881,
+        213.140284,
+        216.496779,
+        216.288152,
+        217.821003,
+        214.389964,
+        219.656482,
+        213.859167
+      ],
+      "p50_ms": 214.854011,
+      "p95_ms": 219.873941
+    },
+    {
+      "mode": "warm",
+      "workload": "unittest",
+      "client": "podman",
+      "attempts": 30,
+      "failures": 0,
+      "durations_ms": [
+        257.460076,
+        254.561876,
+        269.600422,
+        255.646222,
+        270.980812,
+        266.234384,
+        246.971915,
+        265.434124,
+        256.538691,
+        248.015553,
+        237.131471,
+        260.428776,
+        255.855433,
+        243.10108,
+        262.760094,
+        260.975657,
+        264.612115,
+        253.201528,
+        251.173255,
+        248.329723,
+        243.948756,
+        251.38709,
+        268.867122,
+        248.260722,
+        263.785356,
+        259.387931,
+        262.697885,
+        266.006881,
+        256.880152,
+        257.628495
+      ],
+      "p50_ms": 257.170114,
+      "p95_ms": 269.270437
+    }
+  ],
+  "cleanup_verified": true,
+  "timing": "CLI launch through return with output and automatic cleanup. Status checks outside timer.",
+  "warm": "Existing workspace and running Podman container. Controllers already running in both modes.",
+  "stats": "All attempts retained. Linear p50/p95 over successful durations only.",
+  "cart_timing": "Two shipped runs, edit, XML retrieval and verification. Excludes checkout copy.",
+  "sha256": {
+    "before": {
+      "boxmyagent": "17c3392b834c12b1eaaca4da2c4afc92b11d81dd080fdef40e2deb8663495ed9",
+      "boxmyagentd": "0ee32457e57f9aca32809357e96d382dff116ed224ff602ef695d2aecc59d158"
+    },
+    "after": {
+      "boxmyagent": "9b300f02de41a46d7de5dc2fe2f0a8b5713e4d787dc22b378a9d90a51162a374",
+      "boxmyagentd": "b3b571fa6bee9cd344600462ff419d770df317cdbfc5c3d7b1bbda392be6a519"
+    }
+  },
+  "image_id": "f5ebb705d755eab74aae1a83976d33fba8d116e3019f21d3b96c8bf6f5331c8c",
+  "receipts": {
+    "before": {
+      "commands": 240,
+      "removed_runs": 180
+    },
+    "after": {
+      "commands": 240,
+      "removed_runs": 180
+    }
+  }
+}
