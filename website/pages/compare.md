@@ -2,6 +2,8 @@
 
 BoxMyAgent is a good fit for short coding tasks on a Linux host you control. Run two patches, disconnect, and compare the original test reports after both workspaces are gone.
 
+Need a running web app, a forwarded port or a pool of ready workspaces? [Compare Boxfork and BoxMyAgent](boxfork-vs-boxmyagent.md) using the same shopping cart example.
+
 ## Why use BoxMyAgent for patch evaluation?
 
 Consider a shopping cart that forgets to include shipping. One agent adds a fixed fee. Another adds the actual shipping charge. Both pass the paid order. Only the second passes free shipping. You need the reports from the two original attempts to tell which agent fixed the bug.

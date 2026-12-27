@@ -4,6 +4,13 @@ Run code in disposable Linux sandboxes on your own hardware. Give two coding age
 
 [Website](https://boxmyagent.com/) · [Documentation](https://boxmyagent.com/docs/) · [Self-host on Linux](https://boxmyagent.com/docs/self-host/) · [Agent index](https://boxmyagent.com/llms.txt) · [OpenAPI JSON](https://boxmyagent.com/openapi.json)
 
+## BoxMyAgent or Boxfork?
+
+- **Choose BoxMyAgent** to [test two agent fixes](website/pages/compare-runs.md), disconnect and recover each report by run ID. Keep the controller running separately.
+- **Choose [Boxfork](https://boxfork.dev/)** to keep a development workspace open, preview a web app and fork its files for another attempt.
+
+Each project works on its own. [Compare the workflows, storage and fork options](website/pages/boxfork-vs-boxmyagent.md).
+
 ## Install the client
 
 ```sh

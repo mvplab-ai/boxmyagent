@@ -1,6 +1,8 @@
-# A sandbox for every AI agent
+# Which patch passes?
 
 BoxMyAgent is a free, self-hosted sandbox for AI coding agents. Run tests on your own Linux machine or cloud VM and keep reports after workspace cleanup.
+
+Need a workspace for live previews? Try [Boxfork](https://boxfork.dev/) or [compare Boxfork and BoxMyAgent](boxfork-vs-boxmyagent.md).
 
 [Start here](start-here.md) to try the cart in your browser, [watch a recorded demo](demos.md) or [trace the system](diagrams.md).
 

@@ -8,7 +8,7 @@ Start with a real failing test in a disposable Linux workspace. You can inspect 
 
 **[Quickstart](../website/pages/quickstart.md)** · **[Architecture](../website/pages/architecture.md)** · **[Contributing](../CONTRIBUTING.md)** · **[HTTP reference](../website/pages/api.md)** · **[Troubleshooting](../website/pages/troubleshooting.md)**
 
-[Compare sandboxes](../website/pages/compare.md) · [Local command and SDK benchmarks](../website/pages/sandbox-latency.md) · [Reproduce the measurements](../proof/latency/README.md)
+[Choose Boxfork or BoxMyAgent](../website/pages/boxfork-vs-boxmyagent.md) · [Compare sandboxes](../website/pages/compare.md) · [Local command and SDK benchmarks](../website/pages/sandbox-latency.md) · [Reproduce the measurements](../proof/latency/README.md)
 
 ## Choose your first exercise
 

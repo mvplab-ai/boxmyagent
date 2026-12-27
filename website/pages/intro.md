@@ -2,6 +2,8 @@
 
 BoxMyAgent lets you run agent code in Linux workspaces you control. Install a Mac or Linux client, connect to a controller and recover a test report.
 
+**Boxfork or BoxMyAgent?** Choose [Boxfork](https://boxfork.dev/) to edit and preview a running app. Choose BoxMyAgent to check a patch and keep the report. [See both workflows](boxfork-vs-boxmyagent.md).
+
 [Compare AI agent sandboxes](compare.md) or [check the measured CLI and SDK timings](sandbox-latency.md). Both guides explain when these results apply to your workload.
 
 ## First time here?

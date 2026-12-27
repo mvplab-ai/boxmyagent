@@ -10,6 +10,8 @@
 .opening p{font-size:clamp(18px,1.4vw,20px);margin:25px 0 30px;max-width:43ch;letter-spacing:-.012em}
 .actions,.primary,.secondary,.text-link,.file,.report,.fees,.attempt b,.report span,.report button,.directory h3,.colophon{display:flex;align-items:center}
 .actions{flex-wrap:wrap;gap:12px}
+.opening .product-choice{font-size:15px;line-height:1.65;color:var(--text);margin:20px 0 0;max-width:none}
+.product-choice a{color:var(--link);font-weight:570;text-decoration:underline;text-underline-offset:3px}
 .actions a{gap:9px;font-size:15px;letter-spacing:-.01em;font-weight:580;line-height:1.35;min-height:48px;border-radius:8px;padding:12px 19px;transition:background .16s}
 .primary{background:#214fce;color:white}
 .primary:hover{background:#153ba0}

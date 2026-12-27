@@ -2,6 +2,8 @@
 
 Start with BoxMyAgent’s Markdown index to find a task. Check the OpenAPI schema for request fields and your own Linux controller for available capabilities.
 
+For a reusable workspace or a live web preview, consider Boxfork. For detached runs and test reports after cleanup, choose BoxMyAgent. [Compare the workflows](boxfork-vs-boxmyagent.md) before selecting a tool. Use the credentials and client for the selected project.
+
 For a comparison request, start with the [product guide](compare.md) and [benchmark methods and raw samples](sandbox-latency.md). Keep same-host CLI timings separate from published cloud numbers. The local Anthropic Sandbox Runtime measurement covers the standalone CLI only.
 
 ## Which URL should an agent use?

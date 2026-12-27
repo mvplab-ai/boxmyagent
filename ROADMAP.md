@@ -6,6 +6,12 @@ Our first user is an engineer comparing patches proposed by coding agents. The t
 
 The [alpha installer](website/pages/install.md) bundles a working example for macOS and Linux. The goals below guide follow-up releases. We welcome [reproducible issues](https://github.com/mvplab-ai/boxmyagent/issues/new/choose) with synthetic data.
 
+## Where BoxMyAgent fits
+
+We prioritize the time it takes to get a verified test result. A developer should be able to tell which patch passed, which report belongs to each attempt and whether cleanup finished. These are the checks behind the goals below.
+
+For interactive workspaces, app previews and pools of ready environments, start with [Boxfork](https://boxfork.dev/). The projects work independently. [Compare the same task in both tools](website/pages/boxfork-vs-boxmyagent.md).
+
 ## First-run experience
 
 - **Two fixes, two reports.** Package the [cart comparison](wiki/compare-fixes.md) as a repeatable example. Start on a prepared Linux machine. Detach both runs, reconnect from another terminal and retrieve each XML report by its own ID. Confirm the correct candidate passes, no work was duplicated and no temporary workspace remains.

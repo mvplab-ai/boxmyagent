@@ -27,6 +27,7 @@ NAV = {
         ("install", "Installation", "download"),
         ("first-error", "My first error", "help"),
         ("practice", "Practice exercises", "terminal"),
+        ("boxfork-vs-boxmyagent", "Boxfork vs BoxMyAgent", "layers"),
         ("compare", "Compare sandboxes", "layers"),
         ("sandbox-latency", "Command latency", "wave"),
         ("demos", "Feature demos", "wave"),

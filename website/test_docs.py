@@ -222,6 +222,15 @@ class Site(unittest.TestCase):
                 self.assertIn('id="comparison"', landing)
                 self.assertIn("BoxMyAgent", landing)
                 self.assertIn("reports/tests.xml", landing)
+                choice = "docs/boxfork-vs-boxmyagent/"
+                link = "/" + choice if origin else choice + "index.html"
+                self.assertIn(f'href="{link}"', landing.split('id="comparison"')[0])
+                guide = (root / choice / "index.md").read_text()
+                self.assertIn("https://boxfork.dev/", guide)
+                self.assertIn("docs/compare-runs/index.md", guide)
+                self.assertIn(choice + "index.md", (root / "llms.txt").read_text())
+                if origin:
+                    self.assertIn(choice + "index.md", (root / "AGENTS.md").read_text())
                 self.assertIn('href="demos/first-run.cast" download>Terminal recording</a>', landing)
                 self.assertIn('href="/docs/"' if origin else 'href="docs/index.html"', landing)
                 self.assertIn('id="sidebar"', (root / "docs/index.html").read_text())
