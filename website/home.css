@@ -2,7 +2,18 @@
 [data-theme=dark] .landing{--pass:#83ddd0;--fail:#ffa886}
 .landing .bar,.cover{max-width:var(--width);width:100%;padding:0 42px;margin:auto}
 .landing .menu{display:none}
-.landing .toplinks{margin-left:40px}
+.landing .toplinks{margin-left:24px;white-space:nowrap}
+.repo-link{display:inline-flex;align-items:center;gap:7px;padding:0 13px;height:36px;border-radius:7px;background:var(--ink);color:var(--paper);font-size:14px;font-weight:600}
+.repo-link svg{width:16px;height:16px}
+.repo-link:hover svg{fill:currentColor}
+@media(min-width:921px) and (max-width:1140px){
+  .landing .search{width:34px;padding:0;border:0;justify-content:center}
+  .landing .search span,.landing .search kbd{display:none}
+}
+@media(max-width:440px){
+  .repo-link{padding:0 9px;font-size:13px}
+  .repo-link svg{display:none}
+}
 .cover h1{font-size:clamp(48px,5.6vw,78px);line-height:1.025;letter-spacing:-.037em;font-weight:690}
 .cover h2{font-size:clamp(27px,2.4vw,34px);font-weight:655;line-height:1.19;letter-spacing:-.029em;text-wrap:balance}
 .cover p{color:var(--text);line-height:1.62;font-size:16px;max-width:45ch;margin:15px 0 20px}

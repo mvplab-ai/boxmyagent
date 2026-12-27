@@ -219,6 +219,9 @@ class Site(unittest.TestCase):
                 root = Path(output)
                 build.generate(root, origin)
                 landing = (root / "index.html").read_text()
+                header = landing.split("<header>", 1)[1].split("</header>", 1)[0]
+                # The navigation menu is collapsed on phones. Keep the repo link outside it.
+                self.assertIn(build.discovery.REPO, Reader(header.split("</nav>", 1)[1]).links)
                 self.assertIn('id="comparison"', landing)
                 self.assertIn("BoxMyAgent", landing)
                 self.assertIn("reports/tests.xml", landing)

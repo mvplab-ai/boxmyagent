@@ -117,6 +117,7 @@ ICON = {
     "terminal": "M4 4h16a1 1 0 0 1 1 1v14H3V5a1 1 0 0 1 1-1M7 9l3 3-3 3m6 0h4",
     "code": "m7 7-5 5 5 5m10-10 5 5-5 5m-4-13-3 16",
     "plug": "M5 8h14v3a7 7 0 0 1-14 0zM8 8V3m8 5V3m-4 15v4",
+    "star": "M12 2.5l3 6.1 6.7 1-4.9 4.7 1.2 6.7-6-3.2L6 21l1.2-6.7-4.9-4.7 6.7-1Z",
     "wave": "M3 14h4l3-10 4 16 3-9h4",
     "server": "M3 4h18v6H3zM3 14h18v6H3zM7 7h1m-1 10h1",
     "cpu": "M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3m-6 14v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3",
@@ -429,7 +430,9 @@ def document(slug, page, home, origin, raw):
         <details class="options"><summary aria-label="More page formats">{icon("down")}</summary>
         <div><a href="index.md">View Markdown</a><a href="{home}llms.txt">Agent index</a><a href="{home}openapi.json">OpenAPI JSON</a></div></details></div>'''
     extras = ""
+    repository = ""
     if landing:
+        repository = f'<a class="repo-link" href="{discovery.REPO}" aria-label="BoxMyAgent on GitHub">{icon("star")}GitHub</a>'
         content = re.sub(
             r"@([a-z]+)@", lambda match: icon(match[1]), (ROOT / "home.html").read_text()
         )
@@ -469,7 +472,7 @@ def document(slug, page, home, origin, raw):
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="bar"><button class="menu" aria-label="Toggle navigation" aria-controls="{'navigation' if landing else 'sidebar'}" aria-expanded="false">{icon("menu")}</button>
 {top}<nav id="navigation" class="toplinks" aria-label="Sections">{nav}</nav>
-{search}<button class="theme" aria-label="Change theme" title="Change theme">{icon("theme")}</button></div></header>
+{search}<button class="theme" aria-label="Change theme" title="Change theme">{icon("theme")}</button>{repository}</div></header>
 {content}
 <dialog aria-label="Search documentation"><div class="query">{icon("search")}<input type="search" autocomplete="off" placeholder="Search documentation…" aria-label="Search documentation"><button aria-label="Close search">Esc</button></div><div class="hits"></div><footer>↑ ↓ Navigate &nbsp; ↵ Open &nbsp; Esc Close</footer></dialog>
 <div class="notice" role="status"></div><script type="application/json" id="markdown">{json.dumps(raw).replace("<", chr(92) + "u003c")}</script>
