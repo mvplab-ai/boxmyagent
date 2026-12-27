@@ -135,7 +135,8 @@ jobs:
           status=$(curl -qsS --retry 3 -o "$metadata" -w '%{http_code}' "$url")
           case "$status" in
             404) npm publish "$file" --access public --tag "$CHANNEL" --ignore-scripts --registry=https://registry.npmjs.org/
-                 curl -qfsSL --retry 6 --retry-all-errors "$url" -o "$metadata" ;;
+                 # npm may accept a new version several minutes before it is readable.
+                 curl -qfsSL --retry 30 --retry-delay 10 --retry-max-time 300 --retry-all-errors "$url" -o "$metadata" ;;
             200) echo 'Version exists, verifying integrity' ;;
             *) echo "Registry returned $status"; exit 1 ;;
           esac

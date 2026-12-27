@@ -7,7 +7,7 @@ Use the Node client to run a checkout asynchronously, download artifacts and con
 Use Node.js 22.18 or later in your application. The [npm build](install.md#typescript-from-npm) exports JavaScript ES modules and includes type declarations. If your TypeScript project explicitly lists `types`, include `node` and install the Node type declarations for your runtime. Check it from a directory where you installed the package.
 
 ```sh
-npm install https://github.com/mvplab-ai/boxmyagent/releases/download/v0.1.0-alpha.6/boxmyagent-0.1.0-alpha.6.tgz --save-exact
+npm install boxmyagent@0.1.0-alpha.6 --save-exact
 ```
 
 For a health check, set `BOXMYAGENT_URL` and `BOXMYAGENT_API_KEY` in the client environment. Use HTTPS outside loopback. Save this as `health.mjs` and run `node health.mjs`.

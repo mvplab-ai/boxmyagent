@@ -17,7 +17,7 @@ If you only need the CLI or MCP adapter, skip this section. The [unpacked kit](h
 | Application | Install command | Import |
 | --- | --- | --- |
 | Python 3.10+ in a virtual environment | `python3 -m pip install boxmyagent==0.1.0a6` | `from boxmyagent import Client` |
-| Node.js 22.18+ with ES modules | `npm install https://github.com/mvplab-ai/boxmyagent/releases/download/v0.1.0-alpha.6/boxmyagent-0.1.0-alpha.6.tgz --save-exact` | `import { Client } from 'boxmyagent'` |
+| Node.js 22.18+ with ES modules | `npm install boxmyagent@0.1.0-alpha.6 --save-exact` | `import { Client } from 'boxmyagent'` |
 
 The SDKs connect to your own controller. Set `BOXMYAGENT_URL` and supply `BOXMYAGENT_API_KEY` through a secret manager. Install the CLI separately for local checkout uploads and artifact downloads. See the [import checks and examples](https://boxmyagent.com/docs/install/#install-an-sdk).
 

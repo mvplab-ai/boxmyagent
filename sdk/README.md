@@ -9,7 +9,7 @@ The SDKs can make remote API calls without a local controller or CLI. Set the se
 | Environment | Package command | Import |
 | --- | --- | --- |
 | Python 3.10+ in a virtual environment | `python3 -m pip install boxmyagent==0.1.0a6` | `from boxmyagent import Client` |
-| Node.js 22.18+ with ES modules | `npm install https://github.com/mvplab-ai/boxmyagent/releases/download/v0.1.0-alpha.6/boxmyagent-0.1.0-alpha.6.tgz --save-exact` | `import { Client } from 'boxmyagent'` |
+| Node.js 22.18+ with ES modules | `npm install boxmyagent@0.1.0-alpha.6 --save-exact` | `import { Client } from 'boxmyagent'` |
 
 The Python package includes `boxmyagent_rl`. The npm package includes compiled JavaScript and TypeScript declarations. See [installation and import checks](../website/pages/install.md#install-an-sdk). If you use a package, avoid setting `PYTHONPATH` to a source checkout or importing the bundled `.ts` file.
 

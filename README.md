@@ -4,7 +4,7 @@ Run code in disposable Linux sandboxes on your own hardware. Give two coding age
 
 [Website](https://boxmyagent.com/) · [Documentation](https://boxmyagent.com/docs/) · [Roadmap](ROADMAP.md) · [Good first issues](https://github.com/mvplab-ai/boxmyagent/labels/good%20first%20issue) · [Self-host on Linux](https://boxmyagent.com/docs/self-host/) · [Agent index](https://boxmyagent.com/llms.txt) · [OpenAPI JSON](https://boxmyagent.com/openapi.json)
 
-[![PyPI](https://img.shields.io/pypi/v/boxmyagent?include_prereleases&label=PyPI)](https://pypi.org/project/boxmyagent/) [![Node.js SDK](https://img.shields.io/badge/Node.js-alpha.6-34784e)](https://github.com/mvplab-ai/boxmyagent/releases/tag/v0.1.0-alpha.6) [![GitHub Packages](https://img.shields.io/badge/GHCR-Python_guest-2256c9)](https://github.com/orgs/mvplab-ai/packages/container/package/boxmyagent-python)
+[![PyPI](https://img.shields.io/pypi/v/boxmyagent?include_prereleases&label=PyPI)](https://pypi.org/project/boxmyagent/) [![npm](https://img.shields.io/npm/v/boxmyagent/alpha?label=npm)](https://www.npmjs.com/package/boxmyagent) [![GitHub Packages](https://img.shields.io/badge/GHCR-Python_guest-2256c9)](https://github.com/orgs/mvplab-ai/packages/container/package/boxmyagent-python)
 
 ## BoxMyAgent or Boxfork?
 
@@ -32,7 +32,7 @@ Choose the client for your application. Both SDKs talk to a [Linux controller yo
 | Client | Install alpha.6 | First example |
 | --- | --- | --- |
 | [Python 3.10+ on PyPI](https://pypi.org/project/boxmyagent/) | `python3 -m pip install boxmyagent==0.1.0a6` | [Python client and RL](website/pages/first-python.md) |
-| [Node.js 22.18+](https://github.com/mvplab-ai/boxmyagent/releases/tag/v0.1.0-alpha.6) | `npm install https://github.com/mvplab-ai/boxmyagent/releases/download/v0.1.0-alpha.6/boxmyagent-0.1.0-alpha.6.tgz` | [JavaScript and TypeScript](website/pages/first-typescript.md) |
+| [Node.js 22.18+ on npm](https://www.npmjs.com/package/boxmyagent) | `npm install boxmyagent@0.1.0-alpha.6` | [JavaScript and TypeScript](website/pages/first-typescript.md) |
 
 For offline installs, download the verified wheel or npm tarball from [GitHub Releases](https://github.com/mvplab-ai/boxmyagent/releases/tag/v0.1.0-alpha.6). The [unpacked kit](website/pages/install.md#unpack-the-sample-and-sdks) still includes SDK source.
 

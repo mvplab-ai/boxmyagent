@@ -43,7 +43,7 @@ To retry one registry after a failed upload, choose a published tag and one of `
 gh workflow run packages.yml --repo mvplab-ai/boxmyagent --ref v0.1.0-alpha.6 -f target=pypi
 ```
 
-A retry must match the existing public artifacts. If the published version differs, investigate and cut a new version. Do not overwrite a published version or recreate a tag.
+If npm reports that a version is processing, let the workflow check for up to five minutes. It retries only the metadata read. Confirm the exact version and integrity before retrying a job. A retry must match the existing public artifacts. If the published version differs, investigate and cut a new version. Do not overwrite a published version or recreate a tag.
 
 ## Optional signed Mac kits
 
