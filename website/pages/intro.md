@@ -4,7 +4,7 @@ BoxMyAgent lets you run agent code in Linux workspaces you control. Install a Ma
 
 ## First time here?
 
-For a real run, [download the macOS or Linux alpha](https://github.com/mvplab-ai/boxmyagent/releases/tag/v0.1.0-alpha.2) and [verify it](install.md#install-with-curl). Use [the bundled demo](install.md#run-the-bundled-demo) to run the trusted cart without installing, or install the client to connect to an existing project.
+[Install the CLI in one command](install.md#one-line-install) to connect to your own controller, or [try the cart without installing](install.md#run-the-bundled-demo).
 
 [Try the cart](start-here.md) in your browser. Change the shipping fee and predict which test fails. Then [watch the run](demos.md) or follow the [quickstart](quickstart.md) in a disposable workspace. You can complete the browser exercise without a server, API key or model.
 
@@ -27,7 +27,7 @@ BoxMyAgent is free to self-host. You supply compute, storage and any model you c
 
 | I want to… | Start here | Then try |
 | --- | --- | --- |
-| Get the client | [Verify and install](install.md#install-with-curl) | [Connect to your project](install.md#connect-to-a-private-controller) |
+| Get the client | [One-line install](install.md#one-line-install) | [Connect to your project](install.md#connect-to-a-private-controller) |
 | Run a test | [CLI quickstart](quickstart.md) | [Compare two candidate fixes](compare-runs.md) |
 | Connect an application | [Python](first-python.md) or [TypeScript](first-typescript.md) | [HTTP requests and retries](http-walkthrough.md) |
 | Understand the system | [Architecture diagram](architecture.md) | [Follow the state transitions](lifecycle.md) |

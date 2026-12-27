@@ -2,7 +2,7 @@
 
 Start with a real failing test in a disposable Linux workspace. You can inspect the output, recover the XML after cleanup and rerun the test with a patch. The development example needs a trusted fixture. Read the isolation requirements before you run unfamiliar code.
 
-**Self-hosted alpha** · [Download v0.1.0-alpha.2](https://github.com/mvplab-ai/boxmyagent/releases/tag/v0.1.0-alpha.2) for macOS or Linux. [Verify and install the client](../website/pages/install.md#install-with-curl) or [try the bundled cart](../website/pages/install.md#run-the-bundled-demo) without installing. Contributors can [build from source](../website/pages/install.md#get-the-source).
+[Install the CLI in one command](../website/pages/install.md#one-line-install) or [try the cart without installing](../website/pages/install.md#run-the-bundled-demo).
 
 **New to sandboxes?** [Start with the browser exercise](../website/pages/start-here.md). [Watch the demos](../demos/README.md) or [follow the diagrams](../website/pages/diagrams.md), then [check your answers](../website/pages/practice.md). If a command fails, [start with the symptom](../website/pages/first-error.md).
 

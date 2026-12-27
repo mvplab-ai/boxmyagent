@@ -4,7 +4,7 @@ Run the cart tests in a Linux sandbox. Recover the report from a deliberate fail
 
 ## Before you type anything
 
-**Prefer an automatic run?** [Get the alpha installer](https://github.com/mvplab-ai/boxmyagent/releases/tag/v0.1.0-alpha.2) and follow [Run the bundled demo](install.md#run-the-bundled-demo). It checks both versions and removes the temporary data at the end. Stay on this page if you want to fix the cart and save the reports yourself.
+**Prefer an automatic run?** [Try the one-command demo](install.md#run-the-bundled-demo). It checks both versions and removes the temporary data. Follow the steps below to keep the reports.
 
 If you only want to see the idea, [try the browser example](start-here.md) or [watch a demo](demos.md). The steps below send a small project to a running service. You need a terminal and the sample files. You do not need an AI account, GPU or Python package for the sample.
 
@@ -12,7 +12,7 @@ A terminal is the window where you type commands. The shell is the program that 
 
 ## Choose a starting point
 
-Use the [native installer](install.md#install-with-curl) and [unpack the sample](install.md#unpack-the-sample-and-sdks). Start in the new kit directory. Contributors can start in a [source checkout](install.md#get-the-source) containing `Makefile` and `go.mod`. In either case, check that you can see the sample.
+[Unpack the example kit](install.md#unpack-the-sample-and-sdks) and start in its directory. It already contains the CLI. Contributors can start in a [source checkout](install.md#get-the-source). Check that you can see the sample.
 
 ```sh
 pwd

@@ -1,6 +1,6 @@
 # Install the CLI and SDKs
 
-Get the [self-hosted alpha for macOS or Linux](https://github.com/mvplab-ai/boxmyagent/releases/tag/v0.1.0-alpha.2). Install the command-line tools, try the shopping cart or extract the example and SDKs.
+Install the BoxMyAgent CLI and MCP adapter on macOS or Linux. You don’t need a GitHub account, a compiler or administrator access.
 
 ## One-line install
 
@@ -8,25 +8,53 @@ Get the [self-hosted alpha for macOS or Linux](https://github.com/mvplab-ai/boxm
 curl -fsSL https://get.boxmyagent.com | sh
 ```
 
-Check the install with `boxmyagent --version`. If needed, add the install directory to your shell with `export PATH="$HOME/.local/bin:$PATH"`. This installs the CLI and MCP adapter only. Use a regular account without `sudo`.
+Run `boxmyagent --version` to check the installation. If your shell can’t find it, run `export PATH="$HOME/.local/bin:$PATH"`.
 
-The short URL serves the [release helper](https://github.com/mvplab-ai/boxmyagent/releases/download/v0.1.0-alpha.2/install.sh). It checks the native executable against the published checksums before running it. To read the script first, [save it to a file](install.md#install-with-curl). If you already have a different version, [review the upgrade instructions](install.md#change-the-destination-or-update).
+The installer detects your platform and verifies the download. It starts no service. [Connect to your controller](install.md#connect-to-a-private-controller), [try the demo](install.md#run-the-bundled-demo) or [set up Linux](self-host.md).
 
 ## Choose a setup
 
-Use the [native installer](install.md#install-with-curl) to evaluate the alpha on your own hardware. No compiler or source checkout is needed. If you just want to see how a sandbox works, try the [browser exercise](start-here.md) or the [guided demos](demos.md).
+For a no-install preview, try the [browser exercise](start-here.md) or [watch a demo](demos.md). To review the installer before running it, [save the script](install.md#install-with-curl).
 
 The **CLI** is the `boxmyagent` command you type in a terminal. It selects local files and sends them to the **controller**, the service that prepares a workspace. The **guest** runs your command. Installing the client leaves the controller setup separate.
 
 | You have | First step | Then |
 | --- | --- | --- |
-| A project on a private controller | [Install the client](install.md#install-with-curl) | [Connect](install.md#connect-to-a-private-controller) and check your project. |
+| A project on a private controller | [Install the client](install.md#one-line-install) | [Connect](install.md#connect-to-a-private-controller) and check your project. |
 | A Mac with a prepared Podman machine or a Linux development machine | [Run the bundled demo](install.md#run-the-bundled-demo) | [Unpack the sample](install.md#unpack-the-sample-and-sdks) to run each step yourself. |
 | A dedicated Linux server | [Plan a private controller](self-host.md) | Verify its HTTPS listener and an offline job before granting access. |
 | A change to contribute | [Get the source](install.md#get-the-source) | [Build the client](install.md#build-and-install-the-client) and [test your change](testing.md). |
 
 ![An interactive user can run the CLI. Python and TypeScript SDKs call the controller directly for remote work and delegate checkout uploads and artifact downloads to the matching CLI. An editor uses the MCP adapter with a scoped key.](figures/client-choice.svg)
 Install the matching CLI when an SDK needs local files. Direct remote calls use the service origin and a project credential.
+
+## Run the bundled demo
+
+```sh
+curl -fsSL https://get.boxmyagent.com | sh -s -- --demo
+```
+
+This one-time command runs without installing. It needs at least 128 MiB for the workspace plus the controller’s 1 GiB free-space reserve on the temporary filesystem. Use `TMPDIR` to select a larger filesystem if necessary.
+
+Use Python 3.10 or later and a regular account. The packaged Linux controller requires glibc 2.34 or later. The local demo also needs `/usr/bin/python3`, `unshare` from util-linux, bubblewrap (`bwrap`) and unprivileged user and network namespaces. On macOS, use a running Podman machine with these Linux prerequisites, the same CPU architecture as the installer, SSH access and your home directory shared. You can skip Go, Make and the build image.
+
+The local development runtime shares the Linux kernel. Keep this exercise limited to the bundled example.
+
+The demo starts a temporary Linux controller, runs two tests, verifies the saved XML, fixes the shipping calculation in a copy and repeats the run. Look for **Both tests passed** and **Demo complete**. The controller, reports and temporary keys disappear when the demo finishes. To retrieve the reports yourself, [unpack the sample](install.md#unpack-the-sample-and-sdks) and follow the [manual quickstart](quickstart.md).
+
+## Unpack the sample and SDKs
+
+To get the sample, tools and SDKs together, choose an unused directory. This works without downloading a separate script or installing the client first.
+
+```sh
+kit="$HOME/boxmyagent-v0.1.0-alpha.2"
+curl -fsSL https://get.boxmyagent.com | sh -s -- --unpack "$kit" &&
+  cd "$kit" && export PATH="$PWD/bin:$PATH"
+```
+
+The kit contains `examples/first-run/`, both client tools under `bin/`, the Python and TypeScript SDKs under `sdk/` and `scripts/try-demo.py`. Linux gets `bin/boxmyagentd` and the separate service installation files. macOS gets `bin/linux/boxmyagentd` for the Podman machine. Extraction starts no service.
+
+Use [the quickstart](quickstart.md#choose-a-starting-point) from this directory. If you have a project on an existing service, [connect the client](install.md#connect-to-a-private-controller) first.
 
 ## Install with curl
 
@@ -59,45 +87,12 @@ The helper downloads the matching installer each time. In the same folder you ca
 
 ## Install with GitHub CLI
 
-If you already use `gh`, you can download the same helper with this command in a new empty directory. The helper itself uses `curl`. Review the file, then use the [client install step](install.md#install-with-curl) starting at `sh install.sh`, or run the demo below.
+If you already use `gh`, you can download the same helper with this command in a new empty directory. The helper itself uses `curl`. Review the file, then use the [client install step](install.md#install-with-curl) starting at `sh install.sh`, or [try the demo](install.md#run-the-bundled-demo).
 
 ```sh
 gh release download v0.1.0-alpha.2 --repo mvplab-ai/boxmyagent --pattern install.sh &&
   cat install.sh
 ```
-
-## Run the bundled demo
-
-```sh
-curl -fsSL https://get.boxmyagent.com | sh -s -- --demo
-```
-
-This one-time command runs without installing. It needs at least 128 MiB for the workspace plus the controller’s 1 GiB free-space reserve on the temporary filesystem. Use `TMPDIR` to select a larger filesystem if necessary.
-
-Use Python 3.10 or later and a regular account. The packaged Linux controller requires glibc 2.34 or later. The local demo also needs `/usr/bin/python3`, `unshare` from util-linux, bubblewrap (`bwrap`) and unprivileged user and network namespaces. On macOS, use a running Podman machine with these Linux prerequisites, the same CPU architecture as the installer, SSH access and your home directory shared. You can skip Go, Make and the build image.
-
-To run the trusted cart once **without installing**, [download and inspect the helper](install.md#install-with-curl), then run this from the same folder. The local development runtime shares the Linux kernel. Keep this exercise limited to the bundled example.
-
-```sh
-sh install.sh --demo
-```
-
-For a manual or browser download, replace the last three lines after `installer=$(fetch_boxmyagent) &&` in the [verification block](install.md#download-and-verify-the-installer) with the single line `"$installer" --demo`.
-
-The demo starts a temporary Linux controller, runs two tests, verifies the saved XML, fixes the shipping calculation in a copy and repeats the run. Look for **Both tests passed** and **Demo complete**. The controller, reports and temporary keys disappear when the demo finishes. To retrieve the reports yourself, [unpack the sample](install.md#unpack-the-sample-and-sdks) and follow the [manual quickstart](quickstart.md).
-
-## Unpack the sample and SDKs
-
-From the folder containing `install.sh`, pick a new absolute path. The last command enters the directory only after extraction succeeds. If you used manual verification, substitute `"$installer"` for `sh install.sh` in the second line.
-
-```sh
-kit="$HOME/boxmyagent-v0.1.0-alpha.2"
-sh install.sh --unpack "$kit" && cd "$kit"
-```
-
-The kit contains `examples/first-run/`, both client tools under `bin/`, the Python and TypeScript SDKs under `sdk/` and `scripts/try-demo.py`. Linux gets `bin/boxmyagentd` and the separate service installation files. macOS gets `bin/linux/boxmyagentd` for the Podman machine. Extraction starts no service.
-
-Use [the quickstart](quickstart.md#choose-a-starting-point) from this directory. If you have a project on an existing service, [connect the client](install.md#connect-to-a-private-controller) first.
 
 ## Change the destination or update
 

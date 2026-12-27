@@ -1,16 +1,14 @@
 # Install BoxMyAgent
 
-Choose the [v0.1.0-alpha.2 installer](https://github.com/mvplab-ai/boxmyagent/releases/tag/v0.1.0-alpha.2) for a Mac or Linux client. The [Linux server procedure](#linux-server) separately sets up a private controller with Docker Engine, a qualified gVisor runtime and a loopback HTTPS listener. It uses a local image and exposes no public listener.
-
-If you are reading this file in an extracted kit, use the [guide for this release](https://github.com/mvplab-ai/boxmyagent/blob/v0.1.0-alpha.2/docs/install.md) to follow links into the source tree.
-
 ## CLI and MCP server
 
-The self-hosted alpha is intended for evaluation on your own infrastructure. Use the [release helper](../website/pages/install.md#install-with-curl) with `curl`, [verify the binary directly](../website/pages/install.md#download-and-verify-the-installer) or [download both files in a browser](../website/pages/install.md#download-in-a-browser). Review `install.sh` before running it. Never run the helper or native installer with `sudo`. It installs only `boxmyagent` and `boxmyagent-mcp` in `~/.local/bin`. You can [connect to a private controller](../website/pages/install.md#connect-to-a-private-controller) without a source checkout.
+```sh
+curl -fsSL https://get.boxmyagent.com | sh
+```
 
-In the helper’s directory, use `sh install.sh --version` to identify the installer and `sh install.sh --check` to verify installed files. If you verified the binary directly, use `"$installer"` in place of `sh install.sh` in the same shell. For a custom location supply the same `--prefix /absolute/path` for both installation and verification. Review any existing copies you own before using `--replace`.
+Run `boxmyagent --version` to check the install. The tools live in `~/.local/bin`. [Connect to a controller](../website/pages/install.md#connect-to-a-private-controller) or [set up the Linux service](#linux-server) separately.
 
-Try [the bundled demo](../website/pages/install.md#run-the-bundled-demo) with `--demo` to run the trusted sample on Linux or a prepared Mac Podman machine without installing a service. Use [`--unpack`](../website/pages/install.md#unpack-the-sample-and-sdks) to keep the sample and SDKs in a new directory.
+For custom paths, verification, upgrades and manual downloads, see [installation options](../website/pages/install.md). If you’re reading this file in the extracted kit, open the [online guide](https://boxmyagent.com/docs/install/).
 
 ### Build from source
 
