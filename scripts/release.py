@@ -4,12 +4,13 @@ import argparse
 import hashlib
 import io
 import os
-from pathlib import Path
 import re
+import struct
 import subprocess
 import tarfile
 import tempfile
 import zipfile
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 COMMON = (
@@ -67,8 +68,59 @@ def bundle(assets, files):
             z.writestr(zipfile.ZipInfo(name), path.read_bytes(), zipfile.ZIP_DEFLATED, compresslevel=6)
 
 
-def package(source, work, out, arch, cc, version, commit):
+def embedded(installer, names):
+    # Go embeds the complete ZIP as a contiguous byte sequence. Its end
+    # record can be far from EOF. Read only the named files, never run a kit.
+    data = installer.read_bytes()
+    result = None
+    for match in re.finditer(rb"PK\x05\x06", data):
+        end = match.start()
+        if end + 22 > len(data):
+            continue
+        size, offset, comment = struct.unpack_from("<IIH", data, end + 12)
+        start = end - size - offset
+        if (comment or start < 0 or not data.startswith(b"PK\x03\x04", start)
+                or not data.startswith(b"PK\x01\x02", end - size)):
+            continue
+        with zipfile.ZipFile(io.BytesIO(data[start:end + 22])) as kit:
+            members = kit.namelist()
+            if result is not None or len(members) != len(set(members)) or kit.testzip() is not None:
+                raise ValueError("Ambiguous or damaged kit")
+            if not set(names).issubset(members):
+                raise ValueError("Required release kit member missing")
+            result = {name: kit.read(name) for name in names}
+    if result is None:
+        raise ValueError(f"Missing embedded payload in {installer.name}")
+    return result
+
+
+def build_kit(source, work, target, arch, server, version, commit, sign=None):
+    """Build both clients before embedding them, then build the distribution executable."""
     assets = source / "cmd/boxmyagent-install/assets"
+    files = {p: source / p for p in COMMON}
+    files["README.txt"] = assets / "README.txt"
+    if target == "linux":
+        files.update({p: source / p for p in SERVICE})
+        files["bin/boxmyagentd"] = server
+    else:
+        files["bin/linux/boxmyagentd"] = server
+    for tool in TOOLS:
+        build(source, target, arch, tool, work / tool, version, commit)
+        if sign:
+            sign(work / tool, tool)
+        files["bin/" + tool] = work / tool
+    bundle(assets, files)
+    installer = work / f"boxmyagent-install-{target}-{arch}"
+    try:
+        build(source, target, arch, "boxmyagent-install", installer, version, commit)
+    finally:
+        (assets / "files.zip").unlink()
+    if sign:
+        sign(installer, "boxmyagent-install")
+    return installer
+
+
+def package(source, work, out, arch, cc, version, commit):
     server = work / "boxmyagentd"
     build(source, "linux", arch, "boxmyagentd", server, version, commit, cc)
     dynamic = subprocess.check_output(["readelf", "-d", server], text=True)
@@ -78,24 +130,16 @@ def package(source, work, out, arch, cc, version, commit):
     glibc = max(tuple(map(int, v.split("."))) for v in re.findall(r"GLIBC_([0-9.]+)", symbols))
     print(f"Linux {arch} controller requires glibc {'.'.join(map(str, glibc))}", flush=True)
     for target in ("linux", "darwin"):
-        files = {p: source / p for p in COMMON}
-        files["README.txt"] = assets / "README.txt"
-        if target == "linux":
-            files.update({p: source / p for p in SERVICE})
-            files["bin/boxmyagentd"] = server
-        else:
-            files["bin/linux/boxmyagentd"] = server
-        for tool in TOOLS:
-            build(source, target, arch, tool, work / tool, version, commit)
-            files["bin/" + tool] = work / tool
-        bundle(assets, files)
-        name = f"boxmyagent-install-{target}-{arch}"
-        build(source, target, arch, "boxmyagent-install", work / name, version, commit)
-        (assets / "files.zip").unlink()
+        kit = build_kit(source, work, target, arch, server, version, commit)
+        name = kit.name
         with (out / name).open("xb") as dst:
-            dst.write((work / name).read_bytes())
+            dst.write(kit.read_bytes())
         (out / name).chmod(0o755)
         print(name, flush=True)
+
+
+def checksums(files):
+    return "".join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n" for p in sorted(files))
 
 
 def main():
@@ -123,9 +167,7 @@ def main():
         (out / "install.sh").write_text(helper)
         for arch, cc in (("arm64", args.arm64_cc), ("amd64", args.amd64_cc)):
             package(source, work, out, arch, cc, args.version, commit)
-        lines = [f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n"
-                 for p in sorted(out.iterdir())]
-        (out / "SHA256SUMS").write_text("".join(lines))
+        (out / "SHA256SUMS").write_text(checksums(out.iterdir()))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,118 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to rehearse. Manual runs never upload or publish.
+        required: true
+        type: string
+        default: v0.0.0-dry-run
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    uses: ./.github/workflows/ci.yml
+
+  build:
+    needs: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      VERSION: ${{ inputs.version || github.ref_name }}
+      GOTOOLCHAIN: local
+    outputs:
+      artifact: ${{ steps.stage.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate the version and checked-out commit
+        run: |
+          [[ "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[a-z0-9]+([.-][a-z0-9]+)*)?$ ]]
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Prepare the ephemeral Linux cross compiler and userspace emulator
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gcc-aarch64-linux-gnu libc6-dev-arm64-cross qemu-user
+          go mod download
+          go mod verify
+      - name: Build four installers from the selected commit and build the offline docs
+        run: |
+          python3 -I -B scripts/release.py --version "$VERSION" --out "$RUNNER_TEMP/candidates"
+          make docs
+      - name: Smoke-test Linux, inspect both Mac kits and stage only the Linux release
+        run: |
+          python3 -I -B scripts/ci/stage_release.py --input "$RUNNER_TEMP/candidates" \
+            --output "$RUNNER_TEMP/release" --version "$VERSION" --commit "$GITHUB_SHA"
+          cd "$RUNNER_TEMP/release"
+          sha256sum --strict --check SHA256SUMS
+      - name: Transfer verified Linux assets only for a new upstream tag
+        if: >-
+          github.event_name == 'push' && github.repository == 'mvplab-ai/boxmyagent' &&
+          github.ref_type == 'tag' && github.event.created && !github.event.deleted && !github.event.forced
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        id: stage
+        with:
+          name: linux-release-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/release/boxmyagent-install-linux-amd64
+            ${{ runner.temp }}/release/boxmyagent-install-linux-arm64
+            ${{ runner.temp }}/release/boxmyagent-docs.zip
+            ${{ runner.temp }}/release/install.sh
+            ${{ runner.temp }}/release/SHA256SUMS
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+
+  draft:
+    needs: build
+    if: >-
+      github.event_name == 'push' && github.repository == 'mvplab-ai/boxmyagent' &&
+      github.ref_type == 'tag' && github.event.created && !github.event.deleted && !github.event.forced &&
+      needs.build.outputs.artifact != ''
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      # No checkout and no execution of repository files in the write-capable job.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.build.outputs.artifact }}
+          path: release
+          merge-multiple: true
+          digest-mismatch: error
+      - name: Verify the tag still points at the tested commit and create a draft
+        working-directory: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="$GITHUB_REF_NAME"
+          repo="repos/$GITHUB_REPOSITORY"
+          ref=$(gh api "$repo/git/ref/tags/$tag" --jq '.object | .type + " " + .sha')
+          if [[ "$ref" == tag\ * ]]; then
+            ref=$(gh api "$repo/git/tags/${ref#tag }" --jq '.object | .type + " " + .sha')
+          fi
+          test "$ref" = "commit $GITHUB_SHA"
+          assets=(boxmyagent-docs.zip boxmyagent-install-linux-amd64 boxmyagent-install-linux-arm64 install.sh)
+          sha256sum "${assets[@]}" | cmp - SHA256SUMS
+          flags=()
+          if [[ "$tag" == *-* ]]; then flags+=(--prerelease); fi
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --verify-tag --draft "${flags[@]}" \
+            --title "BoxMyAgent $tag" --notes "Linux amd64 and arm64. Built from $GITHUB_SHA. Verify the assets against SHA256SUMS before running." \
+            "${assets[@]}" SHA256SUMS
