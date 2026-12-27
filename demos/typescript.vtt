@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000 line:2%
+Inspect the original function · Use Node 22.18 or newer. The original cart adds the prices but drops the shipping charge.
+
+00:00:09.000 --> 00:00:16.000 line:2%
+Review the change to the copy · The TypeScript script writes the corrected formula into its temporary checkout.
+
+00:00:16.000 --> 00:00:24.000 line:2%
+Submit and check the run · The patched checkout passes with exit code zero. The controller removed its temporary workspace.
+
+00:00:24.000 --> 00:00:32.000 line:2%
+Compare the SHA-256 digests · These prefixes match. The script checks the entire digest of the downloaded file against the saved hash.
+
+00:00:32.000 --> 00:00:39.000 line:2%
+Verify the original stayed intact · The TypeScript check also compared the original file byte for byte. Only its temporary copy changed.

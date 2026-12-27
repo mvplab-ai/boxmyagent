@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="449" viewBox="0 0 680 449" role="img" aria-labelledby="tool-grant-title tool-grant-desc">
+  <title id="tool-grant-title">What can this editor do?</title>
+  <desc id="tool-grant-desc">A read-only session is bound to sandbox A. Read and files scopes plus the status and list tool names allow checking A and listing its files. Checking B, downloading bytes or executing code fails for a different reason in each case.</desc>
+  <defs>
+  <style>text{font-family:system-ui,-apple-system,sans-serif}.mono{font-family:ui-monospace,Menlo,Consolas,monospace}</style>
+  </defs>
+  <rect x="0" y="0" width="680" height="449" rx="12" fill="#f6f9fe" stroke="none" stroke-width="1.4"/>
+  <rect x="20" y="20" width="5" height="24" rx="2" fill="#214cbe" stroke="none" stroke-width="1.4" class="ignore"/>
+  <text x="36" y="40" font-size="22" font-weight="695" fill="#102544" text-anchor="start">What can this editor do?</text>
+  <text x="658" y="38" font-size="14" font-weight="650" fill="#214cbe" text-anchor="end">MCP ACCESS</text>
+  <rect x="20" y="67" width="640" height="94" rx="9" fill="#214cbe" stroke="#214cbe" stroke-width="1.4"/>
+  <text x="38" y="96" font-size="18" font-weight="680" fill="#ffffff" text-anchor="start">One unexpired session</text>
+  <text x="38" y="126" font-size="15" font-weight="480" fill="#ffffff" text-anchor="start">Target</text>
+  <text x="96" y="126" font-size="16" font-weight="640" fill="#ffffff" text-anchor="start" class="mono">sb_A</text>
+  <text x="208" y="126" font-size="15" font-weight="480" fill="#ffffff" text-anchor="start">Scopes</text>
+  <text x="272" y="126" font-size="16" font-weight="640" fill="#ffffff" text-anchor="start">read + files</text>
+  <text x="416" y="126" font-size="15" font-weight="480" fill="#ffffff" text-anchor="start">Tools</text>
+  <text x="466" y="126" font-size="16" font-weight="640" fill="#ffffff" text-anchor="start">Status + list</text>
+  <text x="39" y="194" font-size="14" font-weight="670" fill="#214cbe" text-anchor="start">REQUEST</text>
+  <text x="294" y="194" font-size="14" font-weight="670" fill="#214cbe" text-anchor="start">RESULT</text>
+  <text x="429" y="194" font-size="14" font-weight="670" fill="#214cbe" text-anchor="start">WHY</text>
+  <rect x="20" y="206" width="640" height="45" rx="5" fill="#ffffff" stroke="none" stroke-width="1.4"/>
+  <text x="39" y="235" font-size="16" font-weight="575" fill="#102544" text-anchor="start">Check status of A</text>
+  <circle cx="305" cy="229" r="11" stroke="#429e94" stroke-width="1.6" fill="#e3f5f2"/>
+  <path d="M300 229l4 4 7 -8" fill="none" stroke="#126c63" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="link"/>
+  <text x="324" y="235" font-size="16" font-weight="675" fill="#126c63" text-anchor="start">Allow</text>
+  <text x="429" y="235" font-size="15" font-weight="520" fill="#425576" text-anchor="start">All checks pass</text>
+  <text x="39" y="281" font-size="16" font-weight="575" fill="#102544" text-anchor="start">List files in A</text>
+  <circle cx="305" cy="275" r="11" stroke="#429e94" stroke-width="1.6" fill="#e3f5f2"/>
+  <path d="M300 275l4 4 7 -8" fill="none" stroke="#126c63" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="link"/>
+  <text x="324" y="281" font-size="16" font-weight="675" fill="#126c63" text-anchor="start">Allow</text>
+  <text x="429" y="281" font-size="15" font-weight="520" fill="#425576" text-anchor="start">All checks pass</text>
+  <rect x="20" y="298" width="640" height="45" rx="5" fill="#ffffff" stroke="none" stroke-width="1.4"/>
+  <text x="39" y="327" font-size="16" font-weight="575" fill="#102544" text-anchor="start">Check status of B</text>
+  <circle cx="305" cy="321" r="11" stroke="#d99459" stroke-width="1.6" fill="#fff1df"/>
+  <path d="M300 321L310 321" fill="none" stroke="#97481c" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" class="link"/>
+  <text x="324" y="327" font-size="16" font-weight="675" fill="#97481c" text-anchor="start">Deny</text>
+  <text x="429" y="327" font-size="15" font-weight="520" fill="#425576" text-anchor="start">Outside the grant</text>
+  <text x="39" y="373" font-size="16" font-weight="575" fill="#102544" text-anchor="start">Read file bytes in A</text>
+  <circle cx="305" cy="367" r="11" stroke="#d99459" stroke-width="1.6" fill="#fff1df"/>
+  <path d="M300 367L310 367" fill="none" stroke="#97481c" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" class="link"/>
+  <text x="324" y="373" font-size="16" font-weight="675" fill="#97481c" text-anchor="start">Deny</text>
+  <text x="429" y="373" font-size="15" font-weight="520" fill="#425576" text-anchor="start">Needs tool and export</text>
+  <rect x="20" y="390" width="640" height="45" rx="5" fill="#ffffff" stroke="none" stroke-width="1.4"/>
+  <text x="39" y="419" font-size="16" font-weight="575" fill="#102544" text-anchor="start">Run code in A</text>
+  <circle cx="305" cy="413" r="11" stroke="#d99459" stroke-width="1.6" fill="#fff1df"/>
+  <path d="M300 413L310 413" fill="none" stroke="#97481c" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" class="link"/>
+  <text x="324" y="419" font-size="16" font-weight="675" fill="#97481c" text-anchor="start">Deny</text>
+  <text x="429" y="419" font-size="15" font-weight="520" fill="#425576" text-anchor="start">No command grant</text>
+</svg>

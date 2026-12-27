@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000 line:2%
+Open a workspace · Use a direct command for interactive input. A checkout run starts with its input closed.
+
+00:00:09.000 --> 00:00:16.000 line:2%
+Launch the reader · Keep the detached command ID. Python flushes the readiness message before it waits for input.
+
+00:00:16.000 --> 00:00:23.000 line:2%
+Check readiness · Wait for this line before writing to the command.
+
+00:00:23.000 --> 00:00:31.000 line:2%
+Send exactly one line · Closing input ends the stream. If a reply is lost, inspect the output before considering another send.
+
+00:00:31.000 --> 00:00:38.000 line:2%
+Confirm the exit · The reader finished successfully. Release the workspace separately.

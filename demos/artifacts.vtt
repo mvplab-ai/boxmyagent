@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000 line:2%
+Collect the guest calculation · The command writes its answer to a file. Collect it before the temporary sandbox is removed.
+
+00:00:10.000 --> 00:00:17.000 line:2%
+Read the saved inventory · The saved file has two digits and a newline. The inventory also records its SHA-256 hash.
+
+00:00:17.000 --> 00:00:24.000 line:2%
+Download to a fresh directory · The original sandbox is gone. The run ID still locates the collected file.
+
+00:00:24.000 --> 00:00:31.000 line:2%
+Check the bytes · The checker reads the full digest from the artifact inventory and verifies the local file byte for byte.

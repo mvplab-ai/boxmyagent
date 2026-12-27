@@ -1,0 +1,12 @@
+{"version": 2, "width": 86, "height": 22, "title": "BoxMyAgent • Reproduce a pull conflict • Recorded test fixture", "env": {"TERM": "xterm-256color", "SHELL": "/bin/bash"}}
+[0, "o", "\r\n$ go test -count=1 -v -overlay=\"$trace\" ./internal/cli \\\r\n    -run '^TestRejectUnapprovedPull$' | tee \"$log\" |\r\n    sed -n 's/.*TRACE response path /path /p'\r\n"]
+[0.903, "o", "path a\r\n"]
+[0.914, "o", "path b\r\n"]
+[2.844, "o", "\r\n$ sed -n 's/.*TRACE result //p' \"$log\"\r\n  grep '^--- PASS:' \"$log\"\r\n"]
+[3.297, "o", "stat b: no such file or directory\r\n"]
+[3.301, "o", "--- PASS: TestRejectUnapprovedPull (0.02s)\r\n"]
+[5.201, "o", "\r\n$ go test -count=1 -v -overlay=\"$trace\" ./internal/cli \\\r\n    -run '^TestInstallRollback$' |\r\n    sed -n -e 's/.*TRACE retained //p' -e '/^--- PASS/p'\r\n"]
+[6.132, "o", "a = \"original\"\r\n"]
+[6.132, "o", "z = \"do not replace\"\r\n"]
+[6.133, "o", "--- PASS: TestInstallRollback (0.01s)\r\n"]
+[8.059, "o", "\r\n"]

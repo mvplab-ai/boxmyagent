@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:11.000 line:2%
+Recorded evidence · Two nodes · Both projects admitted the expected requests and rejected 29 changes. The scheduler denied a second writer.
+
+00:00:11.000 --> 00:00:18.000 line:2%
+Inspect the independent volumes · In the recorded trial, a parent and two children had separate volumes. All 15 release checks passed.
+
+00:00:18.000 --> 00:00:26.000 line:2%
+Run the local resume check · This portable test checks that only the Pod and instance rotate. The claim, volume and generation must stay.
+
+00:00:26.000 --> 00:00:35.000 line:2%
+Verify the interrupted write · The recorded trial dropped 43 packets. Recovery waited for independent proof and kept one copy of the write.

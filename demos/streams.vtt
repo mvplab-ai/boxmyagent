@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000 line:2%
+Read from the first event · Start at zero for the HTTP example’s command. The output and exit share one ordered sequence.
+
+00:00:09.000 --> 00:00:16.000 line:2%
+Save both events in SQLite · The guide’s reader stores each event with its sequence. It also checks the final command status.
+
+00:00:16.000 --> 00:00:23.000 line:2%
+Check the saved cursor · The last row is the exit event. If a command is still active, resume after the last saved sequence.
+
+00:00:23.000 --> 00:00:31.000 line:2%
+Open the same transcript again · Running the reader again leaves exactly two rows. It did not repeat the command or duplicate the output.

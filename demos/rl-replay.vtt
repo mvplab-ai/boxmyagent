@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000 line:2%
+Record a three-day episode · The rows show units ordered, demand, reward and stock left. Seed 7 fixes the demand schedule.
+
+00:00:10.000 --> 00:00:17.000 line:2%
+Inspect the saved trajectory · The saved trace keeps the seed and all three rewards. Adding 3, minus 1 and 3 gives a return of 5.
+
+00:00:17.000 --> 00:00:25.000 line:2%
+Replay in a fresh workspace · replay_inputs.py loads the original trace and source as in verify.py. All three transitions match.
+
+00:00:25.000 --> 00:00:33.000 line:2%
+Change one expected reward · This expected error proves replay detects the first difference. Only the in-memory copy changed.
+
+00:00:33.000 --> 00:00:43.000 line:2%
+Check a shorter step budget · The guide repeats both checks and caps the last episode at two steps. One day remains when it stops.

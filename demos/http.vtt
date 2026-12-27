@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000 line:2%
+Create an offline workspace · These examples use the HTTP guide’s helper. Keep the sandbox ID, generation and creation operation.
+
+00:00:10.000 --> 00:00:18.000 line:2%
+Test a mismatched generation · A deliberately wrong generation gets HTTP 412 on a read. The test leaves the workspace intact.
+
+00:00:18.000 --> 00:00:27.000 line:2%
+Retry the exact same request · The guest doubles 21. Repeating the same request key, body and generation returns the original two IDs.
+
+00:00:27.000 --> 00:00:35.000 line:2%
+Confirm workspace removal · The script follows the deletion operation to success. It uses the original sandbox generation.
+
+00:00:35.000 --> 00:00:42.000 line:2%
+Retrieve the saved answer · The run still holds answer.txt. The script verifies its bytes and SHA-256 digest after cleanup.

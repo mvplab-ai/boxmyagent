@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000 line:2%
+Run the isolation fixture · The log-only overlay records HTTP status and target, keeping credentials out of the trace.
+
+00:00:10.000 --> 00:00:17.000 line:2%
+Supply the allowed tool · The read returns 200 on its assigned sandbox. Compare the target against the grant.
+
+00:00:17.000 --> 00:00:24.000 line:2%
+Change only the target · The other sandbox and its command output are both denied under the same grant.
+
+00:00:24.000 --> 00:00:31.000 line:2%
+Revoke and check again · A 204 confirms revocation. The original target now rejects the credential with 401.

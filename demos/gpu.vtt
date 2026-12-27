@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000 line:2%
+Recorded evidence · Two A100s · Inspect the saved host inventory. These results apply only to the machine tested.
+
+00:00:10.000 --> 00:00:17.000 line:2%
+Test the third request · Two GPU jobs held both cards. A CPU sandbox could still run and saw no NVIDIA devices.
+
+00:00:17.000 --> 00:00:25.000 line:2%
+Measure independent work · The timing covers overlapping guest workloads on distinct cards, including waits between probes.
+
+00:00:25.000 --> 00:00:32.000 line:2%
+Release one card · The replacement got the released card while the other workspace kept its original assignment.
+
+00:00:32.000 --> 00:00:39.000 line:2%
+Check both cards and cleanup · One job used both GPUs. The trial checked 128 CUDA results per card, denied a restricted key and cleaned up.

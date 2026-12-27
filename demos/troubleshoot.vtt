@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000 line:2%
+Read the current workspace · Read the immutable ID and generation before using a guarded request.
+
+00:00:09.000 --> 00:00:16.000 line:2%
+Try the wrong generation · The helper sends a read with If-Match set to generation 2. No files change during this test.
+
+00:00:16.000 --> 00:00:24.000 line:2%
+Repeat one verified submission · The helper submits identical input and a saved request key twice. Compare both job IDs before retrying.
+
+00:00:24.000 --> 00:00:32.000 line:2%
+Verify the saved answer · The CLI verifies downloaded bytes. The saved answer remains available after the sandbox is removed.

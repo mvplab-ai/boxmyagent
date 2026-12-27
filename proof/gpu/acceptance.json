@@ -1,0 +1,32 @@
+{
+  "captured_at": "2026-12-27T06:27:35.911229+00:00",
+  "scope": "single-host controller",
+  "revision": "da90efdd7d678bc430d5abc300c7f8ff8fad7199",
+  "core": "da90efdd7d678bc430d5abc300c7f8ff8fad7199",
+  "runtime": {
+    "os": "Ubuntu 24.04",
+    "architecture": "x86_64",
+    "docker": "29.9.2",
+    "runsc": "release-20261226.0",
+    "gpu_model": "NVIDIA A100-PCIE-40GB",
+    "gpu_count": 2,
+    "driver": "580.105.08",
+    "mig": "disabled"
+  },
+  "workload_overlap_seconds": 14.294,
+  "measurement": "Overlap of independent guest workload intervals on distinct devices. No kernel timing or throughput measurements.",
+  "observations": [
+    "PASS two idle devices: NVIDIA A100-PCIE-40GB driver 580.105.08",
+    "PASS compute-only CDI for two NVIDIA cards",
+    "PASS two supported NVIDIA cards, driver and Docker inventory",
+    "PASS real gVisor CPU control",
+    "PASS one offline GPU, non-GPU denial, 128 CUDA results and confirmed cleanup",
+    "PASS third GPU refused and CPU-only sandbox saw no NVIDIA nodes",
+    "PASS exclusive concurrent CUDA workloads, 14.294s overlap",
+    "PASS exact card reuse and stable sibling assignment",
+    "PASS both cards in one job, 128 CUDA values per card, non-GPU denial and cleanup",
+    "PASS no remaining sandbox containers or workspaces"
+  ],
+  "postflight": "Verified test inputs and hardware evidence. No active CUDA jobs, Docker containers or occupied test slots remained. Test VM terminated.",
+  "valid_for_admission": false
+}

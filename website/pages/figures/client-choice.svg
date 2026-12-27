@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="460" viewBox="0 0 680 460" role="img" aria-labelledby="client-choice-title client-choice-desc">
+  <title id="client-choice-title">Choose a client for the task</title>
+  <desc id="client-choice-desc">An interactive user can run the CLI. Python and TypeScript SDKs call the controller directly for remote work and delegate checkout uploads and artifact downloads to the matching CLI. An editor uses the MCP adapter with a scoped key.</desc>
+  <defs>
+  <style>text{font-family:system-ui,-apple-system,sans-serif}.mono{font-family:ui-monospace,Menlo,Consolas,monospace}</style>
+  <marker id="client-choice-126c63" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#126c63"/></marker>
+  <marker id="client-choice-436087" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#436087"/></marker>
+  </defs>
+  <rect x="0" y="0" width="680" height="460" rx="12" fill="#f6f9fe" stroke="none" stroke-width="1.4"/>
+  <rect x="20" y="20" width="5" height="24" rx="2" fill="#214cbe" stroke="none" stroke-width="1.4" class="ignore"/>
+  <text x="36" y="40" font-size="22" font-weight="695" fill="#102544" text-anchor="start">Choose a client for the task</text>
+  <text x="658" y="38" font-size="14" font-weight="650" fill="#214cbe" text-anchor="end">GETTING STARTED</text>
+  <rect x="18" y="70" width="183" height="67" rx="9" fill="#ffffff" stroke="#b5c8de" stroke-width="1.4"/>
+  <text x="109.5" y="98.5" font-size="18" font-weight="670" fill="#102544" text-anchor="middle">Terminal</text>
+  <text x="109.5" y="121.5" font-size="15" font-weight="470" fill="#425576" text-anchor="middle">Run a checkout</text>
+  <rect x="18" y="185" width="183" height="85" rx="9" fill="#ffffff" stroke="#b5c8de" stroke-width="1.4"/>
+  <text x="109.5" y="222.5" font-size="18" font-weight="670" fill="#102544" text-anchor="middle">Application</text>
+  <text x="109.5" y="245.5" font-size="15" font-weight="470" fill="#425576" text-anchor="middle">Python or TypeScript</text>
+  <rect x="18" y="333" width="183" height="69" rx="9" fill="#ffffff" stroke="#b5c8de" stroke-width="1.4"/>
+  <text x="109.5" y="362.5" font-size="18" font-weight="670" fill="#102544" text-anchor="middle">Editor</text>
+  <text x="109.5" y="385.5" font-size="15" font-weight="470" fill="#425576" text-anchor="middle">Call a scoped tool</text>
+  <rect x="266" y="70" width="171" height="67" rx="9" fill="#e9f0fc" stroke="#779acc" stroke-width="1.4"/>
+  <text x="351.5" y="98.5" font-size="18" font-weight="670" fill="#102544" text-anchor="middle">CLI</text>
+  <text x="351.5" y="121.5" font-size="15" font-weight="470" fill="#425576" text-anchor="middle">boxmyagent</text>
+  <rect x="266" y="185" width="171" height="85" rx="9" fill="#e9f0fc" stroke="#779acc" stroke-width="1.4"/>
+  <text x="351.5" y="222.5" font-size="18" font-weight="670" fill="#102544" text-anchor="middle">SDK</text>
+  <text x="351.5" y="245.5" font-size="15" font-weight="470" fill="#425576" text-anchor="middle">Remote methods</text>
+  <rect x="266" y="333" width="171" height="69" rx="9" fill="#e9f0fc" stroke="#779acc" stroke-width="1.4"/>
+  <text x="351.5" y="362.5" font-size="18" font-weight="670" fill="#102544" text-anchor="middle">MCP adapter</text>
+  <text x="351.5" y="385.5" font-size="15" font-weight="470" fill="#425576" text-anchor="middle">Scoped tool call</text>
+  <path d="M209 103L258 103" fill="none" stroke="#436087" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="link" marker-end="url(#client-choice-436087)"/>
+  <path d="M209 227L258 227" fill="none" stroke="#436087" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="link" marker-end="url(#client-choice-436087)"/>
+  <path d="M209 367L258 367" fill="none" stroke="#436087" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="link" marker-end="url(#client-choice-436087)"/>
+  <rect x="516" y="70" width="145" height="332" rx="9" fill="#214cbe" stroke="#214cbe" stroke-width="1.4"/>
+  <text x="588" y="183" font-size="19" font-weight="670" fill="#ffffff" text-anchor="middle">Private</text>
+  <text x="588" y="210" font-size="19" font-weight="670" fill="#ffffff" text-anchor="middle">controller</text>
+  <path d="M538 233L639 233" fill="none" stroke="#87adea" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" class="link"/>
+  <text x="588" y="262" font-size="16" font-weight="620" fill="#ffffff" text-anchor="middle">HTTP API</text>
+  <text x="588" y="289" font-size="16" font-weight="620" fill="#ffffff" text-anchor="middle" class="mono">v1</text>
+  <path d="M445 103L508 103" fill="none" stroke="#436087" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="link" marker-end="url(#client-choice-436087)"/>
+  <path d="M445 227L508 227" fill="none" stroke="#436087" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="link" marker-end="url(#client-choice-436087)"/>
+  <path d="M445 367L508 367" fill="none" stroke="#436087" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="link" marker-end="url(#client-choice-436087)"/>
+  <path d="M351 178V144" fill="none" stroke="#126c63" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="link" marker-end="url(#client-choice-126c63)" stroke-dasharray="5 5"/>
+  <text x="216" y="167" font-size="15" font-weight="620" fill="#126c63" text-anchor="start">Local files</text>
+  <text x="340" y="437" font-size="16" font-weight="520" fill="#425576" text-anchor="middle">Keep the project key on the trusted client, outside the guest.</text>
+</svg>

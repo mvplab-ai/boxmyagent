@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:11.000 line:2%
+Write a short note · The write returns a size and a hash. Here we display the first ten characters to identify this version.
+
+00:00:11.000 --> 00:00:18.000 line:2%
+Require the original hash · The original hash matches, so the controller accepts the new contents.
+
+00:00:18.000 --> 00:00:25.000 line:2%
+Try a stale write · The old hash now refers to an earlier version. The controller refuses to overwrite the new one.
+
+00:00:25.000 --> 00:00:32.000 line:2%
+Check the winning edit · Read the current file before deciding whether another edit is still necessary.

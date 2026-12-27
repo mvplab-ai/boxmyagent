@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000 line:2%
+Warm up the checkout · Warmup copies the checkout into a named workspace that stays available for the next edit.
+
+00:00:09.000 --> 00:00:16.000 line:2%
+Send only the changed bytes · The original four files are unchanged. Only the new five-byte file needs uploading.
+
+00:00:16.000 --> 00:00:24.000 line:2%
+Preview the guest edit · The guest edits note.txt. Review its path and the preview ID before changing your local copy.
+
+00:00:24.000 --> 00:00:31.000 line:2%
+Apply the reviewed change · Use the returned preview ID to bring back exactly the change you inspected.
+
+00:00:31.000 --> 00:00:38.000 line:2%
+Release the workspace · Remove the named workspace when the local copy is complete.

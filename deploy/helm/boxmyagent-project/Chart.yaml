@@ -1,0 +1,7 @@
+apiVersion: v2
+name: boxmyagent-project
+description: Isolated, offline project boundary for the self-hosted BoxMyAgent controller
+type: application
+version: 0.1.0
+appVersion: "1"
+kubeVersion: ">=1.31.0-0"

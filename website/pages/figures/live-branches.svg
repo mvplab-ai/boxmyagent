@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="460" viewBox="0 0 680 460" role="img" aria-labelledby="live-branches-title live-branches-desc">
+  <title id="live-branches-title">One Python process, three inputs</title>
+  <desc id="live-branches-desc">Python builds a 6,000-entry index, chooses a random value and opens a file. After capture, the parent and two children retain that memory and the file offset. Queries 300, 301 and 302 then produce distinct file contents.</desc>
+  <defs>
+  <style>text{font-family:system-ui,-apple-system,sans-serif}.mono{font-family:ui-monospace,Menlo,Consolas,monospace}</style>
+  <marker id="live-branches-126c63" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#126c63"/></marker>
+  <marker id="live-branches-436087" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#436087"/></marker>
+  </defs>
+  <rect x="0" y="0" width="680" height="460" rx="12" fill="#f6f9fe" stroke="none" stroke-width="1.4"/>
+  <rect x="20" y="20" width="5" height="24" rx="2" fill="#214cbe" stroke="none" stroke-width="1.4" class="ignore"/>
+  <text x="36" y="40" font-size="22" font-weight="695" fill="#102544" text-anchor="start">One Python process, three inputs</text>
+  <text x="658" y="38" font-size="14" font-weight="650" fill="#214cbe" text-anchor="end">LIVE FORK</text>
+  <rect x="20" y="65" width="640" height="106" rx="9" fill="#214cbe" stroke="#214cbe" stroke-width="1.4"/>
+  <text x="39" y="96" font-size="19" font-weight="690" fill="#ffffff" text-anchor="start">Python waits for input</text>
+  <text x="39" y="128" font-size="16" font-weight="540" fill="#ffffff" text-anchor="start">6,000 lookup entries</text>
+  <text x="39" y="152" font-size="15" font-weight="470" fill="#ffffff" text-anchor="start">One random value in memory</text>
+  <path d="M330 84L330 152" fill="none" stroke="#88a9f0" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" class="link"/>
+  <text x="351" y="96" font-size="16" font-weight="590" fill="#ffffff" text-anchor="start">Open file</text>
+  <text x="351" y="133" font-size="21" font-weight="600" fill="#ffffff" text-anchor="start" class="mono">start:</text>
+  <path d="M431 111L431 141" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="link"/>
+  <text x="449" y="130" font-size="15" font-weight="535" fill="#ffffff" text-anchor="start">Write position</text>
+  <path d="M340 178L340 198" fill="none" stroke="#436087" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="link"/>
+  <path d="M120 198L560 198" fill="none" stroke="#436087" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="link"/>
+  <circle cx="340" cy="198" r="3" stroke="#436087" stroke-width="1.6" fill="#436087"/>
+  <path d="M120 198L120 222" fill="none" stroke="#436087" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="link" marker-end="url(#live-branches-436087)"/>
+  <rect x="22" y="230" width="196" height="167" rx="9" fill="#ffffff" stroke="#b5c8de" stroke-width="1.4"/>
+  <text x="120" y="261" font-size="18" font-weight="680" fill="#102544" text-anchor="middle">Parent</text>
+  <text x="120" y="294" font-size="16" font-weight="630" fill="#214cbe" text-anchor="middle">Input 300</text>
+  <path d="M120 305L120 330" fill="none" stroke="#126c63" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="link" marker-end="url(#live-branches-126c63)"/>
+  <text x="120" y="355" font-size="17" font-weight="660" fill="#102544" text-anchor="middle" class="mono">start:300</text>
+  <text x="120" y="382" font-size="15" font-weight="490" fill="#425576" text-anchor="middle">Private result file</text>
+  <path d="M340 198L340 222" fill="none" stroke="#436087" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="link" marker-end="url(#live-branches-436087)"/>
+  <rect x="242" y="230" width="196" height="167" rx="9" fill="#e3f5f2" stroke="#429e94" stroke-width="1.4"/>
+  <text x="340" y="261" font-size="18" font-weight="680" fill="#102544" text-anchor="middle">Child A</text>
+  <text x="340" y="294" font-size="16" font-weight="630" fill="#214cbe" text-anchor="middle">Input 301</text>
+  <path d="M340 305L340 330" fill="none" stroke="#126c63" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="link" marker-end="url(#live-branches-126c63)"/>
+  <text x="340" y="355" font-size="17" font-weight="660" fill="#102544" text-anchor="middle" class="mono">start:301</text>
+  <text x="340" y="382" font-size="15" font-weight="490" fill="#425576" text-anchor="middle">Private result file</text>
+  <path d="M560 198L560 222" fill="none" stroke="#436087" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="link" marker-end="url(#live-branches-436087)"/>
+  <rect x="462" y="230" width="196" height="167" rx="9" fill="#e3f5f2" stroke="#429e94" stroke-width="1.4"/>
+  <text x="560" y="261" font-size="18" font-weight="680" fill="#102544" text-anchor="middle">Child B</text>
+  <text x="560" y="294" font-size="16" font-weight="630" fill="#214cbe" text-anchor="middle">Input 302</text>
+  <path d="M560 305L560 330" fill="none" stroke="#126c63" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="link" marker-end="url(#live-branches-126c63)"/>
+  <text x="560" y="355" font-size="17" font-weight="660" fill="#102544" text-anchor="middle" class="mono">start:302</text>
+  <text x="560" y="382" font-size="15" font-weight="490" fill="#425576" text-anchor="middle">Private result file</text>
+  <text x="340" y="434" font-size="16" font-weight="550" fill="#425576" text-anchor="middle">Each child has a new command ID and a fresh output cursor.</text>
+</svg>

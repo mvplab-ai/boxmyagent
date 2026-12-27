@@ -1,0 +1,87 @@
+{{- if eq .Values.workspaceNamespace .Release.Namespace }}
+{{- fail "the provider service account must be outside the workload namespace" }}
+{{- end }}
+{{- $ns := .Values.workspaceNamespace }}
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: {{ $ns }}
+  labels:
+    boxmyagent.com/project: {{ .Values.project | quote }}
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/enforce-version: latest
+    pod-security.kubernetes.io/audit: restricted
+    pod-security.kubernetes.io/warn: restricted
+  annotations:
+    helm.sh/resource-policy: keep
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: boxmyagent-capacity
+  namespace: {{ $ns }}
+spec:
+  hard:
+    pods: {{ .Values.quota.sandboxes | quote }}
+    persistentvolumeclaims: {{ .Values.quota.sandboxes | quote }}
+    requests.cpu: {{ .Values.quota.cpu | quote }}
+    limits.cpu: {{ .Values.quota.cpu | quote }}
+    requests.memory: {{ .Values.quota.memoryMi }}Mi
+    limits.memory: {{ .Values.quota.memoryMi }}Mi
+    requests.ephemeral-storage: {{ mul .Values.quota.sandboxes 256 }}Mi
+    limits.ephemeral-storage: {{ mul .Values.quota.sandboxes 256 }}Mi
+    requests.storage: {{ .Values.quota.storageMi }}Mi
+    services: "0"
+    secrets: "0"
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: boxmyagent-offline
+  namespace: {{ $ns }}
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+  ingress: []
+  egress: []
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: sandbox-workload
+  namespace: {{ $ns }}
+automountServiceAccountToken: false
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ .Values.providerAccount }}
+  namespace: {{ .Release.Namespace }}
+automountServiceAccountToken: false
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: boxmyagent-provider
+  namespace: {{ $ns }}
+rules:
+  - apiGroups: [""]
+    resources: [pods, persistentvolumeclaims]
+    verbs: [get, list, create, delete]
+  - apiGroups: [""]
+    resources: [pods/attach]
+    verbs: [get, create]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: boxmyagent-provider
+  namespace: {{ $ns }}
+subjects:
+  - kind: ServiceAccount
+    name: {{ .Values.providerAccount }}
+    namespace: {{ .Release.Namespace }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: boxmyagent-provider

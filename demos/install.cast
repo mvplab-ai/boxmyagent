@@ -1,0 +1,13 @@
+{"version": 2, "width": 86, "height": 22, "title": "BoxMyAgent • Install and check the client • Local terminal capture", "env": {"TERM": "xterm-256color", "SHELL": "/bin/bash"}}
+[0, "o", "\r\n$ dest=$(mktemp -d)\r\n  ls -1 bin/boxmyagent bin/boxmyagent-mcp\r\n"]
+[0.461, "o", "bin/boxmyagent\r\n"]
+[0.461, "o", "bin/boxmyagent-mcp\r\n"]
+[2.361, "o", "\r\n$ python3 -I -B scripts/install.py client \\\r\n    --prefix \"$dest\" | tail -1\r\n  ls -1 \"$dest/bin\"\r\n"]
+[2.908, "o", "PASS client installation\r\n"]
+[2.913, "o", "boxmyagent\r\n"]
+[2.913, "o", "boxmyagent-mcp\r\n"]
+[4.813, "o", "\r\n$ python3 -I -B scripts/install.py client \\\r\n    --prefix \"$dest\" --check\r\n"]
+[5.355, "o", "PASS client installation\r\n"]
+[7.264, "o", "\r\n$ \"$dest/bin/boxmyagent\" --help | sed -n '1p'\r\n"]
+[7.842, "o", "boxmyagent [--json] COMMAND [options]\r\n"]
+[9.744, "o", "\r\n"]

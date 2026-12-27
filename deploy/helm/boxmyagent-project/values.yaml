@@ -1,0 +1,14 @@
+# Use one release per project, installed in a trusted control namespace.
+# The separate workload namespace below must be new and dedicated to it.
+project: demo
+workspaceNamespace: boxmyagent-demo
+providerAccount: boxmyagent-controller-demo
+runtimeClass: boxmyagent-isolated
+storageClass: csi-rwop
+# Leave empty to deny all Pod and PVC provisioning. Supply reviewed digests.
+images: []
+quota:
+  sandboxes: 8
+  cpu: 8
+  memoryMi: 8192
+  storageMi: 81920

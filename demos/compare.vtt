@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000 line:2%
+Prepare a flat shipping charge · The guide makes two copies of the same cart. The first candidate always adds 3, even for free shipping.
+
+00:00:10.000 --> 00:00:18.000 line:2%
+Use the shipping argument · The second candidate uses the supplied amount. Both copies have the same zero and three unit test cases.
+
+00:00:18.000 --> 00:00:25.000 line:2%
+Submit the two copies · Each detached submission gets its own run ID. Keep each ID with the name of its patch.
+
+00:00:25.000 --> 00:00:32.000 line:2%
+Compare the failures and cleanup · The flat fee breaks free shipping. Using the supplied amount passes both tests. Both workspaces are gone.

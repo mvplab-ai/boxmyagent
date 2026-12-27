@@ -1,0 +1,135 @@
+{{- $ns := .Values.workspaceNamespace }}
+{{- $actor := printf "system:serviceaccount:%s:%s" .Release.Namespace .Values.providerAccount }}
+{{- range $kind := list "pods" "persistentvolumeclaims" }}
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: {{ $ns }}.{{ $kind }}.boxmyagent.com
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: [CREATE]
+        resources: [{{ $kind }}]
+        scope: Namespaced
+  variables:
+    - name: s
+      expression: object.spec
+    {{- if eq $kind "pods" }}
+    - name: guest
+      expression: object.spec.containers[0]
+    - name: mounts
+      expression: variables.guest.volumeMounts
+    - name: limits
+      expression: variables.guest.resources.limits
+    {{- end }}
+  validations:
+    - expression: >-
+        {{ not (empty $.Values.images) }} &&
+        request.userInfo.username == {{ $actor | toJson }} &&
+        object.metadata.name.matches('^boxmyagent-[0-9a-f]{40}$') &&
+        object.metadata.labels['boxmyagent.com/project'] == {{ $.Values.project | toJson }} &&
+        object.metadata.labels['app.kubernetes.io/name'] == 'boxmyagent' &&
+        object.metadata.labels['boxmyagent.com/id'].matches('^sb_[a-zA-Z0-9_-]{1,60}$') &&
+        object.metadata.annotations['boxmyagent.com/owner'].matches('^[a-f0-9]{64}$')
+      message: "BoxMyAgent requires an enabled provider and project-scoped identity"
+    {{- if eq $kind "pods" }}
+    - expression: >-
+        variables.s.runtimeClassName == {{ $.Values.runtimeClass | toJson }} &&
+        variables.s.serviceAccountName == 'sandbox-workload' &&
+        !variables.s.automountServiceAccountToken && !variables.s.enableServiceLinks &&
+        variables.s.restartPolicy == 'Never' &&
+        (!has(variables.s.nodeName) || variables.s.nodeName == '') &&
+        (!has(variables.s.os) || variables.s.os.name == 'linux') &&
+        (!has(variables.s.schedulerName) || variables.s.schedulerName == 'default-scheduler') &&
+        (!has(variables.s.imagePullSecrets) || variables.s.imagePullSecrets.size() == 0) &&
+        !has(variables.s.hostAliases) && !has(variables.s.affinity) &&
+        (!has(variables.s.hostPID) || !variables.s.hostPID) &&
+        (!has(variables.s.hostIPC) || !variables.s.hostIPC) &&
+        (!has(variables.s.hostNetwork) || !variables.s.hostNetwork) &&
+        (!has(variables.s.shareProcessNamespace) || !variables.s.shareProcessNamespace)
+      message: "BoxMyAgent requires the isolated runtime, workload account and private host boundary"
+    - expression: >-
+        variables.s.securityContext.runAsNonRoot &&
+        variables.s.securityContext.runAsUser == 10001 &&
+        variables.s.securityContext.runAsGroup == 10001 &&
+        variables.s.securityContext.fsGroup == 10001 &&
+        variables.s.securityContext.seccompProfile.type == 'RuntimeDefault' &&
+        !has(variables.s.securityContext.sysctls) && !has(variables.s.securityContext.supplementalGroups) &&
+        variables.s.containers.size() == 1 &&
+        !has(variables.s.initContainers) && !has(variables.s.ephemeralContainers) &&
+        variables.guest.name == 'guest' && variables.guest.stdin &&
+        (!has(variables.guest.tty) || !variables.guest.tty) &&
+        !variables.guest.securityContext.allowPrivilegeEscalation &&
+        variables.guest.securityContext.readOnlyRootFilesystem &&
+        variables.guest.securityContext.capabilities.drop == ['ALL'] &&
+        !has(variables.guest.securityContext.capabilities.add) &&
+        !has(variables.guest.securityContext.runAsUser) && !has(variables.guest.securityContext.runAsGroup) &&
+        !has(variables.guest.securityContext.seccompProfile) &&
+        (!has(variables.guest.securityContext.privileged) || !variables.guest.securityContext.privileged)
+      message: "BoxMyAgent requires a single restricted guest"
+    - expression: >-
+        object.metadata.labels['boxmyagent.com/generation'].matches('^[1-9][0-9]*$') &&
+        object.metadata.labels['boxmyagent.com/instance'].matches('^[a-zA-Z0-9_-]{1,63}$') &&
+        variables.guest.image in {{ $.Values.images | toJson }} &&
+        variables.guest.command == ['/usr/local/bin/boxmyagent-guest'] &&
+        variables.guest.args.size() == 2 && variables.guest.args[0] == object.metadata.annotations['boxmyagent.com/owner'] &&
+        variables.guest.args[1] == 'false' &&
+        !has(variables.guest.lifecycle) && !has(variables.guest.ports) &&
+        !has(variables.guest.readinessProbe) && !has(variables.guest.livenessProbe) && !has(variables.guest.startupProbe) &&
+        !has(variables.guest.envFrom) && variables.guest.env.size() == 1 &&
+        variables.guest.env[0].name == 'BOXMYAGENT_POD_UID' &&
+        variables.guest.env[0].valueFrom.fieldRef.apiVersion == 'v1' &&
+        variables.guest.env[0].valueFrom.fieldRef.fieldPath == 'metadata.uid'
+      message: "BoxMyAgent requires the approved offline guest image, command and UID field"
+    - expression: >-
+        variables.s.volumes.size() == 2 &&
+        variables.s.volumes.exists(v, v.name == 'workspace' && has(v.persistentVolumeClaim) &&
+          v.persistentVolumeClaim.claimName == object.metadata.name &&
+          (!has(v.persistentVolumeClaim.readOnly) || !v.persistentVolumeClaim.readOnly)) &&
+        variables.s.volumes.exists(v, v.name == 'tmp' && has(v.emptyDir) &&
+          quantity(v.emptyDir.sizeLimit).compareTo(quantity('128Mi')) == 0) &&
+        !has(variables.guest.volumeDevices) &&
+        variables.mounts.size() == 2 &&
+        variables.mounts.all(m, !has(m.subPath) && !has(m.subPathExpr) && !has(m.mountPropagation) &&
+          (!has(m.readOnly) || !m.readOnly) &&
+          ((m.name == 'workspace' && m.mountPath == '/workspace') || (m.name == 'tmp' && m.mountPath == '/tmp')))
+      message: "BoxMyAgent requires its own matching workspace claim and bounded temporary directory"
+    - expression: >-
+        variables.guest.resources.requests == variables.limits &&
+        variables.limits.size() == 3 &&
+        quantity(variables.limits['cpu']).isInteger() &&
+        quantity(variables.limits['cpu']).isGreaterThan(quantity('0')) &&
+        !quantity(variables.limits['cpu']).isGreaterThan(quantity('{{ $.Values.quota.cpu }}')) &&
+        !quantity(variables.limits['memory']).isLessThan(quantity('64Mi')) &&
+        !quantity(variables.limits['memory']).isGreaterThan(quantity('{{ $.Values.quota.memoryMi }}Mi')) &&
+        quantity(variables.limits['ephemeral-storage']).compareTo(quantity('256Mi')) == 0
+      message: "BoxMyAgent requires matching CPU, memory and ephemeral storage requests and limits"
+    {{- else }}
+    - expression: >-
+        variables.s.storageClassName == {{ $.Values.storageClass | toJson }} &&
+        variables.s.accessModes == ['ReadWriteOncePod'] &&
+        variables.s.volumeMode == 'Filesystem' &&
+        !has(variables.s.selector) && !has(variables.s.dataSource) && !has(variables.s.dataSourceRef) &&
+        (!has(variables.s.volumeName) || variables.s.volumeName == '') &&
+        variables.s.resources.requests.size() == 1 &&
+        !quantity(variables.s.resources.requests['storage']).isLessThan(quantity('64Mi')) &&
+        !quantity(variables.s.resources.requests['storage']).isGreaterThan(quantity('{{ $.Values.quota.storageMi }}Mi'))
+      message: "BoxMyAgent requires an empty dynamically provisioned single-Pod CSI workspace"
+    {{- end }}
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: {{ $ns }}.{{ $kind }}.boxmyagent.com
+spec:
+  policyName: {{ $ns }}.{{ $kind }}.boxmyagent.com
+  validationActions: [Deny]
+  matchResources:
+    namespaceSelector:
+      matchLabels:
+        kubernetes.io/metadata.name: {{ $ns }}
+{{- end }}

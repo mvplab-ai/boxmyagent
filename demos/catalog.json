@@ -1,0 +1,1758 @@
+[
+  {
+    "id": "first-run",
+    "title": "Fix a failing cart test",
+    "guide": "quickstart",
+    "summary": "Find the missing shipping charge, save the failed report and rerun the corrected cart.",
+    "kind": "linux",
+    "evidence": "website/pages/quickstart.md",
+    "steps": [
+      {
+        "title": "What will Linux receive?",
+        "command": "boxmyagent sync-plan | jq -r '.largest[].path'",
+        "output": "README.md\nrun_tests.py\ntests/test_total.py\n.boxmyagentignore",
+        "note": "Free shipping hides the bug. Preview the files before sending the cart to a Linux sandbox.",
+        "at": "00:00",
+        "elapsed_ms": 12,
+        "exit_code": 0
+      },
+      {
+        "title": "The cart forgets shipping",
+        "command": "boxmyagent run --collect reports/tests.xml -- \\\n  python3 -B run_tests.py 2>&1 | tee ../run.log |\n  grep -E 'Uploading|^AssertionError|^FAILED|exit 1'",
+        "output": "Uploading 4 files (4539 bytes)\nAssertionError: 12 != 15\nFAILED (failures=1)\nrun_A    failed    exit 1    artifacts saved    cleanup removed",
+        "note": "Five plus seven is twelve. Shipping adds three. The failing assertion exposes the missing charge.",
+        "at": "00:12",
+        "elapsed_ms": 518,
+        "exit_code": 1
+      },
+      {
+        "title": "The report outlives the guest",
+        "command": "boxmyagent status \"$run\" |\n  jq '{state, artifact_status, cleanup_status}'",
+        "output": "{\n  \"state\": \"failed\",\n  \"artifact_status\": \"saved\",\n  \"cleanup_status\": \"removed\"\n}",
+        "note": "The process failed. The controller saved the XML and removed the temporary workspace.",
+        "at": "00:20",
+        "elapsed_ms": 13,
+        "exit_code": 0
+      },
+      {
+        "title": "Read the original report",
+        "command": "boxmyagent artifacts \"$run\" --out test-results >/dev/null\ngrep -oE 'tests=\"[0-9]+\"|failures=\"[0-9]+\"' \\\n  test-results/reports/tests.xml",
+        "output": "tests=\"2\"\nfailures=\"1\"",
+        "note": "This XML came back from the run you just saw. Two tests ran and one failed.",
+        "at": "00:27",
+        "elapsed_ms": 21,
+        "exit_code": 0
+      },
+      {
+        "title": "Add shipping and rerun",
+        "command": "sed -i.bak 's/sum(prices)/sum(prices) + shipping/' \\\n  tests/test_total.py\nboxmyagent run --collect reports/tests.xml -- \\\n  python3 -B run_tests.py 2>&1 | tail -4",
+        "output": "Ran 2 tests in 0.000s\n\nOK\nrun_B    succeeded    exit 0    artifacts saved    cleanup removed",
+        "note": "Both the paid order and the free order now pass. The new run has a separate report.",
+        "at": "00:34",
+        "elapsed_ms": 493,
+        "exit_code": 0
+      }
+    ],
+    "duration": "00:42",
+    "group": "First run",
+    "capture": "Linux terminal capture"
+  },
+  {
+    "id": "install",
+    "title": "Install and check the client",
+    "guide": "install",
+    "summary": "Install the CLI and MCP adapter in a temporary directory. Verify both before connecting to a controller.",
+    "kind": "local",
+    "evidence": "scripts/install.py",
+    "steps": [
+      {
+        "title": "Choose a private destination",
+        "command": "dest=$(mktemp -d)\nls -1 bin/boxmyagent bin/boxmyagent-mcp",
+        "output": "bin/boxmyagent\nbin/boxmyagent-mcp",
+        "note": "Start at the checkout root. If the two executables are missing, run make cli first.",
+        "at": "00:00",
+        "elapsed_ms": 11,
+        "exit_code": 0
+      },
+      {
+        "title": "Install from the local build",
+        "command": "python3 -I -B scripts/install.py client \\\n  --prefix \"$dest\" | tail -1\nls -1 \"$dest/bin\"",
+        "output": "PASS client installation\nboxmyagent\nboxmyagent-mcp",
+        "note": "The installer copies the tools under your chosen prefix. No administrator privileges are needed.",
+        "at": "00:09",
+        "elapsed_ms": 102,
+        "exit_code": 0
+      },
+      {
+        "title": "Check the installed bytes",
+        "command": "python3 -I -B scripts/install.py client \\\n  --prefix \"$dest\" --check",
+        "output": "PASS client installation",
+        "note": "A successful check confirms the installed files match the selected build.",
+        "at": "00:17",
+        "elapsed_ms": 101,
+        "exit_code": 0
+      },
+      {
+        "title": "Use that exact executable",
+        "command": "\"$dest/bin/boxmyagent\" --help | sed -n '1p'",
+        "output": "boxmyagent [--json] COMMAND [options]",
+        "note": "Keep this directory on PATH while testing. Use doctor after configuring the service URL and project key.",
+        "at": "00:24",
+        "elapsed_ms": 130,
+        "exit_code": 0
+      }
+    ],
+    "duration": "00:31",
+    "group": "First run",
+    "capture": "Local terminal capture"
+  },
+  {
+    "id": "linux-host",
+    "title": "Start a private Linux controller",
+    "guide": "self-host",
+    "summary": "Trace a trusted checkout through a disposable Linux controller, from private state to a saved test report.",
+    "kind": "linux",
+    "evidence": "website/pages/quickstart.md",
+    "steps": [
+      {
+        "title": "Isolate the controller state",
+        "command": "state=$(mktemp -d)\nboxmyagentd init --data \"$state/data\" \\\n  --master-key \"$state/master\" > \"$state/key\"\nls -1 \"$state/data\"",
+        "output": "boxes\ncontroller.sqlite",
+        "note": "A new private directory holds the database. The project key stays outside the checkout.",
+        "at": "00:00",
+        "elapsed_ms": 19,
+        "exit_code": 0
+      },
+      {
+        "title": "Listen only on loopback",
+        "command": "boxmyagentd serve --backend local --dev \\\n  --data \"$state/data\" --master-key \"$state/master\" \\\n  --listen \"$listen\" > \"$state/log\" 2>&1 &\npid=$! && wait_ready",
+        "output": "LISTEN 127.0.0.1:PORT\nlocal\ndevelopment namespaces",
+        "note": "The readiness helper checks the loopback listener and identifies the active Linux backend.",
+        "at": "00:09",
+        "elapsed_ms": 236,
+        "exit_code": 0
+      },
+      {
+        "title": "Check the upload selection",
+        "command": "cd source\nboxmyagent --json doctor | jq -c '{ok,project}'\nboxmyagent --json sync-plan | jq -c '{files,bytes}'",
+        "output": "{\"ok\":true,\"project\":\"default\"}\n{\"files\":4,\"bytes\":4539}",
+        "note": "Check the project and file count before uploading this trusted sample.",
+        "at": "00:17",
+        "elapsed_ms": 16,
+        "exit_code": 0
+      },
+      {
+        "title": "Inspect the intended failure",
+        "command": "boxmyagent --json run --collect reports/tests.xml -- \\\n  python3 -B run_tests.py |\n  jq '{exit_code,artifact_status,cleanup_status}'",
+        "output": "{\n  \"exit_code\": 1,\n  \"artifact_status\": \"saved\",\n  \"cleanup_status\": \"removed\"\n}",
+        "note": "The sample exits with code 1. Its report survives the automatic workspace cleanup.",
+        "at": "00:24",
+        "elapsed_ms": 455,
+        "exit_code": 1
+      }
+    ],
+    "duration": "00:32",
+    "group": "First run",
+    "capture": "Linux terminal capture"
+  },
+  {
+    "id": "troubleshoot",
+    "title": "Resolve a generation mismatch",
+    "guide": "troubleshooting",
+    "summary": "Use a harmless read to see why a stale request fails. Check the right generation before sending work.",
+    "kind": "linux",
+    "evidence": "website/pages/http-walkthrough.md",
+    "steps": [
+      {
+        "title": "Read the current workspace",
+        "command": "boxmyagent --json status \"$box\" |\n  jq '{id,state,generation,network}'",
+        "output": "{\n  \"id\": \"sb_A\",\n  \"state\": \"running\",\n  \"generation\": 1,\n  \"network\": \"none\"\n}",
+        "note": "Read the immutable ID and generation before using a guarded request.",
+        "at": "00:00",
+        "elapsed_ms": 6,
+        "exit_code": 0
+      },
+      {
+        "title": "Try the wrong generation",
+        "command": "python3 http-demo.py read \"$box\" --generation 2",
+        "output": "HTTP 412 Precondition Failed\ngeneration_changed",
+        "note": "The helper sends a read with If-Match set to generation 2. No files change during this test.",
+        "at": "00:09",
+        "elapsed_ms": 178,
+        "exit_code": 1
+      },
+      {
+        "title": "Repeat one verified submission",
+        "command": "python3 http-demo.py submit \"$box\" | tee first\npython3 http-demo.py submit \"$box\" | tee again\ncmp first again",
+        "output": "run_A cmd_A\nrun_A cmd_A",
+        "note": "The helper submits identical input and a saved request key twice. Compare both job IDs before retrying.",
+        "at": "00:16",
+        "elapsed_ms": 380,
+        "exit_code": 0
+      },
+      {
+        "title": "Verify the saved answer",
+        "command": "boxmyagent rm \"$box\" >/dev/null\nboxmyagent --json artifacts \"$run\" --out results |\n  jq -r '.items[].path'\ncat results/answer.txt",
+        "output": "Operation op_A\nanswer.txt\n42",
+        "note": "The CLI verifies downloaded bytes. The saved answer remains available after the sandbox is removed.",
+        "at": "00:24",
+        "elapsed_ms": 15,
+        "exit_code": 0
+      }
+    ],
+    "duration": "00:32",
+    "group": "First run",
+    "capture": "Linux terminal capture"
+  },
+  {
+    "id": "compare",
+    "title": "Compare two candidate fixes",
+    "guide": "compare-runs",
+    "summary": "Test a flat shipping fee and the actual fee in separate workspaces, then compare the XML reports.",
+    "kind": "linux",
+    "evidence": "website/pages/compare-runs.md",
+    "steps": [
+      {
+        "title": "Prepare a flat shipping charge",
+        "command": "pair=$(mktemp -d)\npython3 -B prepare.py \"$pair\"\nfile=tests/test_total.py\ngrep 'return sum' \"$pair/flat/$file\"",
+        "output": "    return sum(prices) + 3",
+        "note": "The guide makes two copies of the same cart. The first candidate always adds 3, even for free shipping.",
+        "at": "00:00",
+        "elapsed_ms": 52,
+        "exit_code": 0
+      },
+      {
+        "title": "Use the shipping argument",
+        "command": "grep 'return sum' \"$pair/actual/$file\"\ngrep 'shipping=' \"$pair/actual/$file\"",
+        "output": "    return sum(prices) + shipping\n        self.assertEqual(total([5, 7], shipping=0), 12)\n        self.assertEqual(total([5, 7], shipping=3), 15)",
+        "note": "The second candidate uses the supplied amount. Both copies have the same zero and three unit test cases.",
+        "at": "00:10",
+        "elapsed_ms": 9,
+        "exit_code": 0
+      },
+      {
+        "title": "Submit the two copies",
+        "command": "for name in flat actual; do\n  boxmyagent run --detach --source \"$pair/$name\" \\\n    --collect reports/tests.xml -- python3 -B run_tests.py \\\n    2>\"$name.log\" | tee \"$pair/$name.id\"; done",
+        "output": "run_A\nrun_B",
+        "note": "Each detached submission gets its own run ID. Keep each ID with the name of its patch.",
+        "at": "00:18",
+        "elapsed_ms": 134,
+        "exit_code": 0
+      },
+      {
+        "title": "Compare the failures and cleanup",
+        "command": "python3 -B compare.py \"$pair\"",
+        "output": "flat 1 ['test_free_shipping'] removed\nactual 0 [] removed",
+        "note": "The flat fee breaks free shipping. Using the supplied amount passes both tests. Both workspaces are gone.",
+        "at": "00:25",
+        "elapsed_ms": 322,
+        "exit_code": 0
+      }
+    ],
+    "duration": "00:32",
+    "group": "First run",
+    "capture": "Linux terminal capture"
+  },
+  {
+    "id": "workspace",
+    "title": "Sync and pull one file",
+    "guide": "workspaces",
+    "summary": "Push a five-byte change to a named workspace, inspect a remote edit and bring it home.",
+    "kind": "linux",
+    "evidence": "examples/smoke.sh",
+    "steps": [
+      {
+        "title": "Warm up the checkout",
+        "command": "boxmyagent --json warmup --name cart |\n  jq -M '{sandbox_id, written}'",
+        "output": "{\n  \"sandbox_id\": \"sb_A\",\n  \"written\": 4\n}",
+        "note": "Warmup copies the checkout into a named workspace that stays available for the next edit.",
+        "at": "00:00",
+        "elapsed_ms": 43,
+        "exit_code": 0
+      },
+      {
+        "title": "Send only the changed bytes",
+        "command": "printf local > note.txt\nboxmyagent --json sync --id cart | jq -M '{bytes, written}'",
+        "output": "{\n  \"bytes\": 5,\n  \"written\": 1\n}",
+        "note": "The original four files are unchanged. Only the new five-byte file needs uploading.",
+        "at": "00:09",
+        "elapsed_ms": 22,
+        "exit_code": 0
+      },
+      {
+        "title": "Preview the guest edit",
+        "command": "boxmyagent --json exec cart -- \\\n  sh -c 'echo remote > note.txt' >/dev/null\nplan=$(boxmyagent pull cart --preview)\njq -Mr '.preview_id, .changes[].path' <<< \"$plan\"",
+        "output": "preview_A\nnote.txt",
+        "note": "The guest edits note.txt. Review its path and the preview ID before changing your local copy.",
+        "at": "00:16",
+        "elapsed_ms": 259,
+        "exit_code": 0
+      },
+      {
+        "title": "Apply the reviewed change",
+        "command": "id=$(jq -r .preview_id <<< \"$plan\")\nboxmyagent pull cart --apply \"$id\" | jq -Mr '.changes[].path'\ncat note.txt",
+        "output": "note.txt\nremote",
+        "note": "Use the returned preview ID to bring back exactly the change you inspected.",
+        "at": "00:24",
+        "elapsed_ms": 28,
+        "exit_code": 0
+      },
+      {
+        "title": "Release the workspace",
+        "command": "boxmyagent --json rm cart | jq -Mr .state\nboxmyagent list | jq -M .items",
+        "output": "succeeded\n[]",
+        "note": "Remove the named workspace when the local copy is complete.",
+        "at": "00:31",
+        "elapsed_ms": 27,
+        "exit_code": 0
+      }
+    ],
+    "duration": "00:38",
+    "group": "Sandboxes and files",
+    "capture": "Linux terminal capture"
+  },
+  {
+    "id": "file-ops",
+    "title": "Protect a file from stale edits",
+    "guide": "files-and-artifacts",
+    "summary": "Edit a guest file, compare its version and see a stale write refused.",
+    "kind": "linux",
+    "evidence": "website/pages/files-and-artifacts.md",
+    "steps": [
+      {
+        "title": "Write a short note",
+        "command": "boxmyagent --json create --name docs | jq -Mr .state\nprintf draft | boxmyagent files write docs --path note |\n  jq -M '{size, hash: .hash[:10]}'",
+        "output": "succeeded\n{\n  \"size\": 5,\n  \"hash\": \"7743ce348d\"\n}",
+        "note": "The write returns a size and a hash. Here we display the first ten characters to identify this version.",
+        "at": "00:00",
+        "elapsed_ms": 43,
+        "exit_code": 0
+      },
+      {
+        "title": "Require the original hash",
+        "command": "hash=$(printf draft | shasum -a 256 | cut -c1-64)\nprintf ready | boxmyagent files write docs \\\n  --path note --expected-hash \"$hash\" >/dev/null\nboxmyagent files read docs --path note",
+        "output": "ready",
+        "note": "The original hash matches, so the controller accepts the new contents.",
+        "at": "00:11",
+        "elapsed_ms": 52,
+        "exit_code": 0
+      },
+      {
+        "title": "Try a stale write",
+        "command": "printf stale | boxmyagent files write docs \\\n  --path note --expected-hash \"$hash\"",
+        "output": "workspace_error: expected_hash mismatch",
+        "note": "The old hash now refers to an earlier version. The controller refuses to overwrite the new one.",
+        "at": "00:18",
+        "elapsed_ms": 15,
+        "exit_code": 125
+      },
+      {
+        "title": "Check the winning edit",
+        "command": "boxmyagent files read docs --path note && echo\nboxmyagent --json rm docs | jq -Mr .state",
+        "output": "ready\nsucceeded",
+        "note": "Read the current file before deciding whether another edit is still necessary.",
+        "at": "00:25",
+        "elapsed_ms": 30,
+        "exit_code": 0
+      }
+    ],
+    "duration": "00:32",
+    "group": "Sandboxes and files",
+    "capture": "Linux terminal capture"
+  },
+  {
+    "id": "artifacts",
+    "title": "Verify a collected result",
+    "guide": "files-and-artifacts",
+    "summary": "Keep a computed total after cleanup and compare the downloaded bytes with the recorded digest.",
+    "kind": "linux",
+    "evidence": "website/pages/files-and-artifacts.md",
+    "steps": [
+      {
+        "title": "Collect the guest calculation",
+        "command": "result=$(boxmyagent --json run --collect total.txt -- \\\n  sh -c 'echo $((5+7+3)) > total.txt')\njq -M '{run_id, exit_code, cleanup_status}' <<< \"$result\"",
+        "output": "{\n  \"run_id\": \"run_A\",\n  \"exit_code\": 0,\n  \"cleanup_status\": \"removed\"\n}",
+        "note": "The command writes its answer to a file. Collect it before the temporary sandbox is removed.",
+        "at": "00:00",
+        "elapsed_ms": 280,
+        "exit_code": 0
+      },
+      {
+        "title": "Read the saved inventory",
+        "command": "run=$(jq -r .run_id <<< \"$result\")\nboxmyagent artifacts \"$run\" | jq -M '.items[] | {path,bytes}'",
+        "output": "{\n  \"path\": \"total.txt\",\n  \"bytes\": 3\n}",
+        "note": "The saved file has two digits and a newline. The inventory also records its SHA-256 hash.",
+        "at": "00:10",
+        "elapsed_ms": 21,
+        "exit_code": 0
+      },
+      {
+        "title": "Download to a fresh directory",
+        "command": "boxmyagent artifacts \"$run\" --out saved |\n  jq -Mr '.items[].path'\ncat saved/total.txt",
+        "output": "total.txt\n15",
+        "note": "The original sandbox is gone. The run ID still locates the collected file.",
+        "at": "00:17",
+        "elapsed_ms": 20,
+        "exit_code": 0
+      },
+      {
+        "title": "Check the bytes",
+        "command": "boxmyagent artifacts \"$run\" |\n  jq -r '.items[] | \"\\(.hash)  saved/\\(.path)\"' |\n  shasum -a 256 -c -",
+        "output": "saved/total.txt: OK",
+        "note": "The checker reads the full digest from the artifact inventory and verifies the local file byte for byte.",
+        "at": "00:24",
+        "elapsed_ms": 23,
+        "exit_code": 0
+      }
+    ],
+    "duration": "00:31",
+    "group": "Sandboxes and files",
+    "capture": "Linux terminal capture"
+  },
+  {
+    "id": "snapshot",
+    "title": "Restore a saved workspace",
+    "guide": "files-vs-live",
+    "summary": "Capture a files snapshot, change the workspace and restore the saved version.",
+    "kind": "linux",
+    "evidence": "website/pages/lifecycle.md",
+    "steps": [
+      {
+        "title": "Write the initial version",
+        "command": "boxmyagent --json create --name draft | jq -Mr .state\necho v1 | boxmyagent files write draft --path version \\\n  >/dev/null\nboxmyagent files read draft --path version",
+        "output": "succeeded\nv1",
+        "note": "Start with one idle workspace and a known file value.",
+        "at": "00:00",
+        "elapsed_ms": 57,
+        "exit_code": 0
+      },
+      {
+        "title": "Capture the files",
+        "command": "snap=$(boxmyagent --json snapshot draft --kind files)\njq -M '{id, state}' <<< \"$snap\"",
+        "output": "{\n  \"id\": \"snap_A\",\n  \"state\": \"succeeded\"\n}",
+        "note": "Save the snapshot ID. It identifies the workspace files at this point in time.",
+        "at": "00:09",
+        "elapsed_ms": 22,
+        "exit_code": 0
+      },
+      {
+        "title": "Make a later change",
+        "command": "echo v2 | boxmyagent files write draft --path version \\\n  >/dev/null\nboxmyagent files read draft --path version",
+        "output": "v2",
+        "note": "The workspace now differs from the saved copy. Reset will discard this newer edit.",
+        "at": "00:16",
+        "elapsed_ms": 28,
+        "exit_code": 0
+      },
+      {
+        "title": "Restore the original value",
+        "command": "id=$(jq -r .id <<< \"$snap\")\nboxmyagent --json reset draft --snapshot \"$id\" |\n  jq -M '{state, generation}'\nboxmyagent files read draft --path version",
+        "output": "{\n  \"state\": \"succeeded\",\n  \"generation\": 2\n}\nv1",
+        "note": "The workspace keeps its ID and advances its generation. Refresh that number before the next write.",
+        "at": "00:23",
+        "elapsed_ms": 47,
+        "exit_code": 0
+      },
+      {
+        "title": "Retire both resources",
+        "command": "boxmyagent snapshot-rm \"$id\"\nboxmyagent --json rm draft | jq -Mr .state\nboxmyagent snapshots | jq -M .items",
+        "output": "{}\nsucceeded\n[]",
+        "note": "A snapshot has its own lifetime. Remove it separately from the workspace.",
+        "at": "00:32",
+        "elapsed_ms": 54,
+        "exit_code": 0
+      }
+    ],
+    "duration": "00:39",
+    "group": "Sandboxes and files",
+    "capture": "Linux terminal capture"
+  },
+  {
+    "id": "files-fork",
+    "title": "Try two edits in separate copies",
+    "guide": "files-vs-live",
+    "summary": "Create two file-only sandboxes from one parent and verify that all three keep independent changes.",
+    "kind": "linux",
+    "evidence": "website/pages/files-vs-live.md",
+    "steps": [
+      {
+        "title": "Create the starting file",
+        "command": "boxmyagent --json create --name base | jq -Mr .id\necho base | boxmyagent files write base --path plan \\\n  >/dev/null\nboxmyagent files read base --path plan",
+        "output": "sb_A\nbase",
+        "note": "An idle parent and two free slots are enough for this experiment.",
+        "at": "00:00",
+        "elapsed_ms": 59,
+        "exit_code": 0
+      },
+      {
+        "title": "Fork the files twice",
+        "command": "fork=$(boxmyagent --json fork base --mode files --count 2)\njq -Mr '.children[] | [.id,.network] | join(\"  \")' <<< \"$fork\"",
+        "output": "sb_B  none\nsb_C  none",
+        "note": "The two IDs identify independent children. Each has networking set to none.",
+        "at": "00:09",
+        "elapsed_ms": 45,
+        "exit_code": 0
+      },
+      {
+        "title": "Choose a different edit in each",
+        "command": "echo blue | boxmyagent files write \"$left\" --path plan |\n  jq -Mr .size\necho gold | boxmyagent files write \"$right\" --path plan |\n  jq -Mr .size",
+        "output": "5\n5",
+        "note": "Use the first ID for left and the second for right. Each write stores four letters and a newline.",
+        "at": "00:16",
+        "elapsed_ms": 35,
+        "exit_code": 0
+      },
+      {
+        "title": "Read back all three values",
+        "command": "boxmyagent files read base --path plan\nboxmyagent files read \"$left\" --path plan\nboxmyagent files read \"$right\" --path plan",
+        "output": "base\nblue\ngold",
+        "note": "The parent still holds its starting value. Each child kept only its own edit.",
+        "at": "00:24",
+        "elapsed_ms": 40,
+        "exit_code": 0
+      },
+      {
+        "title": "Remove the three workspaces",
+        "command": "boxmyagent --json rm \"$left\" | jq -Mr .state\nboxmyagent --json rm \"$right\" | jq -Mr .state\nboxmyagent --json rm base | jq -Mr .state\nboxmyagent list | jq -M .items",
+        "output": "succeeded\nsucceeded\nsucceeded\n[]",
+        "note": "Match each child ID to its fork receipt before removing it. Remove the parent last.",
+        "at": "00:31",
+        "elapsed_ms": 66,
+        "exit_code": 0
+      }
+    ],
+    "duration": "00:39",
+    "group": "Sandboxes and files",
+    "capture": "Linux terminal capture"
+  },
+  {
+    "id": "live-fork",
+    "title": "Branch a running Python process",
+    "guide": "live-forks",
+    "summary": "A prior Firecracker trial sent different queries to a parent and two copies of the same running interpreter.",
+    "kind": "hardware",
+    "evidence": "proof/firecracker/live.py",
+    "steps": [
+      {
+        "title": "Recorded evidence · Python fork",
+        "command": "log=archive/live.log\ngrep -m1 '^PASS booted' \"$log\"\ngrep -E '^(index|nonce) =' proof/firecracker/live.py |\n  fold -s -w 58",
+        "output": "PASS booted offline microVM\nindex = {str(i):\nhashlib.sha256(str(i).encode()).hexdigest() for i in\nrange(6000)}\nnonce = os.urandom(24).hex()",
+        "note": "The earlier KVM trial loaded a 6,000-entry Python index and a random value before the fork.",
+        "at": "00:00",
+        "elapsed_ms": 19,
+        "exit_code": 0
+      },
+      {
+        "title": "Check the branch decisions",
+        "command": "grep '^PASS committed' \"$log\"",
+        "output": "PASS committed 1 staged children in 20.310s\nPASS committed 2 staged children in 21.394s\nPASS committed 4 staged children in 24.212s",
+        "note": "Two children took 21.394 seconds to commit in this run. These are individual observations.",
+        "at": "00:10",
+        "elapsed_ms": 11,
+        "exit_code": 0
+      },
+      {
+        "title": "Send different queries",
+        "command": "sed -n 's/^    queries =/queries =/p' \\\n  proof/firecracker/live.py\ngrep -A1 '^PASS committed 2' \"$log\" |\n  tail -1 | fold -s -w 54",
+        "output": "queries = {box: str(n+300) for n, box in enumerate(jobs)}\nPASS preserved PID, random memory, open file offsets\nand index across independent stdin and logs",
+        "note": "The test assigns 300 to the parent and 301 and 302 to its children. Each input uses a separate command.",
+        "at": "00:17",
+        "elapsed_ms": 22,
+        "exit_code": 0
+      },
+      {
+        "title": "Verify independent file writes",
+        "command": "sed -n '/check(c.read_file(box/s/^ *//p' \\\n  proof/firecracker/live.py | fold -s -w 49\ngrep -A2 '^PASS committed 2' \"$log\" | tail -1",
+        "output": "check(c.read_file(box, \"result\") ==\n(\"start:\"+q).encode(), \"shared workspace\")\nPASS all live branches removed",
+        "note": "The test checked each result file against its own query, then removed the parent and both children.",
+        "at": "00:25",
+        "elapsed_ms": 21,
+        "exit_code": 0
+      }
+    ],
+    "duration": "00:33",
+    "group": "Sandboxes and files",
+    "capture": "Archived hardware evidence"
+  },
+  {
+    "id": "detach",
+    "title": "Reconnect to a detached run",
+    "guide": "event-streams",
+    "summary": "Start a job, save its run ID and recover output from the same command.",
+    "kind": "linux",
+    "evidence": "website/pages/cli.md",
+    "steps": [
+      {
+        "title": "Start without waiting",
+        "command": "run=$(boxmyagent --json run --detach -- \\\n  sh -c 'echo started && sleep 3 && echo done' |\n  jq -r .run_id)\nprintf '%s\\n' \"$run\"",
+        "output": "run_A",
+        "note": "Copy the run ID. The client can exit while the remote command continues.",
+        "at": "00:00",
+        "elapsed_ms": 79,
+        "exit_code": 0
+      },
+      {
+        "title": "Find the process",
+        "command": "state=$(boxmyagent status \"$run\")\njq -M '{state, command_id}' <<< \"$state\"",
+        "output": "{\n  \"state\": \"running\",\n  \"command_id\": \"cmd_A\"\n}",
+        "note": "Use the run ID for status and the command ID for output.",
+        "at": "00:09",
+        "elapsed_ms": 18,
+        "exit_code": 0
+      },
+      {
+        "title": "Rejoin the original run",
+        "command": "boxmyagent resume-run \"$run\" 2>&1 | tr -s ' '",
+        "output": "cmd_A boxmyagent logs cmd_A --follow\nstarted\ndone\nrun_A succeeded exit 0 artifacts none cleanup removed",
+        "note": "A new client follows the accepted run to completion without submitting the job again.",
+        "at": "00:16",
+        "elapsed_ms": 3091,
+        "exit_code": 0
+      },
+      {
+        "title": "Read it again after cleanup",
+        "command": "cmd=$(jq -r .command_id <<< \"$state\")\nboxmyagent logs \"$cmd\"\nboxmyagent status \"$run\" | jq -M '{cleanup_status}'",
+        "output": "cmd_A    Ctrl+C detaches\nstarted\ndone\n{\n  \"cleanup_status\": \"removed\"\n}",
+        "note": "The saved output remains readable after the temporary workspace is gone.",
+        "at": "00:25",
+        "elapsed_ms": 28,
+        "exit_code": 0
+      }
+    ],
+    "duration": "00:33",
+    "group": "Running commands",
+    "capture": "Linux terminal capture"
+  },
+  {
+    "id": "jobs",
+    "title": "Give the cart tests a job name",
+    "guide": "configuration",
+    "summary": "Put a repeatable command and its report path in boxmyagent.toml, then run the job by name.",
+    "kind": "linux",
+    "evidence": "website/pages/configuration.md",
+    "steps": [
+      {
+        "title": "Read the local recipe",
+        "command": "cat boxmyagent.toml",
+        "output": "version = 1\n[jobs.cart]\nargv = [\"python3\", \"-B\", \"run_tests.py\"]\ncollect = [\"reports/tests.xml\"]",
+        "note": "The cart job stores the Python argument list and the one report path to collect.",
+        "at": "00:00",
+        "elapsed_ms": 3,
+        "exit_code": 0
+      },
+      {
+        "title": "Review the effective settings",
+        "command": "boxmyagent config show --effective |\n  jq -M '.effective | {network, reports: .jobs.cart.collect}'",
+        "output": "{\n  \"network\": \"none\",\n  \"reports\": [\n    \"reports/tests.xml\"\n  ]\n}",
+        "note": "Check the resolved job and network policy before starting a sandbox.",
+        "at": "00:09",
+        "elapsed_ms": 10,
+        "exit_code": 0
+      },
+      {
+        "title": "Launch by name",
+        "command": "log=\"$HOME/cart-job.log\"\nboxmyagent job run cart 2>&1 | tee \"$log\" |\n  grep -E 'resume-run|AssertionError|exit 1' | tr -s ' '",
+        "output": "run_A boxmyagent resume-run run_A\nAssertionError: 12 != 15\nrun_A failed exit 1 artifacts saved cleanup removed",
+        "note": "The recipe ran the expected failing test. Save its run ID so you can inspect this attempt.",
+        "at": "00:16",
+        "elapsed_ms": 275,
+        "exit_code": 1
+      },
+      {
+        "title": "Find the report for this attempt",
+        "command": "run=$(grep 'resume-run' \"$log\" | cut -d' ' -f1)\nboxmyagent artifacts \"$run\" |\n  jq -Mr '.artifact_status, .items[].path'",
+        "output": "saved\nreports/tests.xml",
+        "note": "The saved run identifies this report. Running the job again creates another attempt.",
+        "at": "00:24",
+        "elapsed_ms": 16,
+        "exit_code": 0
+      }
+    ],
+    "duration": "00:31",
+    "group": "Running commands",
+    "capture": "Linux terminal capture"
+  },
+  {
+    "id": "watch",
+    "title": "Catch a conflicting edit",
+    "guide": "workspaces",
+    "summary": "Watch a local checkout while a guest edits the same file. Verify both versions survive the conflict.",
+    "kind": "linux",
+    "evidence": "examples/smoke.sh",
+    "steps": [
+      {
+        "title": "Start from a common file",
+        "command": "echo original > note\nboxmyagent --json warmup --name dev | jq -Mr .sandbox_id\nboxmyagent files read dev --path note",
+        "output": "sb_A\noriginal",
+        "note": "Start with a shared baseline. The local checkout and the named workspace both contain the same word.",
+        "at": "00:00",
+        "elapsed_ms": 154,
+        "exit_code": 0
+      },
+      {
+        "title": "Watch in the background",
+        "command": "log=$(mktemp \"$HOME/watch.XXXXXXXX\")\nboxmyagent watch --id dev -- \\\n  sh -c 'echo guest | tee note && sleep 3' >\"$log\" 2>&1 &\nfor n in {1..3}; do sleep 1; grep guest \"$log\" && break; done",
+        "output": "guest",
+        "note": "Check the log for up to three seconds. Save your local edit as soon as you see the guest message.",
+        "at": "00:10",
+        "elapsed_ms": 1029,
+        "exit_code": 0
+      },
+      {
+        "title": "Save a conflicting local edit",
+        "command": "echo local > note\nfor n in {1..8}; do\n  sleep 1; grep -o '^sync_conflict: \\[note\\]' \"$log\" && break\ndone",
+        "output": "sync_conflict: [note]",
+        "note": "Both sides changed note. Watch reports a sync conflict and stops before overwriting either version.",
+        "at": "00:18",
+        "elapsed_ms": 3070,
+        "exit_code": 0
+      },
+      {
+        "title": "Compare before removing the demo",
+        "command": "cat note\nboxmyagent files read dev --path note\nboxmyagent --json rm dev | jq -Mr .state",
+        "output": "local\nguest\nsucceeded",
+        "note": "Both versions survived. Save any guest edits you need before removing a real workspace.",
+        "at": "00:27",
+        "elapsed_ms": 59,
+        "exit_code": 0
+      }
+    ],
+    "duration": "00:34",
+    "group": "Running commands",
+    "capture": "Linux terminal capture"
+  },
+  {
+    "id": "interactive",
+    "title": "Send input to a running command",
+    "guide": "event-streams",
+    "summary": "Wait for a Python process to signal readiness, send one line and recover its response.",
+    "kind": "linux",
+    "evidence": "website/pages/event-streams.md",
+    "steps": [
+      {
+        "title": "Open a workspace",
+        "command": "boxmyagent --json create --name inbox | jq -M '{id,state}'",
+        "output": "{\n  \"id\": \"sb_A\",\n  \"state\": \"succeeded\"\n}",
+        "note": "Use a direct command for interactive input. A checkout run starts with its input closed.",
+        "at": "00:00",
+        "elapsed_ms": 25,
+        "exit_code": 0
+      },
+      {
+        "title": "Launch the reader",
+        "command": "cmd=$(boxmyagent exec inbox --detach -- \\\n  python3 -u -c 'print(\"ready\")\nprint(\"received\", input())')\nprintf '%s\\n' \"$cmd\"",
+        "output": "sb_A    generation 1    network none\ncmd_A",
+        "note": "Keep the detached command ID. Python flushes the readiness message before it waits for input.",
+        "at": "00:09",
+        "elapsed_ms": 18,
+        "exit_code": 0
+      },
+      {
+        "title": "Check readiness",
+        "command": "boxmyagent logs \"$cmd\"",
+        "output": "cmd_A    Ctrl+C detaches\nready",
+        "note": "Wait for this line before writing to the command.",
+        "at": "00:16",
+        "elapsed_ms": 11,
+        "exit_code": 0
+      },
+      {
+        "title": "Send exactly one line",
+        "command": "printf 'hello\\n' | boxmyagent stdin \"$cmd\" --close\nboxmyagent logs \"$cmd\" --follow",
+        "output": "{}\ncmd_A    Ctrl+C detaches\nready\nreceived hello",
+        "note": "Closing input ends the stream. If a reply is lost, inspect the output before considering another send.",
+        "at": "00:23",
+        "elapsed_ms": 25,
+        "exit_code": 0
+      },
+      {
+        "title": "Confirm the exit",
+        "command": "boxmyagent status \"$cmd\" | jq -M '{exit_code}'\nboxmyagent --json rm inbox | jq -Mr .state",
+        "output": "{\n  \"exit_code\": 0\n}\nsucceeded",
+        "note": "The reader finished successfully. Release the workspace separately.",
+        "at": "00:31",
+        "elapsed_ms": 28,
+        "exit_code": 0
+      }
+    ],
+    "duration": "00:38",
+    "group": "Running commands",
+    "capture": "Linux terminal capture"
+  },
+  {
+    "id": "streams",
+    "title": "Reconnect without duplicate events",
+    "guide": "event-streams",
+    "summary": "Save command events in SQLite and run the same reader twice without duplicating the transcript.",
+    "kind": "linux",
+    "evidence": "website/pages/event-streams.md",
+    "steps": [
+      {
+        "title": "Read from the first event",
+        "command": "boxmyagent --json logs \"$COMMAND_ID\" --after-seq 0 |\n  jq -r '.items[] | [.seq, .type, .stream] | join(\" \")'",
+        "output": "1 output stdout\n2 exit",
+        "note": "Start at zero for the HTTP example’s command. The output and exit share one ordered sequence.",
+        "at": "00:00",
+        "elapsed_ms": 16,
+        "exit_code": 0
+      },
+      {
+        "title": "Save both events in SQLite",
+        "command": "python3 -B reader.py",
+        "output": "Saved through sequence 2\n1 output stdout\n2 exit\nsucceeded exited 0",
+        "note": "The guide’s reader stores each event with its sequence. It also checks the final command status.",
+        "at": "00:09",
+        "elapsed_ms": 109,
+        "exit_code": 0
+      },
+      {
+        "title": "Check the saved cursor",
+        "command": "sqlite3 -batch -list -noheader \"$OUTPUT_DB\" \\\n  \"SELECT seq, json_extract(body, '$.type')\n   FROM events ORDER BY seq DESC LIMIT 1\"",
+        "output": "2|exit",
+        "note": "The last row is the exit event. If a command is still active, resume after the last saved sequence.",
+        "at": "00:16",
+        "elapsed_ms": 8,
+        "exit_code": 0
+      },
+      {
+        "title": "Open the same transcript again",
+        "command": "python3 -B reader.py\nsqlite3 -batch \"$OUTPUT_DB\" 'SELECT count(*) FROM events'",
+        "output": "Saved through sequence 2\n1 output stdout\n2 exit\nsucceeded exited 0\n2",
+        "note": "Running the reader again leaves exactly two rows. It did not repeat the command or duplicate the output.",
+        "at": "00:23",
+        "elapsed_ms": 108,
+        "exit_code": 0
+      }
+    ],
+    "duration": "00:31",
+    "group": "Running commands",
+    "capture": "Linux terminal capture"
+  },
+  {
+    "id": "ci",
+    "title": "Keep the report when CI fails",
+    "guide": "ci",
+    "summary": "Collect the XML before returning the guest exit code to the CI runner.",
+    "kind": "linux",
+    "evidence": "website/pages/ci.md",
+    "steps": [
+      {
+        "title": "Keep the failing test result",
+        "command": "python3 -B check_cart.py | tee before.log |\n  grep -E '^(Run |Verified )'",
+        "output": "Run run_A\nVerified 2 tests with 1 failing",
+        "note": "The CI script preserves the report before it returns the expected test failure to the runner.",
+        "at": "00:00",
+        "elapsed_ms": 546,
+        "exit_code": 1
+      },
+      {
+        "title": "Read the saved receipt",
+        "command": "jq '{exit_code, artifact_status, cleanup_status}' \\\n    \"$out/submission.json\"",
+        "output": "{\n  \"exit_code\": 1,\n  \"artifact_status\": \"saved\",\n  \"cleanup_status\": \"removed\"\n}",
+        "note": "The guest exited with code 1. Report collection and workspace cleanup both succeeded.",
+        "at": "00:09",
+        "elapsed_ms": 4,
+        "exit_code": 0
+      },
+      {
+        "title": "Inspect the retained evidence",
+        "command": "ls \"$out/files/reports\"\ngrep -oE '(tests|failures|errors)=\"[0-9]+\"' \\\n  \"$out/files/reports/tests.xml\"",
+        "output": "tests.xml\ntests=\"2\"\nfailures=\"1\"\nerrors=\"0\"",
+        "note": "Two tests ran. The XML shows one failed assertion and no test runner errors.",
+        "at": "00:16",
+        "elapsed_ms": 8,
+        "exit_code": 0
+      },
+      {
+        "title": "Check the corrected formula",
+        "command": "file=examples/first-run/tests/test_total.py\nsed -i.bak 's/return sum(prices)/& + shipping/' \"$file\"\npython3 -B check_cart.py | grep -E '^(Run |Verified )'",
+        "output": "Run run_B\nVerified 2 tests with 0 failing",
+        "note": "Adding shipping in the disposable copy produces a new run. The runner now returns zero.",
+        "at": "00:23",
+        "elapsed_ms": 558,
+        "exit_code": 0
+      }
+    ],
+    "duration": "00:30",
+    "group": "Running commands",
+    "capture": "Linux terminal capture"
+  },
+  {
+    "id": "python",
+    "title": "Resume a run in a second process",
+    "guide": "first-python",
+    "summary": "Send the cart tests once, save the run ID and read the failing test after the workspace is gone.",
+    "kind": "linux",
+    "evidence": "website/pages/first-python.md",
+    "steps": [
+      {
+        "title": "Save the run ID",
+        "command": "handoff=$(mktemp -d)\npython3 -B submit_cart.py \"$handoff\"\ncat \"$handoff/run.id\"",
+        "output": "Saved run_A\nrun_A",
+        "note": "The first Python process saves the cart run ID. The file contains the same ID the script printed.",
+        "at": "00:00",
+        "elapsed_ms": 161,
+        "exit_code": 0
+      },
+      {
+        "title": "Let another process finish the job",
+        "command": "python3 -B read_cart.py \"$handoff\"",
+        "output": "failed 1 removed\nFailing test test_shipping",
+        "note": "Exit 1 is expected. The second process reads the result after the temporary workspace is removed.",
+        "at": "00:09",
+        "elapsed_ms": 313,
+        "exit_code": 0
+      },
+      {
+        "title": "Read the downloaded XML",
+        "command": "cd \"$handoff/download\"\nls reports\ngrep -oE '(tests|failures)=\"[0-9]+\"' reports/tests.xml",
+        "output": "tests.xml\ntests=\"2\"\nfailures=\"1\"",
+        "note": "The saved report covers two tests. Its failure count confirms that one assertion needs attention.",
+        "at": "00:16",
+        "elapsed_ms": 8,
+        "exit_code": 0
+      },
+      {
+        "title": "Find the exact failing test",
+        "command": "python3 -c 'from xml.etree import ElementTree as ET\nfor case in ET.parse(\"reports/tests.xml\").iter(\"testcase\"):\n    if case.find(\"failure\") is not None:\n        print(case.get(\"name\"))'",
+        "output": "test_total.CartTests.test_shipping",
+        "note": "The XML identifies the shipping test. This inspection reads a local file without submitting another run.",
+        "at": "00:24",
+        "elapsed_ms": 39,
+        "exit_code": 0
+      }
+    ],
+    "duration": "00:32",
+    "group": "Connect a client",
+    "capture": "Linux terminal capture"
+  },
+  {
+    "id": "typescript",
+    "title": "Test a patch with TypeScript",
+    "guide": "first-typescript",
+    "summary": "Modify a temporary copy of the cart and verify the saved report against its SHA-256 digest.",
+    "kind": "linux",
+    "evidence": "website/pages/first-typescript.md",
+    "steps": [
+      {
+        "title": "Inspect the original function",
+        "command": "node --version\ncart=examples/first-run/tests/test_total.py\ngrep \"return sum\" \"$cart\"",
+        "output": "v26.14.0\n    return sum(prices)",
+        "note": "Use Node 22.18 or newer. The original cart adds the prices but drops the shipping charge.",
+        "at": "00:00",
+        "elapsed_ms": 49,
+        "exit_code": 0
+      },
+      {
+        "title": "Review the change to the copy",
+        "command": "grep -A1 '^await writeFile' verify-cart.mts | fold -s -w 40",
+        "output": "await writeFile(join(source, file),\n  before.replace('return sum(prices)',\n'return sum(prices) + shipping'));",
+        "note": "The TypeScript script writes the corrected formula into its temporary checkout.",
+        "at": "00:09",
+        "elapsed_ms": 4,
+        "exit_code": 0
+      },
+      {
+        "title": "Submit and check the run",
+        "command": "node verify-cart.mts | tee check.log | grep '^Run '\nrun=$(awk '/^Run / {print $2}' check.log)\nboxmyagent --json status \"$run\" |\n  jq -c '[.state,.exit_code,.cleanup_status]'",
+        "output": "Run run_A\n[\"succeeded\",0,\"removed\"]",
+        "note": "The patched checkout passes with exit code zero. The controller removed its temporary workspace.",
+        "at": "00:16",
+        "elapsed_ms": 459,
+        "exit_code": 0
+      },
+      {
+        "title": "Compare the SHA-256 digests",
+        "command": "boxmyagent --json artifacts \"$run\" |\n  jq -r '.items[0].hash' | cut -c1-16\nshasum -a 256 \"$review/download/reports/tests.xml\" |\n  cut -c1-16",
+        "output": "ae54c71167d35679\nae54c71167d35679",
+        "note": "These prefixes match. The script checks the entire digest of the downloaded file against the saved hash.",
+        "at": "00:24",
+        "elapsed_ms": 37,
+        "exit_code": 0
+      },
+      {
+        "title": "Verify the original stayed intact",
+        "command": "grep '^Two tests' check.log\ngrep 'return sum' \"$cart\"",
+        "output": "Two tests passed. Report verified. Original unchanged.\n    return sum(prices)",
+        "note": "The TypeScript check also compared the original file byte for byte. Only its temporary copy changed.",
+        "at": "00:32",
+        "elapsed_ms": 10,
+        "exit_code": 0
+      }
+    ],
+    "duration": "00:39",
+    "group": "Connect a client",
+    "capture": "Linux terminal capture"
+  },
+  {
+    "id": "http",
+    "title": "Retry one HTTP request safely",
+    "guide": "http-walkthrough",
+    "summary": "Guard a write with the sandbox generation, recover a receipt and read the answer after deletion.",
+    "kind": "linux",
+    "evidence": "website/pages/http-walkthrough.md",
+    "steps": [
+      {
+        "title": "Create an offline workspace",
+        "command": "grep -A2 '^created = request' create.py\npython3 -B create.py",
+        "output": "created = request(\"POST\", \"/sandboxes\", {\n    \"policy\": {\"network\": \"none\", \"lifetime\": 600}\n}, status=202)\nSandbox sb_A generation 1 operation op_A",
+        "note": "These examples use the HTTP guide’s helper. Keep the sandbox ID, generation and creation operation.",
+        "at": "00:00",
+        "elapsed_ms": 116,
+        "exit_code": 0
+      },
+      {
+        "title": "Test a mismatched generation",
+        "command": "grep -A1 '^wrong = request' guard.py | fold -s -w 58\npython3 -B guard.py",
+        "output": "wrong = request(\"GET\", base, generation=generation + 1,\nstatus=412)\nif wrong[\"error\"][\"code\"] != \"generation_changed\":\ngeneration_changed",
+        "note": "A deliberately wrong generation gets HTTP 412 on a read. The test leaves the workspace intact.",
+        "at": "00:10",
+        "elapsed_ms": 86,
+        "exit_code": 0
+      },
+      {
+        "title": "Retry the exact same request",
+        "command": "grep -E '^(first|again) = submit' submit.py\npython3 -B submit.py",
+        "output": "first = submit()\nagain = submit()\nRun run_A command cmd_A\nRetry run_A cmd_A\nReport saved",
+        "note": "The guest doubles 21. Repeating the same request key, body and generation returns the original two IDs.",
+        "at": "00:18",
+        "elapsed_ms": 363,
+        "exit_code": 0
+      },
+      {
+        "title": "Confirm workspace removal",
+        "command": "grep '^removed = request' remove.py | fold -s -w 58\npython3 -B remove.py",
+        "output": "removed = request(\"DELETE\", base, status=202,\ngeneration=generation)\nRemoval operation op_B\nsucceeded",
+        "note": "The script follows the deletion operation to success. It uses the original sandbox generation.",
+        "at": "00:27",
+        "elapsed_ms": 89,
+        "exit_code": 0
+      },
+      {
+        "title": "Retrieve the saved answer",
+        "command": "grep '^listing = request' download.py\npython3 -B download.py",
+        "output": "listing = request(\"GET\", run_path + \"/artifacts\")\nVerified answer 42\nanswer.txt 2 bytes",
+        "note": "The run still holds answer.txt. The script verifies its bytes and SHA-256 digest after cleanup.",
+        "at": "00:35",
+        "elapsed_ms": 85,
+        "exit_code": 0
+      }
+    ],
+    "duration": "00:42",
+    "group": "Connect a client",
+    "capture": "Linux terminal capture"
+  },
+  {
+    "id": "mcp",
+    "title": "Give an editor read-only MCP access",
+    "guide": "mcp",
+    "summary": "Limit a short-lived task to two inspection tools on one sandbox, then revoke its grant.",
+    "kind": "linux",
+    "evidence": "website/pages/mcp.md",
+    "steps": [
+      {
+        "title": "Select one running sandbox",
+        "command": "boxmyagent --json status \"$box\" |\n  jq '{id, state, generation}'",
+        "output": "{\n  \"id\": \"sb_A\",\n  \"state\": \"running\",\n  \"generation\": 1\n}",
+        "note": "Use the immutable ID of a disposable workspace. The inspection script requires an administrator shell.",
+        "at": "00:00",
+        "elapsed_ms": 15,
+        "exit_code": 0
+      },
+      {
+        "title": "Limit the editor’s permissions",
+        "command": "grep -E '^tools =|\"(sandbox_ids|scopes)\":' check_mcp.py",
+        "output": "tools = [\"sandbox_status\", \"sandbox_list_files\"]\n        \"sandbox_ids\": [box.id],\n        \"scopes\": [\"read\", \"files\"],",
+        "note": "The script binds two tools to one sandbox and session for 15 minutes. It keeps the administrator key private.",
+        "at": "00:10",
+        "elapsed_ms": 5,
+        "exit_code": 0
+      },
+      {
+        "title": "List the tools and read status",
+        "command": "python3 -B check_mcp.py \"$box\"",
+        "output": "['sandbox_list_files', 'sandbox_status'] running 1",
+        "note": "The MCP adapter returns two inspection tools, the running state and generation 1.",
+        "at": "00:17",
+        "elapsed_ms": 137,
+        "exit_code": 0
+      },
+      {
+        "title": "Confirm the grant was revoked",
+        "command": "boxmyagent --json keys list |\n  jq '.items[] | select(.name | startswith(\"inspect-\"))\n      | {revoked}'\nboxmyagent --json status \"$box\" | jq -r .state",
+        "output": "{\n  \"revoked\": true\n}\nrunning",
+        "note": "The inspection grant is gone. The administrator can still verify that the sandbox is running.",
+        "at": "00:24",
+        "elapsed_ms": 30,
+        "exit_code": 0
+      }
+    ],
+    "duration": "00:32",
+    "group": "Connect a client",
+    "capture": "Linux terminal capture"
+  },
+  {
+    "id": "agent",
+    "title": "Follow an agent through one tool call",
+    "guide": "managed-agents",
+    "summary": "Watch a model fixture run a real Linux command, read the reply and release the workspace.",
+    "kind": "fixture",
+    "evidence": "sdk/python/session_smoke.py",
+    "steps": [
+      {
+        "title": "Register the local model fixture",
+        "command": "boxmyagent --json agents create < agent.json > reg.json\nid=$(jq -r .id reg.json)\nboxmyagent --json agents get \"$id\" |\n  jq -c '{version, model, tools}'",
+        "output": "{\"version\":1,\"model\":\"fixture\",\"tools\":[\"sandbox_run\"]}",
+        "note": "The fixture can call just one tool. Its sandbox command runs in a real Linux workspace.",
+        "at": "00:00",
+        "elapsed_ms": 37,
+        "exit_code": 0
+      },
+      {
+        "title": "Follow the session until idle",
+        "command": "sid=$(python3 -B task.py)\nboxmyagent --json sessions events \"$sid\" --follow > log.json\nboxmyagent --json sessions get \"$sid\" |\n  jq -c '{state, steps: .usage.steps}'",
+        "output": "{\"state\":\"idle\",\"steps\":2}",
+        "note": "The fixture needs two turns. After the reply, the idle session still owns its workspace.",
+        "at": "00:09",
+        "elapsed_ms": 890,
+        "exit_code": 0
+      },
+      {
+        "title": "Inspect the tool result",
+        "command": "jq '.items[] | select(.type == \"tool_result\")\n    | {seq, exit_code: .data.exit_code,\n       output: .data.output}' log.json",
+        "output": "{\n  \"seq\": 8,\n  \"exit_code\": 0,\n  \"output\": \"proof-from-sandbox\\n\"\n}",
+        "note": "Check the guest exit code and its output before trusting the assistant’s summary.",
+        "at": "00:17",
+        "elapsed_ms": 7,
+        "exit_code": 0
+      },
+      {
+        "title": "Read the reply after the tool",
+        "command": "boxmyagent --json sessions events \"$sid\" --after-seq \"$seq\" |\n  jq -r '.items[] | select(.type==\"assistant\")\n         | .data.message'",
+        "output": "verified proof-from-sandbox",
+        "note": "The saved tool sequence lets the client read the assistant’s response without another tool call.",
+        "at": "00:25",
+        "elapsed_ms": 16,
+        "exit_code": 0
+      },
+      {
+        "title": "Terminate and confirm cleanup",
+        "command": "python3 -B finish.py \"$sid\"\nboxmyagent --json list | jq '.items | length'",
+        "output": "Cleanup succeeded\nSession terminated\n0",
+        "note": "The script waits for termination and checks the cleanup result. The project has no active sandboxes left.",
+        "at": "00:32",
+        "elapsed_ms": 320,
+        "exit_code": 0
+      }
+    ],
+    "duration": "00:40",
+    "group": "Connect a client",
+    "capture": "Linux capture · model fixture"
+  },
+  {
+    "id": "rl-train",
+    "title": "Train a two-action policy",
+    "guide": "rl",
+    "summary": "Explore two choices in parallel and check the learned actions against a fresh seed.",
+    "kind": "linux",
+    "evidence": "examples/rl/train.py",
+    "steps": [
+      {
+        "title": "Launch two training workers",
+        "command": "python3 -I -B examples/rl/train.py --workers 2 \\\n  --trajectory evaluation.json | tee train.log |\n  fold -s -w 60 | sed 's/ *$//'",
+        "output": "PASS RL local, learned policy [1, 0], return 2, workers 2,\ndeterministic replay, truncation, five cleanups",
+        "note": "Run the training example in an empty project. The first two episodes use seeds 0 and 1 in separate sandboxes.",
+        "at": "00:00",
+        "elapsed_ms": 2786,
+        "exit_code": 0
+      },
+      {
+        "title": "Choose the better action",
+        "command": "grep 'policy = ' examples/rl/train.py\ngrep -o 'learned policy .*]' train.log",
+        "output": "    policy = [max(row, key=row.__getitem__) for row in q]\nlearned policy [1, 0]",
+        "note": "The policy maps context 0 to action 1 and context 1 to action 0. The opposite number earns a point.",
+        "at": "00:12",
+        "elapsed_ms": 9,
+        "exit_code": 0
+      },
+      {
+        "title": "Evaluate on seed 42",
+        "command": "jq -c '{seed, actions: [.steps[].action],\n  rewards: [.steps[].reward],\n  score: ([.steps[].reward] | add)}' evaluation.json",
+        "output": "{\"seed\":42,\"actions\":[1,0],\"rewards\":[1,1],\"score\":2}",
+        "note": "The context flips after the first step. The policy earns one point twice on a seed held out of training.",
+        "at": "00:19",
+        "elapsed_ms": 5,
+        "exit_code": 0
+      },
+      {
+        "title": "Check completion and cleanup",
+        "command": "jq -c '.steps[-1] | {terminated,truncated}' evaluation.json\nboxmyagent --json list | jq -c '{active: (.items|length)}'",
+        "output": "{\"terminated\":true,\"truncated\":false}\n{\"active\":0}",
+        "note": "The evaluation ended naturally. Zero active sandboxes remain after training, replay and the budget test.",
+        "at": "00:26",
+        "elapsed_ms": 18,
+        "exit_code": 0
+      }
+    ],
+    "duration": "00:33",
+    "group": "Reinforcement learning",
+    "capture": "Linux terminal capture"
+  },
+  {
+    "id": "rl-environment",
+    "title": "Teach a delivery agent to land exactly",
+    "guide": "rl-environment",
+    "summary": "See how an overshoot, a successful delivery and an exhausted step budget produce different results.",
+    "kind": "linux",
+    "evidence": "website/pages/rl-environment.md",
+    "steps": [
+      {
+        "title": "Reset the delivery task",
+        "command": "python3 -B -c 'from trial import *\nwith SandboxEnv(client, source) as env:\n    print(\"Starting distance\", env.reset(seed=7)[0])'",
+        "output": "Starting distance 3",
+        "note": "trial.py contains the definitions from evaluate.py. The sandbox starts three squares away on seed 7.",
+        "at": "00:00",
+        "elapsed_ms": 431,
+        "exit_code": 0
+      },
+      {
+        "title": "Jump on every move",
+        "command": "python3 -B -c 'from trial import evaluate\nevaluate(lambda distance: \"jump\", 3)'",
+        "output": "['jump', 'jump'] -6 True False False",
+        "note": "Jumping costs 1 point, then overshooting costs another 5. The task ends without a delivery.",
+        "at": "00:09",
+        "elapsed_ms": 854,
+        "exit_code": 0
+      },
+      {
+        "title": "Walk the last square",
+        "command": "python3 -B -c 'from trial import evaluate\ndef careful(distance):\n    return \"jump\" if distance >= 2 else \"walk\"\nevaluate(careful, 3)'",
+        "output": "['jump', 'walk'] 4 True False True",
+        "note": "A jump leaves one square. Walking lands on the target and earns 5 points, bringing the total to 4.",
+        "at": "00:16",
+        "elapsed_ms": 866,
+        "exit_code": 0
+      },
+      {
+        "title": "Limit the policy to one step",
+        "command": "python3 -B -c 'from trial import evaluate, careful\nevaluate(careful, 1)'",
+        "output": "['jump'] -1 False True False",
+        "note": "The same policy runs out of steps with one square left. Truncated is true and terminated is false.",
+        "at": "00:24",
+        "elapsed_ms": 587,
+        "exit_code": 0
+      },
+      {
+        "title": "Run all three checks",
+        "command": "python3 -B evaluate.py",
+        "output": "['jump', 'jump'] -6 True False False\n['jump', 'walk'] 4 True False True\n['jump'] -1 False True False",
+        "note": "Read each row as actions, return, terminated, truncated and delivered. The guide checks each expected result.",
+        "at": "00:31",
+        "elapsed_ms": 1984,
+        "exit_code": 0
+      }
+    ],
+    "duration": "00:40",
+    "group": "Reinforcement learning",
+    "capture": "Linux terminal capture"
+  },
+  {
+    "id": "rl-replay",
+    "title": "Find the first changed reward",
+    "guide": "rl-replay",
+    "summary": "Record three days of inventory decisions, replay them, then test whether an altered reward is detected.",
+    "kind": "linux",
+    "evidence": "website/pages/rl-replay.md",
+    "steps": [
+      {
+        "title": "Record a three-day episode",
+        "command": "python3 -B record.py",
+        "output": "1 2 3 0\n2 1 -1 1\n1 2 3 0\nReturn 5",
+        "note": "The rows show units ordered, demand, reward and stock left. Seed 7 fixes the demand schedule.",
+        "at": "00:00",
+        "elapsed_ms": 1041,
+        "exit_code": 0
+      },
+      {
+        "title": "Inspect the saved trajectory",
+        "command": "jq -c '{seed, rewards: [.steps[].reward],\n  total: ([.steps[].reward] | add)}' inventory.json",
+        "output": "{\"seed\":7,\"rewards\":[3,-1,3],\"total\":5}",
+        "note": "The saved trace keeps the seed and all three rewards. Adding 3, minus 1 and 3 gives a return of 5.",
+        "at": "00:10",
+        "elapsed_ms": 5,
+        "exit_code": 0
+      },
+      {
+        "title": "Replay in a fresh workspace",
+        "command": "python3 -B -c 'from replay_inputs import *\nwith SandboxEnv(client, source, max_steps=3) as env:\n    verified = env.replay(trace)\n    print(\"Verified\", len(verified[\"steps\"]), \"steps\")'",
+        "output": "Verified 3 steps",
+        "note": "replay_inputs.py loads the original trace and source as in verify.py. All three transitions match.",
+        "at": "00:17",
+        "elapsed_ms": 1045,
+        "exit_code": 0
+      },
+      {
+        "title": "Change one expected reward",
+        "command": "python3 -B -c 'from replay_inputs import *\ntrace[\"steps\"][0][\"reward\"] += 1\nwith SandboxEnv(client, source, max_steps=3) as env:\n    env.replay(trace)' 2>&1 | tail -1",
+        "output": "ValueError: replay diverged at step 1",
+        "note": "This expected error proves replay detects the first difference. Only the in-memory copy changed.",
+        "at": "00:25",
+        "elapsed_ms": 617,
+        "exit_code": 1
+      },
+      {
+        "title": "Check a shorter step budget",
+        "command": "python3 -B verify.py &&\nboxmyagent --json list | jq -c '{active: (.items|length)}'",
+        "output": "Verified 3 steps\nreplay diverged at step 1\nTruncated with one day remaining\n{\"active\":0}",
+        "note": "The guide repeats both checks and caps the last episode at two steps. One day remains when it stops.",
+        "at": "00:33",
+        "elapsed_ms": 2236,
+        "exit_code": 0
+      }
+    ],
+    "duration": "00:43",
+    "group": "Reinforcement learning",
+    "capture": "Linux terminal capture"
+  },
+  {
+    "id": "access",
+    "title": "Limit access to one sandbox",
+    "guide": "access-control",
+    "summary": "Check that a scoped tool can read one sandbox, cannot read its neighbor and loses access after revocation.",
+    "kind": "fixture",
+    "evidence": "internal/server/admission_test.go",
+    "steps": [
+      {
+        "title": "Run the isolation fixture",
+        "command": "go test -count=1 -overlay=\"$trace\" -v ./internal/server \\\n  -run '^TestProjectAndTaskIsolation$' |\n  sed 's/.*TRACE //' | tee \"$events\" |\n  grep -E '^=== RUN|^--- PASS'",
+        "output": "=== RUN   TestProjectAndTaskIsolation\n--- PASS: TestProjectAndTaskIsolation (0.04s)",
+        "note": "The log-only overlay records HTTP status and target, keeping credentials out of the trace.",
+        "at": "00:00",
+        "elapsed_ms": 873,
+        "exit_code": 0
+      },
+      {
+        "title": "Supply the allowed tool",
+        "command": "grep '^allowed target' \"$events\"\ngrep '^target .* 200 sandbox_status' \"$events\"",
+        "output": "allowed target [sb_A]\ntarget sb_A 200 sandbox_status",
+        "note": "The read returns 200 on its assigned sandbox. Compare the target against the grant.",
+        "at": "00:10",
+        "elapsed_ms": 7,
+        "exit_code": 0
+      },
+      {
+        "title": "Change only the target",
+        "command": "grep '^target [^/]* 403 sandbox_status' \"$events\"\ngrep '^403 GET /commands' \"$events\"",
+        "output": "target sb_B 403 sandbox_status\n403 GET /commands sandbox_output",
+        "note": "The other sandbox and its command output are both denied under the same grant.",
+        "at": "00:17",
+        "elapsed_ms": 8,
+        "exit_code": 0
+      },
+      {
+        "title": "Revoke and check again",
+        "command": "grep '^204 DELETE /keys' \"$events\"\ngrep '^target .* 401 sandbox_status' \"$events\"",
+        "output": "204 DELETE /keys\ntarget sb_A 401 sandbox_status",
+        "note": "A 204 confirms revocation. The original target now rejects the credential with 401.",
+        "at": "00:24",
+        "elapsed_ms": 7,
+        "exit_code": 0
+      }
+    ],
+    "duration": "00:31",
+    "group": "Operate a host",
+    "capture": "Recorded test fixture"
+  },
+  {
+    "id": "network",
+    "title": "Test a single HTTPS grant",
+    "guide": "network-policy",
+    "summary": "Follow a synthetic request through a local gateway fixture. Check the exact route, the audit event and revocation.",
+    "kind": "fixture",
+    "evidence": "internal/gateway/proxy_test.go",
+    "steps": [
+      {
+        "title": "Exercise a controlled origin",
+        "command": "go test -count=1 -overlay=\"$trace\" -v ./internal/gateway \\\n  -run '^TestSecretInjectionAndRevocation$' |\n  sed 's/.*TRACE //' | tee \"$events\" |\n  grep -E '^=== RUN|^--- PASS'",
+        "output": "=== RUN   TestSecretInjectionAndRevocation\n--- PASS: TestSecretInjectionAndRevocation (0.03s)",
+        "note": "A log-only overlay shows decisions from the local TLS fixture. The gateway uses a synthetic credential.",
+        "at": "00:00",
+        "elapsed_ms": 787,
+        "exit_code": 0
+      },
+      {
+        "title": "Check the exact grant",
+        "command": "grep '^GET /pkg .*200' \"$events\"\ngrep '^audit ' \"$events\"",
+        "output": "GET /pkg  HTTP 200\naudit allowed  generation 7",
+        "note": "The allowed GET used the complete placeholder. The audit records the decision and generation.",
+        "at": "00:11",
+        "elapsed_ms": 9,
+        "exit_code": 0
+      },
+      {
+        "title": "Change the query or method",
+        "command": "grep '^query other=1 ' \"$events\"\ngrep '^POST /pkg ' \"$events\" | head -1",
+        "output": "query other=1  HTTP 403\nPOST /pkg  HTTP 403",
+        "note": "Adding other=1 to the query or switching to POST takes the request outside the grant.",
+        "at": "00:18",
+        "elapsed_ms": 9,
+        "exit_code": 0
+      },
+      {
+        "title": "Revoke the route",
+        "command": "grep '^grants ' \"$events\"\ngrep '^GET /pkg ' \"$events\" | tail -1",
+        "output": "grants before revoke 1\ngrants after revoke 0\nGET /pkg  HTTP 403",
+        "note": "The grant count drops to zero. Check that the original GET now returns 403.",
+        "at": "00:25",
+        "elapsed_ms": 10,
+        "exit_code": 0
+      }
+    ],
+    "duration": "00:32",
+    "group": "Operate a host",
+    "capture": "Recorded test fixture"
+  },
+  {
+    "id": "backup",
+    "title": "Restore a verified checkpoint",
+    "guide": "backup-restore",
+    "summary": "See what an offline restore recovers, how it handles later writes and why it refuses a damaged backup.",
+    "kind": "fixture",
+    "evidence": "internal/server/backup_test.go",
+    "steps": [
+      {
+        "title": "Run the isolated restore test",
+        "command": "go test -count=1 -overlay=\"$trace\" -v ./internal/server \\\n  -run '^TestBackupRestoreIsolated$' |\n  sed 's/.*TRACE //' | tee \"$events\" |\n  grep -E '^=== RUN|^--- PASS'",
+        "output": "=== RUN   TestBackupRestoreIsolated\n--- PASS: TestBackupRestoreIsolated (0.18s)",
+        "note": "The fixture saves a checkpoint, then changes a file. A log-only overlay shows the restored state.",
+        "at": "00:00",
+        "elapsed_ms": 1038,
+        "exit_code": 0
+      },
+      {
+        "title": "Inspect the isolated restore",
+        "command": "grep -E '^(source generation|restored)' \"$events\"\ngrep '^old credential' \"$events\"",
+        "output": "source generation 3\nrestored generation 4\nrestored state stopped\nrestored network none\nold credential HTTP 401",
+        "note": "Generation 4 is stopped and offline. A restored copy must reject the old credential.",
+        "at": "00:11",
+        "elapsed_ms": 9,
+        "exit_code": 0
+      },
+      {
+        "title": "Find the recovery boundary",
+        "command": "grep -E '^(checkpoint|recovered|possible)' \"$events\"",
+        "output": "checkpoint through entry 1\nrecovered journal entries 2\npossible data loss true",
+        "note": "The files cover only the first journal entry. Inspect the later write before allowing more work.",
+        "at": "00:18",
+        "elapsed_ms": 5,
+        "exit_code": 0
+      },
+      {
+        "title": "Reject damaged backups",
+        "command": "go test -count=1 -v ./internal/server \\\n  -run '^TestBackupRejectsDamage$' |\n  grep -E '^(    )?--- PASS:' | sed 's/^ *//'",
+        "output": "--- PASS: TestBackupRejectsDamage (0.26s)\n--- PASS: TestBackupRejectsDamage/controller.backup (0.04s)\n--- PASS: TestBackupRejectsDamage/manifest.json (0.03s)\n--- PASS: TestBackupRejectsDamage/snap_A/program (0.03s)\n--- PASS: TestBackupRejectsDamage/art_A (0.04s)\n--- PASS: TestBackupRejectsDamage/cmd_A-1 (0.05s)",
+        "note": "Each passing case means a damaged restore was refused. Keep the original backup intact.",
+        "at": "00:25",
+        "elapsed_ms": 1016,
+        "exit_code": 0
+      }
+    ],
+    "duration": "00:34",
+    "group": "Operate a host",
+    "capture": "Recorded test fixture"
+  },
+  {
+    "id": "recovery",
+    "title": "Recover a fork after a crash",
+    "guide": "fork-recovery",
+    "summary": "Compare two prior KVM crash trials. A controller restart has different consequences before and after release.",
+    "kind": "hardware",
+    "evidence": "proof/firecracker/restart.py",
+    "steps": [
+      {
+        "title": "Recorded evidence · KVM restart",
+        "command": "grep '^PASS precommit' crash-check.log | fold -s -w 54",
+        "output": "PASS precommit controller death retired both children\nand preserved the original operation",
+        "note": "The controller stopped before commit. On restart, the original operation survived and both children retired.",
+        "at": "00:00",
+        "elapsed_ms": 4,
+        "exit_code": 0
+      },
+      {
+        "title": "Check a second crash after release",
+        "command": "grep '^PASS release receipts' patched-b.log |\n  fold -s -w 54",
+        "output": "PASS release receipts retained, both interrupted\nchildren quarantined without replay",
+        "note": "In another trial, the controller had already authorized both children. It kept their receipts after restart.",
+        "at": "00:09",
+        "elapsed_ms": 5,
+        "exit_code": 0
+      },
+      {
+        "title": "Inspect the missing exit",
+        "command": "grep -h '^PASS lost exit' crash-check.log patched-b.log |\n  sort | uniq -c | fold -s -w 52",
+        "output": "   2 PASS lost exit held as unknown, unexported\ngeneration quarantined, no replay, deletion\nconfirmed",
+        "note": "An interrupted write can have effects despite a missing exit. Neither trial repeated the command.",
+        "at": "00:16",
+        "elapsed_ms": 5,
+        "exit_code": 0
+      },
+      {
+        "title": "Compare clean-workspace recovery",
+        "command": "grep -h '^PASS controller SIGKILL' \\\n  crash-check.log patched-b.log | fold -s -w 54",
+        "output": "PASS controller SIGKILL, new microVM and retained\nclean workspace in 12.862s\nPASS controller SIGKILL, new microVM and retained\nclean workspace in 3.618s",
+        "note": "Both trials recovered the confirmed file in a fresh VM. The times describe those specific restarts.",
+        "at": "00:23",
+        "elapsed_ms": 3,
+        "exit_code": 0
+      }
+    ],
+    "duration": "00:31",
+    "group": "Operate a host",
+    "capture": "Archived hardware evidence"
+  },
+  {
+    "id": "load",
+    "title": "Measure 128 overlapping jobs",
+    "guide": "benchmarks",
+    "summary": "Read a prior 16-vCPU Linux namespace trial with 1,000 commands, duplicate deliveries and a deliberate overflow.",
+    "kind": "hardware",
+    "evidence": "proof/load/stress.py",
+    "steps": [
+      {
+        "title": "Recorded evidence · Admission",
+        "command": "file=verification.json\njq -M '.load | {sandboxes, denial, backends}' \"$file\"",
+        "output": "{\n  \"sandboxes\": 128,\n  \"denial\": \"capacity\",\n  \"backends\": [\n    \"local\"\n  ]\n}",
+        "note": "A previous Linux test filled all 128 slots. One extra sandbox request was refused.",
+        "at": "00:00",
+        "elapsed_ms": 14,
+        "exit_code": 0
+      },
+      {
+        "title": "Measure the common interval",
+        "command": "grep '^PASS all guest' logs/isolated-cleanup.log |\n  fold -s -w 54\njq -M '.load | {sandboxes, overlap_ms}' \"$file\"",
+        "output": "PASS all guest readiness markers followed by live\ncommand checks\n{\n  \"sandboxes\": 128,\n  \"overlap_ms\": 19779.468\n}",
+        "note": "The first wave deliberately waited. All 128 jobs were running together for about 19.78 seconds.",
+        "at": "00:10",
+        "elapsed_ms": 17,
+        "exit_code": 0
+      },
+      {
+        "title": "Read the later command times",
+        "command": "jq -M '.load.commands_after_hold' \"$file\"",
+        "output": "{\n  \"p50_ms\": 3797.18,\n  \"p95_ms\": 4795.36,\n  \"p99_ms\": 4825.38,\n  \"samples\": 872\n}",
+        "note": "The next 872 commands had a median of 3.80 seconds. The 95th percentile was about 4.80 seconds.",
+        "at": "00:18",
+        "elapsed_ms": 8,
+        "exit_code": 0
+      },
+      {
+        "title": "Check retries and cleanup",
+        "command": "jq -M '.load |\n  {commands, duplicate_requests, active_after}' \"$file\"",
+        "output": "{\n  \"commands\": 1000,\n  \"duplicate_requests\": 128,\n  \"active_after\": 0\n}",
+        "note": "Duplicate requests used the original keys. The trial checked 1,000 commands and left no active workspaces.",
+        "at": "00:26",
+        "elapsed_ms": 5,
+        "exit_code": 0
+      }
+    ],
+    "duration": "00:34",
+    "group": "Operate a host",
+    "capture": "Archived hardware evidence"
+  },
+  {
+    "id": "firecracker",
+    "title": "Check an offline microVM",
+    "guide": "firecracker",
+    "summary": "A KVM trial verified guest isolation, file copies, cold resume and the response to an interrupted export.",
+    "kind": "hardware",
+    "evidence": "proof/firecracker/exercise.py",
+    "steps": [
+      {
+        "title": "Recorded evidence · Guest checks",
+        "command": "testfile=proof/firecracker/exercise.py\ngrep -E '^assert .*(10001|CapEff|listdir|statvfs)' \\\n  \"$testfile\"",
+        "output": "assert os.getuid()==os.getgid()==10001\nassert int(status['CapEff'],16)==0\nassert os.listdir('/sys/class/net')==['lo']\nassert os.statvfs('/').f_flag & os.ST_RDONLY",
+        "note": "These assertions ran inside a prior KVM guest. They check its user, capabilities, network and root mount.",
+        "at": "00:00",
+        "elapsed_ms": 7,
+        "exit_code": 0
+      },
+      {
+        "title": "Verify the two refusals",
+        "command": "log=archive/vm.log\ngrep -oE 'unsupported_fork|network_denied' \"$testfile\"\ngrep '^PASS non-root' \"$log\" | fold -s -w 54",
+        "output": "unsupported_fork\nnetwork_denied\nPASS non-root PID 1 channel, restricted workload, no\negress or live-fork fallback",
+        "note": "In this offline profile, live forks and public networking were disabled. The test required both refusals.",
+        "at": "00:10",
+        "elapsed_ms": 25,
+        "exit_code": 0
+      },
+      {
+        "title": "Check files across a cold resume",
+        "command": "grep -E '^PASS (two independent|cold)' \"$log\" |\n  fold -s -w 54",
+        "output": "PASS two independent child microVMs, retained source\nand idempotent fork request\nPASS cold resume, forced interruption, quarantine and\noriginal command receipt",
+        "note": "Two independent file copies kept the source intact. Cold resume verified the parent file at generation 1.",
+        "at": "00:18",
+        "elapsed_ms": 10,
+        "exit_code": 0
+      },
+      {
+        "title": "Inspect the interrupted export",
+        "command": "grep -E 'outcome==|state==\"quarantined\"' \"$testfile\" |\n  fold -s -w 54\ngrep '^PASS removal' \"$log\"",
+        "output": "        check(result.state==\"interrupted\" and\nresult.outcome==\"unknown\" and not result.retry_safe,\n        check(c.sandbox(parent).state==\"quarantined\",\n\"unexported state must stay quarantined\")\nPASS removal of all test sandboxes",
+        "note": "The command had an unknown outcome. The service quarantined its workspace until verified removal.",
+        "at": "00:26",
+        "elapsed_ms": 25,
+        "exit_code": 0
+      }
+    ],
+    "duration": "00:34",
+    "group": "Runtimes and development",
+    "capture": "Archived hardware evidence"
+  },
+  {
+    "id": "gpu",
+    "title": "Check two GPU assignments",
+    "guide": "gpu",
+    "summary": "On a single host with two A100 cards, verify device isolation, capacity refusal, reuse and cleanup.",
+    "kind": "hardware",
+    "evidence": "proof/gpu/multi.py",
+    "steps": [
+      {
+        "title": "Recorded evidence · Two A100s",
+        "command": "file=core-trial.json\njq -M '.runtime |\n  {gpu_count, gpu_model, driver, mig}' \"$file\"",
+        "output": "{\n  \"gpu_count\": 2,\n  \"gpu_model\": \"NVIDIA A100-PCIE-40GB\",\n  \"driver\": \"580.105.08\",\n  \"mig\": \"disabled\"\n}",
+        "note": "Inspect the saved host inventory. These results apply only to the machine tested.",
+        "at": "00:00",
+        "elapsed_ms": 10,
+        "exit_code": 0
+      },
+      {
+        "title": "Test the third request",
+        "command": "jq -r '.observations[]' \"$file\" |\n  grep 'third GPU' | fold -s -w 56",
+        "output": "PASS third GPU refused and CPU-only sandbox saw no\nNVIDIA nodes",
+        "note": "Two GPU jobs held both cards. A CPU sandbox could still run and saw no NVIDIA devices.",
+        "at": "00:10",
+        "elapsed_ms": 9,
+        "exit_code": 0
+      },
+      {
+        "title": "Measure independent work",
+        "command": "jq -r '.observations[]' \"$file\" | grep 'overlap'\njq -M '{workload_overlap_seconds}' \"$file\"",
+        "output": "PASS exclusive concurrent CUDA workloads, 14.294s overlap\n{\n  \"workload_overlap_seconds\": 14.294\n}",
+        "note": "The timing covers overlapping guest workloads on distinct cards, including waits between probes.",
+        "at": "00:17",
+        "elapsed_ms": 11,
+        "exit_code": 0
+      },
+      {
+        "title": "Release one card",
+        "command": "jq -r '.observations[]' \"$file\" | grep 'card reuse'",
+        "output": "PASS exact card reuse and stable sibling assignment",
+        "note": "The replacement got the released card while the other workspace kept its original assignment.",
+        "at": "00:25",
+        "elapsed_ms": 5,
+        "exit_code": 0
+      },
+      {
+        "title": "Check both cards and cleanup",
+        "command": "jq -r '.observations[-2:][]' \"$file\" | fold -s -w 56",
+        "output": "PASS both cards in one job, 128 CUDA values per card,\nnon-GPU denial and cleanup\nPASS no remaining sandbox containers or workspaces",
+        "note": "One job used both GPUs. The trial checked 128 CUDA results per card, denied a restricted key and cleaned up.",
+        "at": "00:32",
+        "elapsed_ms": 10,
+        "exit_code": 0
+      }
+    ],
+    "duration": "00:39",
+    "group": "Runtimes and development",
+    "capture": "Archived hardware evidence"
+  },
+  {
+    "id": "kubernetes",
+    "title": "Verify a two-node workspace",
+    "guide": "kubernetes",
+    "summary": "A two-node Kubernetes trial checked project isolation, separate storage and recovery after a control link failed.",
+    "kind": "hardware",
+    "evidence": "website/pages/kubernetes.md",
+    "steps": [
+      {
+        "title": "Recorded evidence · Two nodes",
+        "command": "logs=archive\ngrep -m1 '^PASS admitting' \"$logs/kube-final.log\" |\n  fold -s -w 55\ngrep '^PASS competing' \"$logs\"/*preflight2.log | fold -s -w 50",
+        "output": "PASS admitting both approved shapes, rejecting 29\nchanges via server dry-run\nPASS competing writer refused by scheduler for\nReadWriteOncePod",
+        "note": "Both projects admitted the expected requests and rejected 29 changes. The scheduler denied a second writer.",
+        "at": "00:00",
+        "elapsed_ms": 21,
+        "exit_code": 0
+      },
+      {
+        "title": "Inspect the independent volumes",
+        "command": "grep -E '^PASS (application workflow|15 )' \\\n  \"$logs/kube-final.log\" | fold -s -w 54",
+        "output": "PASS application workflow, two-node placement,\nindependent volumes, cold resume and cleanup\nPASS 15 independent receipts, empty project namespaces",
+        "note": "In the recorded trial, a parent and two children had separate volumes. All 15 release checks passed.",
+        "at": "00:11",
+        "elapsed_ms": 10,
+        "exit_code": 0
+      },
+      {
+        "title": "Run the local resume check",
+        "command": "python3 -B -m unittest discover -s proof/kubernetes \\\n  -k test_cold_resume 2>&1 | grep -v '^--'",
+        "output": ".\nRan 1 test in 0.006s\n\nOK",
+        "note": "This portable test checks that only the Pod and instance rotate. The claim, volume and generation must stay.",
+        "at": "00:18",
+        "elapsed_ms": 244,
+        "exit_code": 0
+      },
+      {
+        "title": "Verify the interrupted write",
+        "command": "grep -E 'dropped packets|generation 2|partition-time' \\\n  \"$logs/partition.log\" | fold -s -w 56",
+        "output": "PASS isolated worker control channels while writing,\noriginal Pod only, dropped packets 43\nPASS original command interrupted and unknown,\ngeneration 2 only after proof, retained claim and\nexactly one durable receipt, stale request refused\nPASS partition-time write recovered once",
+        "note": "The recorded trial dropped 43 packets. Recovery waited for independent proof and kept one copy of the write.",
+        "at": "00:26",
+        "elapsed_ms": 9,
+        "exit_code": 0
+      }
+    ],
+    "duration": "00:35",
+    "group": "Runtimes and development",
+    "capture": "Archived results + local fixture"
+  },
+  {
+    "id": "contribute",
+    "title": "Reproduce a pull conflict",
+    "guide": "contributing",
+    "summary": "Turn an unexpected file change into a small regression test and a reviewable contribution.",
+    "kind": "fixture",
+    "evidence": "internal/cli/files_test.go",
+    "steps": [
+      {
+        "title": "Isolate the changed preview",
+        "command": "go test -count=1 -v -overlay=\"$trace\" ./internal/cli \\\n  -run '^TestRejectUnapprovedPull$' | tee \"$log\" |\n  sed -n 's/.*TRACE response path /path /p'",
+        "output": "path a\npath b",
+        "note": "This test logs the proposed path and the later response. Only file a was approved.",
+        "at": "00:00",
+        "elapsed_ms": 494,
+        "exit_code": 0
+      },
+      {
+        "title": "Verify the local result",
+        "command": "sed -n 's/.*TRACE result //p' \"$log\"\ngrep '^--- PASS:' \"$log\"",
+        "output": "stat b: no such file or directory\n--- PASS: TestRejectUnapprovedPull (0.02s)",
+        "note": "The client refused the changed path. Check the filesystem too, so a partial write cannot pass unnoticed.",
+        "at": "00:09",
+        "elapsed_ms": 7,
+        "exit_code": 0
+      },
+      {
+        "title": "Check rollback separately",
+        "command": "go test -count=1 -v -overlay=\"$trace\" ./internal/cli \\\n  -run '^TestInstallRollback$' |\n  sed -n -e 's/.*TRACE retained //p' -e '/^--- PASS/p'",
+        "output": "a = \"original\"\nz = \"do not replace\"\n--- PASS: TestInstallRollback (0.01s)",
+        "note": "The first file returns to its original contents. Include both regression tests in the review.",
+        "at": "00:16",
+        "elapsed_ms": 508,
+        "exit_code": 0
+      }
+    ],
+    "duration": "00:24",
+    "group": "Runtimes and development",
+    "capture": "Recorded test fixture"
+  }
+]

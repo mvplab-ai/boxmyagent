@@ -1,0 +1,16 @@
+.DS_Store
+.env
+.env.*
+*.pem
+*.key
+*.sqlite*
+*.db
+*.db-wal
+*.db-shm
+/bin/
+/dist/
+.venv/
+node_modules/
+__pycache__/
+.codex/
+.omx/

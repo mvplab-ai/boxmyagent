@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000 line:2%
+Keep the failing test result · The CI script preserves the report before it returns the expected test failure to the runner.
+
+00:00:09.000 --> 00:00:16.000 line:2%
+Read the saved receipt · The guest exited with code 1. Report collection and workspace cleanup both succeeded.
+
+00:00:16.000 --> 00:00:23.000 line:2%
+Inspect the retained evidence · Two tests ran. The XML shows one failed assertion and no test runner errors.
+
+00:00:23.000 --> 00:00:30.000 line:2%
+Check the corrected formula · Adding shipping in the disposable copy produces a new run. The runner now returns zero.

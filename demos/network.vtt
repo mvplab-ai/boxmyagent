@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:11.000 line:2%
+Exercise a controlled origin · A log-only overlay shows decisions from the local TLS fixture. The gateway uses a synthetic credential.
+
+00:00:11.000 --> 00:00:18.000 line:2%
+Check the exact grant · The allowed GET used the complete placeholder. The audit records the decision and generation.
+
+00:00:18.000 --> 00:00:25.000 line:2%
+Change the query or method · Adding other=1 to the query or switching to POST takes the request outside the grant.
+
+00:00:25.000 --> 00:00:32.000 line:2%
+Revoke the route · The grant count drops to zero. Check that the original GET now returns 403.

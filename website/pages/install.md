@@ -1,0 +1,282 @@
+# Install the CLI and SDKs
+
+Get the [self-hosted alpha for macOS or Linux](https://github.com/mvplab-ai/boxmyagent/releases/tag/v0.1.0-alpha.1). Install the command-line tools, try the shopping cart or extract the example and SDKs.
+
+## Choose a setup
+
+Use the [native installer](install.md#install-with-curl) to evaluate the alpha on your own hardware. No compiler or source checkout is needed. If you just want to see how a sandbox works, try the [browser exercise](start-here.md) or the [guided demos](demos.md).
+
+The **CLI** is the `boxmyagent` command you type in a terminal. It selects local files and sends them to the **controller**, the service that prepares a workspace. The **guest** runs your command. Installing the client leaves the controller setup separate.
+
+| You have | First step | Then |
+| --- | --- | --- |
+| A project on a private controller | [Install the client](install.md#install-with-curl) | [Connect](install.md#connect-to-a-private-controller) and check your project. |
+| A Mac with a prepared Podman machine or a Linux development machine | [Run the bundled demo](install.md#run-the-bundled-demo) | [Unpack the sample](install.md#unpack-the-sample-and-sdks) to run each step yourself. |
+| A dedicated Linux server | [Plan a private controller](self-host.md) | Verify its HTTPS listener and an offline job before granting access. |
+| A change to contribute | [Get the source](install.md#get-the-source) | [Build the client](install.md#build-and-install-the-client) and [test your change](testing.md). |
+
+![An interactive user can run the CLI. Python and TypeScript SDKs call the controller directly for remote work and delegate checkout uploads and artifact downloads to the matching CLI. An editor uses the MCP adapter with a scoped key.](figures/client-choice.svg)
+Install the matching CLI when an SDK needs local files. Direct remote calls use the service origin and a project credential.
+
+## Install with curl
+
+Use a regular account on macOS or Linux. No GitHub account is required. The commands create an empty temporary folder, enter it and print the release helper for review. Stop on any error. Never use `sudo` with the helper or the native installer.
+
+```sh
+download=$(mktemp -d /tmp/boxmyagent.XXXXXXXX) &&
+  cd "$download" &&
+  curl -fL --proto '=https' -o install.sh.part \
+    https://github.com/mvplab-ai/boxmyagent/releases/download/v0.1.0-alpha.1/install.sh &&
+  mv install.sh.part install.sh &&
+  cat install.sh
+```
+
+Read the script before continuing. It selects the installer for your system, downloads it and `SHA256SUMS` from [the same release](https://github.com/mvplab-ai/boxmyagent/releases/tag/v0.1.0-alpha.1), checks the matching digest and passes your options to the installer. If you prefer, [verify the executable directly](install.md#download-and-verify-the-installer) or [download in a browser](install.md#download-in-a-browser).
+
+This alpha has no Apple Developer ID signature or notarization. If macOS blocks execution, leave its protections enabled and [check your options](first-error.md#the-installer-stopped).
+
+To try the cart once without installing, skip the next block and [run the demo](install.md#run-the-bundled-demo). To keep the client, run this in the same terminal after review.
+
+```sh
+sh install.sh &&
+  export PATH="$HOME/.local/bin:$PATH" &&
+  boxmyagent --version
+```
+
+Expect version `v0.1.0-alpha.1`. This installs only `boxmyagent` and `boxmyagent-mcp` in `~/.local/bin`. The tools have no glibc requirement. To find them in future terminals, add `export PATH="$HOME/.local/bin:$PATH"` to your shell profile.
+
+The helper downloads the matching installer each time. In the same folder you can run `sh install.sh --check` or [unpack the sample](install.md#unpack-the-sample-and-sdks). Once finished, leave the temporary folder, check the path saved in `$download` and remove only the helper files you downloaded. If you verified the binary manually, use `"$installer"` in place of `sh install.sh` below.
+
+## Install with GitHub CLI
+
+If you already use `gh`, you can download the same helper with this command in a new empty directory. The helper itself uses `curl`. Review the file, then use the [client install step](install.md#install-with-curl) starting at `sh install.sh`, or run the demo below.
+
+```sh
+gh release download v0.1.0-alpha.1 --repo mvplab-ai/boxmyagent --pattern install.sh &&
+  cat install.sh
+```
+
+## Run the bundled demo
+
+Use Python 3.10 or later and a regular account. The packaged Linux controller requires glibc 2.34 or later. The local demo also needs `/usr/bin/python3`, `unshare` from util-linux, bubblewrap (`bwrap`) and unprivileged user and network namespaces. On macOS, use a running Podman machine with these Linux prerequisites, the same CPU architecture as the installer, SSH access and your home directory shared. You can skip Go, Make and the build image.
+
+To run the trusted cart once **without installing**, [download and inspect the helper](install.md#install-with-curl), then run this from the same folder. The local development runtime shares the Linux kernel. Keep this exercise limited to the bundled example.
+
+```sh
+sh install.sh --demo
+```
+
+For a manual or browser download, replace the last three lines after `installer=$(fetch_boxmyagent) &&` in the [verification block](install.md#download-and-verify-the-installer) with the single line `"$installer" --demo`.
+
+The demo starts a temporary Linux controller, runs two tests, verifies the saved XML, fixes the shipping calculation in a copy and repeats the run. Look for **Both tests passed** and **Demo complete**. The controller, reports and temporary keys disappear when the demo finishes. To retrieve the reports yourself, [unpack the sample](install.md#unpack-the-sample-and-sdks) and follow the [manual quickstart](quickstart.md).
+
+## Unpack the sample and SDKs
+
+From the folder containing `install.sh`, pick a new absolute path. The last command enters the directory only after extraction succeeds. If you used manual verification, substitute `"$installer"` for `sh install.sh` in the second line.
+
+```sh
+kit="$HOME/boxmyagent-v0.1.0-alpha.1"
+sh install.sh --unpack "$kit" && cd "$kit"
+```
+
+The kit contains `examples/first-run/`, both client tools under `bin/`, the Python and TypeScript SDKs under `sdk/` and `scripts/try-demo.py`. Linux gets `bin/boxmyagentd` and the separate service installation files. macOS gets `bin/linux/boxmyagentd` for the Podman machine. Extraction starts no service.
+
+Use [the quickstart](quickstart.md#choose-a-starting-point) from this directory. If you have a project on an existing service, [connect the client](install.md#connect-to-a-private-controller) first.
+
+## Change the destination or update
+
+In the helper's folder, use `sh install.sh --help` to see the options or `sh install.sh --version` to identify the installer. For a custom destination, run `sh install.sh --prefix "$HOME/tools"` after [reviewing the helper](install.md#install-with-curl). Supply the same absolute prefix for verification with `sh install.sh --prefix "$HOME/tools" --check`. Add `$HOME/tools/bin` to your search path.
+
+If a different client is already present, review both files before choosing `sh install.sh --replace`. This explicitly replaces differing copies you own. Include the same prefix on upgrades and run `--check` afterward. Keep a verified copy of your previous installer if you need to switch back.
+
+## Download and verify the installer
+
+Choose this path to download and verify the native executable directly. Never use `sudo`. The block below uses `curl` to fetch [v0.1.0-alpha.1](https://github.com/mvplab-ai/boxmyagent/releases/tag/v0.1.0-alpha.1) without a sign-in. If you use a browser, [choose your download](install.md#download-in-a-browser) first. For a one-time test without installing anything, read [Run the bundled demo](install.md#run-the-bundled-demo) before pasting.
+
+Copy the whole block into one terminal. It selects the installer, downloads it and `SHA256SUMS` into a fresh private directory, and checks the exact filename before allowing execution. If any step fails, [check the error](first-error.md#the-installer-stopped) before continuing.
+
+```sh
+fetch_boxmyagent() (
+  umask 077
+  user_id=$(id -u) || exit 1
+  [ "$user_id" != 0 ] || { echo 'Use a regular account.' >&2; exit 1; }
+  system=$(uname -s) || exit 1
+  machine=$(uname -m) || exit 1
+  case "$system" in
+    Darwin) os=darwin ;;
+    Linux) os=linux ;;
+    *) echo 'Unsupported OS.' >&2; exit 1 ;;
+  esac
+  case "$machine" in
+    arm64|aarch64) arch=arm64 ;;
+    x86_64|amd64) arch=amd64 ;;
+    *) echo 'Unsupported CPU.' >&2; exit 1 ;;
+  esac
+  file=boxmyagent-install-$os-$arch
+  tmp=$(mktemp -d /tmp/boxmyagent.XXXXXXXX) || exit 1
+  cd "$tmp" || exit 1
+  if [ "$#" -eq 0 ]; then
+    base=https://github.com/mvplab-ai/boxmyagent/releases/download/v0.1.0-alpha.1
+    curl -fL --proto '=https' -o "$file" "$base/$file" || exit 1
+    curl -fL --proto '=https' -o SHA256SUMS "$base/SHA256SUMS" || exit 1
+  else
+    cp "$1/$file" "$1/SHA256SUMS" . || exit 1
+  fi
+  awk -v file="$file" '
+    $2 == file || $2 == "*" file {
+      n++
+      if (NF != 2 || length($1) != 64 || $1 ~ /[^0-9a-fA-F]/) bad=1
+      print $1 "  " file
+    }
+    END { if (bad || n != 1) exit 1 }
+  ' SHA256SUMS > selected.sha256 || { echo 'Check SHA256SUMS.' >&2; exit 1; }
+  if command -v sha256sum >/dev/null 2>&1; then
+    sha256sum -c selected.sha256 >&2 || exit 1
+  else
+    shasum -a 256 -c selected.sha256 >&2 || exit 1
+  fi
+  chmod +x "$file" || exit 1
+  printf '%s/%s\n' "$PWD" "$file"
+)
+installer=$(fetch_boxmyagent) &&
+  "$installer" &&
+  "$installer" --check &&
+  export PATH="$HOME/.local/bin:$PATH"
+```
+
+Look for `OK` and a verification message for `~/.local/bin`. Run `boxmyagent --version`. The last line puts the two tools on your current shell’s search path.
+
+Keep this terminal open. The variable `$installer` holds the full path to the verified file. Your working directory stays the same. To see the options, run `"$installer" --help`. After using the installer, you can remove the temporary download folder shown by `dirname "$installer"`. If the file is gone, download and verify a fresh copy. Continue with [unpacking the kit](install.md#unpack-the-sample-and-sdks) or [connecting to a project](install.md#connect-to-a-private-controller).
+
+## Download in a browser
+
+Run `uname -s` and `uname -m` in your terminal. From [v0.1.0-alpha.1](https://github.com/mvplab-ai/boxmyagent/releases/tag/v0.1.0-alpha.1), save **both** [SHA256SUMS](https://github.com/mvplab-ai/boxmyagent/releases/download/v0.1.0-alpha.1/SHA256SUMS) and the matching installer below in a new folder named `boxmyagent` inside Downloads. Keep their exact names.
+
+| Operating system | Processor | File |
+| --- | --- | --- |
+| Darwin (macOS) | arm64 | [boxmyagent-install-darwin-arm64](https://github.com/mvplab-ai/boxmyagent/releases/download/v0.1.0-alpha.1/boxmyagent-install-darwin-arm64) |
+| Darwin (macOS) | x86_64 | [boxmyagent-install-darwin-amd64](https://github.com/mvplab-ai/boxmyagent/releases/download/v0.1.0-alpha.1/boxmyagent-install-darwin-amd64) |
+| Linux | aarch64 or arm64 | [boxmyagent-install-linux-arm64](https://github.com/mvplab-ai/boxmyagent/releases/download/v0.1.0-alpha.1/boxmyagent-install-linux-arm64) |
+| Linux | x86_64 or amd64 | [boxmyagent-install-linux-amd64](https://github.com/mvplab-ai/boxmyagent/releases/download/v0.1.0-alpha.1/boxmyagent-install-linux-amd64) |
+
+In the [download block](install.md#download-and-verify-the-installer), change only `installer=$(fetch_boxmyagent)` to `installer=$(fetch_boxmyagent "$HOME/Downloads/boxmyagent")`. Keep the trailing `&&` and run the entire edited block. This uses the two local files and the same checksum check. If macOS blocks execution, stop and check with your administrator. Apple Developer ID signing and notarization are unavailable in this alpha.
+
+## Get the source
+
+Contributors can build the tools from a checkout. If you have the release kit, skip to [connecting a client](install.md#connect-to-a-private-controller) or [running the sample](quickstart.md).
+
+Use the public repository to work on the source. If you already have a reviewed checkout, start in the directory containing `go.mod`, `Makefile` and `sdk/`.
+
+```sh
+git clone https://github.com/mvplab-ai/boxmyagent.git
+cd boxmyagent
+git rev-parse HEAD
+```
+
+For a reproducible deployment, ask the operator for the approved commit ID. In a clean checkout, use `git checkout --detach "$REVISION"` after setting `REVISION` to that ID. Confirm that `git rev-parse HEAD` prints the expected commit. An operator-supplied source archive should come with its own integrity and revision information.
+
+To build this alpha from a clean checkout, use `git checkout --detach v0.1.0-alpha.1`. Build the client as an ordinary user.
+
+If you already have a matching CLI and a controller, skip ahead to [checking your connection](install.md#connect-to-a-private-controller).
+
+## Build and install the client
+
+Use Go 1.26.12 or later, Make and Python 3.10 or later. A controller build also needs a C compiler and CGO for SQLite. The installer copies local artifacts. Fetch the pinned Go modules first if the build machine does not have them cached.
+
+```sh
+go version
+go mod download
+go mod verify
+make cli
+python3 -I -B scripts/install.py client
+export PATH="$HOME/.local/bin:$PATH"
+python3 -I -B scripts/install.py client --check
+command -v boxmyagent
+command -v boxmyagent-mcp
+boxmyagent --help
+```
+
+The default destination is `~/.local/bin`. Add it to your shell profile for future terminals. For a different destination, pass the same `--prefix /absolute/path` to both installer calls. The executables go into the prefix's `bin` directory. To run directly from the checkout, add `$PWD/bin` to `PATH` after `make cli`.
+
+The installer check compares the installed tools with the build. `boxmyagent --help` should display available commands without asking for an API key. The client can now inspect a checkout locally.
+
+```sh
+boxmyagent sync-plan --source examples/first-run
+```
+
+You should see a summary containing `run_tests.py` and `tests/test_total.py` in the clean example. This check reads local files only. The next section verifies the connection to a service.
+
+## Connect to a private controller
+
+Ask your operator for the service origin, the trusted CA bundle when needed, and a key for the project you intend to use. If your operator supplied a reachable HTTPS address, skip the tunnel and substitute that address in the login command below. If the controller listens only on the remote machine's loopback address, the following example forwards a local port to it. Set `SSH_HOST` to your existing SSH alias for that host and keep the tunnel open in a separate terminal.
+
+```sh
+ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:8787:127.0.0.1:8787 "$SSH_HOST"
+```
+
+Use the origin covered by the certificate. For this tunnel the certificate must cover the IP address `127.0.0.1`. The macOS Go client uses the system trust store. On Linux, set `SSL_CERT_FILE` to your trusted CA bundle if the issuer is private.
+
+```sh
+boxmyagent login --url https://127.0.0.1:8787
+boxmyagent doctor
+boxmyagent backends
+```
+
+Login prompts without echo and saves the key to macOS Keychain or the Linux secret service through `secret-tool`. For automation and SDKs, supply `BOXMYAGENT_URL` and `BOXMYAGENT_API_KEY` through a secret manager. Keep the token out of source files and command arguments. Confirm the expected project, `protocol` of `v1`, available backend and scopes before uploading files.
+
+Once `doctor` succeeds, [copy the sample and run the test](quickstart.md#choose-a-starting-point) using the existing controller path. For a refused connection or a certificate problem, [check the first error](first-error.md).
+
+## Try a disposable session on macOS
+
+For the [bundled demo](install.md#run-the-bundled-demo) and the [interactive kit](quickstart.md#mac-with-a-podman-machine), use a running Podman machine with the prerequisites above. The first two checks below apply to both paths.
+
+The remaining steps are for a **source build**. Have Go 1.26.12 or later, Make, a C compiler and Python 3.10 or later available on the Mac.
+
+The source build also needs access to the checkout and Go module cache. It uses a cached Go image with networking disabled.
+
+```sh
+podman machine inspect
+podman machine ssh 'command -v bwrap && command -v unshare && python3 --version'
+```
+
+For a source build, check that the image is available.
+
+```sh
+podman image exists docker.io/library/golang:1.26.12
+```
+
+If the image is missing, obtain and review it before running the build. You can set `GO_BUILD_IMAGE` to an approved local image with the matching Go toolchain and a C compiler. From the checkout root, run the following.
+
+```sh
+export CART_ROOT="$PWD"
+go mod download
+make local
+```
+
+The new shell opens a temporary copy of the shopping cart project with the CLI and project key configured. Continue at [Check the project and upload selection](quickstart.md#check-the-project-and-upload-selection) in that shell. Do not start a second demo. Copy any reports you need elsewhere before typing `exit`. The helper stops the controller and removes its temporary state. For an automated check, run `make demo` from the checkout root with Node.js 22.18 or later installed. Use trusted examples only because the namespace provider shares the VM kernel.
+
+## Check the Python and TypeScript clients
+
+The SDKs are libraries you can use in a program. Skip this section if you only need the CLI. Start in the unpacked kit or checkout root. If you are in the demo shell, run `cd "$CART_ROOT"` first. The following read-only calls need both environment credentials even when the CLI has a saved login. Both clients add `/v1` to the service origin. Neither follows redirects. Checkout submission and artifact downloads also need the matching CLI on `PATH` or an absolute `cli` path in the client constructor.
+
+Python 3.10 or later can load the module directly. Scope `PYTHONPATH` to the invocation so it does not affect unrelated applications.
+
+```sh
+PYTHONPATH="$PWD/sdk/python" python3 -B - <<'PY'
+from boxmyagent import Client
+health = Client().request("GET", "/health")
+print(health.project, health.protocol, health.ok)
+PY
+```
+
+For TypeScript, use Node.js 22.18 or later with native TypeScript support. No npm install is required for this call. If needed, set `NODE_EXTRA_CA_CERTS` to the trusted issuer bundle before starting Node.
+
+```sh
+node --input-type=module - <<'JS'
+import {Client} from './sdk/typescript/boxmyagent.ts'
+const health = await new Client().request('GET', '/health')
+console.log(health.project, health.protocol, health.ok)
+JS
+```
+
+Both checks should report the same project, `v1` and a true health value. Continue with [your first Python run](first-python.md) or [your first TypeScript run](first-typescript.md). See the [CLI guide](cli.md) for IDs and output or [troubleshooting](troubleshooting.md) for authentication or transport problems.

@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000 line:2%
+Reset the delivery task · trial.py contains the definitions from evaluate.py. The sandbox starts three squares away on seed 7.
+
+00:00:09.000 --> 00:00:16.000 line:2%
+Jump on every move · Jumping costs 1 point, then overshooting costs another 5. The task ends without a delivery.
+
+00:00:16.000 --> 00:00:24.000 line:2%
+Walk the last square · A jump leaves one square. Walking lands on the target and earns 5 points, bringing the total to 4.
+
+00:00:24.000 --> 00:00:31.000 line:2%
+Limit the policy to one step · The same policy runs out of steps with one square left. Truncated is true and terminated is false.
+
+00:00:31.000 --> 00:00:40.000 line:2%
+Run all three checks · Read each row as actions, return, terminated, truncated and delivered. The guide checks each expected result.

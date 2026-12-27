@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000 line:2%
+Recorded evidence · Python fork · The earlier KVM trial loaded a 6,000-entry Python index and a random value before the fork.
+
+00:00:10.000 --> 00:00:17.000 line:2%
+Check the branch decisions · Two children took 21.394 seconds to commit in this run. These are individual observations.
+
+00:00:17.000 --> 00:00:25.000 line:2%
+Send different queries · The test assigns 300 to the parent and 301 and 302 to its children. Each input uses a separate command.
+
+00:00:25.000 --> 00:00:33.000 line:2%
+Verify independent file writes · The test checked each result file against its own query, then removed the parent and both children.

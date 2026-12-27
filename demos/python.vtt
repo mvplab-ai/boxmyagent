@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000 line:2%
+Save the run ID · The first Python process saves the cart run ID. The file contains the same ID the script printed.
+
+00:00:09.000 --> 00:00:16.000 line:2%
+Let another process finish the job · Exit 1 is expected. The second process reads the result after the temporary workspace is removed.
+
+00:00:16.000 --> 00:00:24.000 line:2%
+Read the downloaded XML · The saved report covers two tests. Its failure count confirms that one assertion needs attention.
+
+00:00:24.000 --> 00:00:32.000 line:2%
+Find the exact failing test · The XML identifies the shipping test. This inspection reads a local file without submitting another run.

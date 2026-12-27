@@ -1,0 +1,77 @@
+<main id="main" class="cover">
+  <section class="opening">
+    <div class="intro">
+      <h1>A sandbox for<br>every AI agent.</h1>
+      <p>Run code in isolated Linux workspaces on your own hardware. Try competing fixes in parallel and keep the test reports after cleanup.</p>
+      <div class="actions"><a class="primary" href="docs/install/index.html">Install BoxMyAgent @next@</a><a class="secondary" href="#watch">@wave@ Watch a run</a></div>
+    </div>
+    <div class="art"><img src="checkout.svg" width="560" height="398" alt="The same checkout branches into two separate Linux workspaces, one for the original code and one for a patch."></div>
+  </section>
+
+  <section id="comparison" aria-labelledby="compare-title">
+    <div class="guide">
+      <h2 id="compare-title">One checkout, two results</h2>
+      <p>A cart holds two items priced at $5 and $7. The original code forgets shipping. Change the shipping fee to see when the bug shows up.</p>
+      <div class="fees" role="group" aria-label="Shipping fee">
+        <span>Shipping</span>
+        <button type="button" data-fee="0" aria-pressed="false">$0</button>
+        <button type="button" data-fee="3" aria-pressed="true">$3</button>
+        <button type="button" data-fee="8" aria-pressed="false">$8</button>
+      </div>
+      <p class="hint">Browser simulation. No code leaves this page.</p>
+    </div>
+    <div class="trial">
+      <div class="file">@code@ <code>tests/test_total.py</code><span id="expect">Expected $15</span></div>
+      <div aria-live="polite" aria-atomic="true">
+        <div class="attempt"><b><span>A</span> Original</b><code>return sum(prices)</code><output id="before" class="fail">Fail · $12</output></div>
+        <div class="attempt"><b><span>B</span> Patch</b><code>return sum(prices) <strong>+ shipping</strong></code><output id="after">Pass · $15</output></div>
+      </div>
+      <div class="report"><span>@document@ <code>reports/tests.xml</code></span><button id="download" type="button">@download@ Download sample</button></div>
+    </div>
+    <noscript>JavaScript is required to change the fee and download the simulated report. The real example runs in your own sandbox.</noscript>
+  </section>
+  <section class="start" id="watch" aria-labelledby="watch-title">
+    <div><h2 id="watch-title">Where did the failed test go?</h2>
+      <p>Start in the browser, then follow the real Linux test into the terminal. Retrieve the saved XML after cleanup and see both tests pass with the fix.</p>
+      <a class="text-link" href="docs/demos/index.html">Explore all demos @next@</a>
+      <a class="text-link" href="docs/quickstart/index.html#transcript-first-run">Read the transcript @next@</a>
+    </div>
+    @first-run@
+  </section>
+  <section class="start">
+    <div><h2>Try it without a build</h2>
+      <p>On a prepared Linux host or a Mac with a running Podman machine, the installer can run the cart, recover its report and test the fix. Download the helper to a new folder. Review it, then run <code>sh install.sh --demo</code>.</p>
+      <a class="text-link" href="docs/install/index.html">Choose an installer @next@</a>
+    </div>
+    <div class="sample"><div class="samplebar">Terminal<button class="copy" aria-label="Copy commands" title="Copy commands">@copy@</button></div><pre><code>base=https://github.com/mvplab-ai/boxmyagent
+curl -fL --proto '=https' -o install.sh.part \
+  "$base/releases/download/v0.1.0-alpha.1/install.sh" &amp;&amp;
+  mv install.sh.part install.sh &amp;&amp; cat install.sh</code></pre></div>
+  </section>
+  <section class="resources" aria-labelledby="explore">
+    <h2 id="explore">Explore the documentation</h2>
+    <div class="directory">
+      <div><h3>@terminal@ Connect a client</h3>
+        <a href="docs/install/index.html">Install on macOS or Linux</a>
+        <a href="docs/quickstart/index.html">Quickstart</a>
+        <a href="docs/cli/index.html">CLI and detached jobs</a>
+        <a href="docs/sdk/index.html">Python SDK</a>
+        <a href="docs/typescript/index.html">TypeScript SDK</a>
+        <a href="docs/mcp/index.html">MCP server</a></div>
+      <div><h3>@fork@ Run experiments</h3>
+        <a href="docs/compare-runs/index.html">Compare two candidate fixes</a>
+        <a href="docs/files-vs-live/index.html">Files or a live process?</a>
+        <a href="docs/live-forks/index.html">Live forks with Firecracker</a>
+        <a href="docs/rl/index.html">Parallel RL rollouts</a>
+        <a href="docs/rl-replay/index.html">Replay an episode</a></div>
+      <div><h3>@server@ Operate a host</h3>
+        <a href="docs/diagrams/index.html">Explore the diagrams</a>
+        <a href="docs/architecture/index.html">How BoxMyAgent works</a>
+        <a href="docs/self-host/index.html">Self-hosting on Linux</a>
+        <a href="docs/security/index.html">Isolation and permissions</a>
+        <a href="docs/gpu/index.html">GPU workloads</a>
+        <a href="docs/troubleshooting/index.html">Recover a run</a></div>
+    </div>
+  </section>
+  <footer class="colophon"><span>BoxMyAgent by MVPLAB AI</span><a href="docs/contributing/index.html">Contribute</a><a href="docs/for-agents/index.html">For AI agents</a><a href="llms.txt">llms.txt</a><a href="openapi.json">OpenAPI</a><a href="index.md">Markdown</a></footer>
+</main>

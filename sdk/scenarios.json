@@ -1,0 +1,8 @@
+{
+  "sandbox": {"id":"sb_a","generation":4,"network":"none","policy_version":3},
+  "accepted": {"run_id":"run_1","state":"queued"},
+  "stale": {"run_id":"run_1","command_id":"cmd_1","state":"failed","artifact_status":"stale","exit_code":1,"dispatch_state":"dispatched","outcome":"failed","retry_safe":false,"signal":null},
+  "unknown": {"id":"cmd_1","state":"interrupted","reason":"sandbox_replaced","outcome":"unknown","dispatch_state":"uncertain","retry_safe":false,"exit_code":null,"signal":null},
+  "output": {"items":[{"type":"gap","seq":8,"reason":"overflow"},{"type":"interrupted","seq":9}]},
+  "conflict": {"error":{"code":"generation_changed","message":"Review recovery.","request_id":"req_1"}}
+}

@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000 line:2%
+Isolate the changed preview · This test logs the proposed path and the later response. Only file a was approved.
+
+00:00:09.000 --> 00:00:16.000 line:2%
+Verify the local result · The client refused the changed path. Check the filesystem too, so a partial write cannot pass unnoticed.
+
+00:00:16.000 --> 00:00:24.000 line:2%
+Check rollback separately · The first file returns to its original contents. Include both regression tests in the review.

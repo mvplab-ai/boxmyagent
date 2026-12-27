@@ -1,0 +1,4342 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "BoxMyAgent self-hosted API",
+    "version": "1.1.0",
+    "description": "Use HTTPS and bearer keys. Check /health and /backends before selecting capabilities. Retain job IDs and never replay unknown outcomes."
+  },
+  "servers": [
+    {
+      "url": "/v1"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/sandboxes": {
+      "get": {
+        "operationId": "listSandboxes",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Sandbox"
+                      }
+                    },
+                    "next_cursor": {
+                      "type": "string",
+                      "description": "Pass this value as cursor to request the next page. An empty string marks the end."
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "next_cursor"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Tool"
+          }
+        ]
+      },
+      "post": {
+        "operationId": "createSandbox",
+        "responses": {
+          "202": {
+            "description": "Accepted. Poll the returned resource ID.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Accepted"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Tool"
+          },
+          {
+            "$ref": "#/components/parameters/Retry"
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Create"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sandboxes/{id}": {
+      "get": {
+        "operationId": "getSandbox",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sandbox"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Tool"
+          },
+          {
+            "$ref": "#/components/parameters/Generation"
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "destroySandbox",
+        "responses": {
+          "202": {
+            "description": "Accepted. Poll the returned resource ID.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Accepted"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Tool"
+          },
+          {
+            "$ref": "#/components/parameters/Retry"
+          },
+          {
+            "$ref": "#/components/parameters/Generation"
+          }
+        ]
+      }
+    },
+    "/sandboxes/{id}/start": {
+      "post": {
+        "operationId": "startSandbox",
+        "responses": {
+          "202": {
+            "description": "Accepted. Poll the returned resource ID.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Accepted"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Tool"
+          },
+          {
+            "$ref": "#/components/parameters/Retry"
+          },
+          {
+            "$ref": "#/components/parameters/Generation"
+          }
+        ]
+      }
+    },
+    "/sandboxes/{id}/stop": {
+      "post": {
+        "operationId": "stopSandbox",
+        "responses": {
+          "202": {
+            "description": "Accepted. Poll the returned resource ID.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Accepted"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Tool"
+          },
+          {
+            "$ref": "#/components/parameters/Retry"
+          },
+          {
+            "$ref": "#/components/parameters/Generation"
+          }
+        ]
+      }
+    },
+    "/sandboxes/{id}/suspend": {
+      "post": {
+        "operationId": "suspendSandbox",
+        "responses": {
+          "202": {
+            "description": "Accepted. Poll the returned resource ID.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Accepted"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Tool"
+          },
+          {
+            "$ref": "#/components/parameters/Retry"
+          },
+          {
+            "$ref": "#/components/parameters/Generation"
+          }
+        ]
+      }
+    },
+    "/sandboxes/{id}/resume": {
+      "post": {
+        "operationId": "resumeSandbox",
+        "responses": {
+          "202": {
+            "description": "Accepted. Poll the returned resource ID.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Accepted"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Tool"
+          },
+          {
+            "$ref": "#/components/parameters/Retry"
+          },
+          {
+            "$ref": "#/components/parameters/Generation"
+          }
+        ]
+      }
+    },
+    "/sandboxes/{id}/reset": {
+      "post": {
+        "operationId": "resetSandbox",
+        "responses": {
+          "202": {
+            "description": "Accepted. Poll the returned resource ID.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Accepted"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Tool"
+          },
+          {
+            "$ref": "#/components/parameters/Retry"
+          },
+          {
+            "$ref": "#/components/parameters/Generation"
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "snapshot_id": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sandboxes/{id}/fork": {
+      "post": {
+        "operationId": "forkSandbox",
+        "responses": {
+          "202": {
+            "description": "Accepted. Poll the returned resource ID.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Accepted"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "description": "Children start offline. Full forks require an opted-in Firecracker host, an active command and 1 to 4 children. Poll the operation until all releases are confirmed. A committed operation with a missing release acknowledgement must never be replayed. Unsupported modes return 409.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Tool"
+          },
+          {
+            "$ref": "#/components/parameters/Retry"
+          },
+          {
+            "$ref": "#/components/parameters/Generation"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "files",
+                      "full"
+                    ]
+                  },
+                  "count": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "mode",
+                  "count"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/operations/{id}": {
+      "get": {
+        "operationId": "getOperation",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Operation"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Tool"
+          }
+        ]
+      }
+    },
+    "/runs": {
+      "post": {
+        "operationId": "submitRun",
+        "responses": {
+          "202": {
+            "description": "Accepted. Poll the returned resource ID.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Job"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Tool"
+          },
+          {
+            "$ref": "#/components/parameters/Retry"
+          },
+          {
+            "$ref": "#/components/parameters/Generation"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Run"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runs/{rid}": {
+      "get": {
+        "operationId": "getRun",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Job"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Tool"
+          }
+        ]
+      }
+    },
+    "/runs/{rid}/cancel": {
+      "post": {
+        "operationId": "cancelRun",
+        "responses": {
+          "202": {
+            "description": "Accepted. Poll the returned resource ID.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Job"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Tool"
+          },
+          {
+            "$ref": "#/components/parameters/Retry"
+          }
+        ]
+      }
+    },
+    "/runs/{rid}/artifacts": {
+      "get": {
+        "operationId": "listArtifacts",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Artifact"
+                      }
+                    },
+                    "artifact_status": {
+                      "type": "string",
+                      "description": "Collection result for the run. The list contains only unexpired artifacts."
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "artifact_status"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Tool"
+          }
+        ]
+      }
+    },
+    "/runs/{rid}/artifacts/{aid}": {
+      "get": {
+        "operationId": "downloadArtifact",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "description": "Verify the SHA-256 hash before publishing the file.",
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Tool"
+          }
+        ]
+      }
+    },
+    "/sandboxes/{id}/commands": {
+      "get": {
+        "operationId": "listCommands",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Job"
+                      }
+                    }
+                  },
+                  "required": [
+                    "items"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Tool"
+          },
+          {
+            "$ref": "#/components/parameters/Generation"
+          }
+        ]
+      },
+      "post": {
+        "operationId": "execCommand",
+        "responses": {
+          "202": {
+            "description": "Accepted. Poll the returned resource ID.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Job"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Tool"
+          },
+          {
+            "$ref": "#/components/parameters/Retry"
+          },
+          {
+            "$ref": "#/components/parameters/Generation"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Command"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/commands/{cid}": {
+      "get": {
+        "operationId": "getCommand",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Job"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "cid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Tool"
+          }
+        ]
+      }
+    },
+    "/commands/{cid}/output": {
+      "get": {
+        "operationId": "getOutput",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Event"
+                      }
+                    },
+                    "first_available_seq": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "description": "Earliest retained output sequence. An older cursor can receive a retention gap."
+                    },
+                    "next_seq": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "description": "One past the last published sequence, including any unknown tail and final event."
+                    },
+                    "state": {
+                      "type": "string",
+                      "description": "Current command state."
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "first_available_seq",
+                    "next_seq",
+                    "state"
+                  ]
+                }
+              },
+              "text/event-stream": {
+                "schema": {
+                  "type": "string",
+                  "description": "Each frame carries the sequence number as id, the type as event, and the JSON Event record as data."
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "cid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "after_seq",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            },
+            "description": "Exclusive lower bound. Resume with the last sequence number you processed."
+          },
+          {
+            "name": "follow",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            },
+            "description": "Set to true to receive server-sent events instead of a JSON page."
+          },
+          {
+            "$ref": "#/components/parameters/Tool"
+          }
+        ],
+        "description": "Read retained output, gap notices and the final command event in sequence order. A follow stream ends after the final event."
+      }
+    },
+    "/commands/{cid}/signal": {
+      "post": {
+        "operationId": "signalCommand",
+        "responses": {
+          "202": {
+            "description": "Accepted. Poll the returned resource ID.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Job"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "cid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Tool"
+          },
+          {
+            "$ref": "#/components/parameters/Retry"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "signal": {
+                    "type": "string",
+                    "enum": [
+                      "interrupt",
+                      "terminate",
+                      "kill"
+                    ]
+                  }
+                },
+                "required": [
+                  "signal"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/commands/{cid}/stdin": {
+      "post": {
+        "operationId": "writeStdin",
+        "responses": {
+          "204": {
+            "description": "No content"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "description": "Ephemeral input. Never retry after a lost response.",
+        "parameters": [
+          {
+            "name": "cid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Tool"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "string"
+                  },
+                  "close": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sandboxes/{id}/terminal": {
+      "get": {
+        "operationId": "terminal",
+        "responses": {
+          "101": {
+            "description": "WebSocket upgrade for binary terminal I/O."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Tool"
+          },
+          {
+            "$ref": "#/components/parameters/Generation"
+          }
+        ]
+      }
+    },
+    "/sandboxes/{id}/files": {
+      "get": {
+        "operationId": "readFile",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "path",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Tool"
+          },
+          {
+            "$ref": "#/components/parameters/Generation"
+          }
+        ]
+      },
+      "put": {
+        "operationId": "writeFile",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "size": {
+                      "type": "integer"
+                    },
+                    "hash": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "path",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "expected_hash",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Tool"
+          },
+          {
+            "$ref": "#/components/parameters/Retry"
+          },
+          {
+            "$ref": "#/components/parameters/Generation"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteFile",
+        "responses": {
+          "204": {
+            "description": "No content"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "path",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "recursive",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Tool"
+          },
+          {
+            "$ref": "#/components/parameters/Retry"
+          },
+          {
+            "$ref": "#/components/parameters/Generation"
+          }
+        ]
+      }
+    },
+    "/sandboxes/{id}/files/list": {
+      "get": {
+        "operationId": "listFiles",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  },
+                  "required": [
+                    "items"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "path",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "recursive",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Tool"
+          },
+          {
+            "$ref": "#/components/parameters/Generation"
+          }
+        ]
+      }
+    },
+    "/sandboxes/{id}/sync/plan": {
+      "post": {
+        "operationId": "syncPlan",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Delta"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Tool"
+          },
+          {
+            "$ref": "#/components/parameters/Generation"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Plan"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sandboxes/{id}/sync/apply": {
+      "post": {
+        "operationId": "syncApply",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Delta"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Tool"
+          },
+          {
+            "$ref": "#/components/parameters/Retry"
+          },
+          {
+            "$ref": "#/components/parameters/Generation"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Apply"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sandboxes/{id}/sync/pull": {
+      "post": {
+        "operationId": "syncPull",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Delta"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Tool"
+          },
+          {
+            "$ref": "#/components/parameters/Generation"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Pull"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sandboxes/{id}/snapshots": {
+      "post": {
+        "operationId": "createSnapshot",
+        "responses": {
+          "202": {
+            "description": "Accepted. Poll the returned resource ID.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Accepted"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Tool"
+          },
+          {
+            "$ref": "#/components/parameters/Retry"
+          },
+          {
+            "$ref": "#/components/parameters/Generation"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "files",
+                      "memory",
+                      "disk"
+                    ]
+                  }
+                },
+                "required": [
+                  "kind"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/snapshots": {
+      "get": {
+        "operationId": "listSnapshots",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Snapshot"
+                      }
+                    }
+                  },
+                  "required": [
+                    "items"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "sandbox_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Tool"
+          }
+        ]
+      }
+    },
+    "/snapshots/{sid}": {
+      "get": {
+        "operationId": "getSnapshot",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Snapshot"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "sid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Tool"
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "deleteSnapshot",
+        "responses": {
+          "204": {
+            "description": "No content"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "sid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Tool"
+          },
+          {
+            "$ref": "#/components/parameters/Retry"
+          }
+        ]
+      }
+    },
+    "/sandboxes/{id}/journal": {
+      "get": {
+        "operationId": "readJournal",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "last_recovery": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "description": "Latest sandbox recovery record, or null before the first recovery."
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "last_recovery"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "after_seq",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            },
+            "description": "Exclusive lower bound. Resume with the last sequence number you processed."
+          },
+          {
+            "name": "key",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Tool"
+          },
+          {
+            "$ref": "#/components/parameters/Generation"
+          }
+        ]
+      },
+      "post": {
+        "operationId": "appendJournal",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "seq": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Tool"
+          },
+          {
+            "$ref": "#/components/parameters/Retry"
+          },
+          {
+            "$ref": "#/components/parameters/Generation"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string"
+                  },
+                  "value": {}
+                },
+                "required": [
+                  "value"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sandboxes/{id}/cache": {
+      "get": {
+        "operationId": "cacheStats",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  },
+                  "required": [
+                    "items"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Tool"
+          },
+          {
+            "$ref": "#/components/parameters/Generation"
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "purgeCache",
+        "responses": {
+          "204": {
+            "description": "No content"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Tool"
+          },
+          {
+            "$ref": "#/components/parameters/Retry"
+          },
+          {
+            "$ref": "#/components/parameters/Generation"
+          }
+        ]
+      }
+    },
+    "/sandboxes/{id}/network": {
+      "put": {
+        "operationId": "setNetwork",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyState"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Tool"
+          },
+          {
+            "$ref": "#/components/parameters/Retry"
+          },
+          {
+            "$ref": "#/components/parameters/Generation"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Network"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sandboxes/{id}/http-exception": {
+      "put": {
+        "operationId": "setHttpException",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyState"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "description": "Public mode only. An empty list revokes. A nonempty list grants named GET and HEAD requests for ten minutes.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Tool"
+          },
+          {
+            "$ref": "#/components/parameters/Retry"
+          },
+          {
+            "$ref": "#/components/parameters/Generation"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "http_hosts": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "policy_version": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "http_hosts",
+                  "policy_version"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/backends": {
+      "get": {
+        "operationId": "listBackends",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Backend"
+                      }
+                    }
+                  },
+                  "required": [
+                    "items"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Tool"
+          }
+        ]
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "getHealth",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/audit": {
+      "get": {
+        "operationId": "listAudit",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  },
+                  "required": [
+                    "items"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "since",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "action",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "target",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Tool"
+          }
+        ]
+      }
+    },
+    "/keys": {
+      "get": {
+        "operationId": "listKeys",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/KeyMetadata"
+                      }
+                    }
+                  },
+                  "required": [
+                    "items"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Tool"
+          }
+        ]
+      },
+      "post": {
+        "operationId": "issueKey",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "key": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "description": "The key is returned only once. An identical retry returns the ID. Revoke and reissue if lost.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Tool"
+          },
+          {
+            "$ref": "#/components/parameters/Retry"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Key"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/keys/{kid}": {
+      "delete": {
+        "operationId": "revokeKey",
+        "responses": {
+          "204": {
+            "description": "No content"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "kid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Tool"
+          },
+          {
+            "$ref": "#/components/parameters/Retry"
+          }
+        ]
+      }
+    },
+    "/secrets": {
+      "get": {
+        "operationId": "listSecrets",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/SecretMetadata"
+                      }
+                    }
+                  },
+                  "required": [
+                    "items"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Tool"
+          }
+        ]
+      }
+    },
+    "/secrets/{name}": {
+      "put": {
+        "operationId": "putSecret",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SecretMetadata"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Tool"
+          },
+          {
+            "$ref": "#/components/parameters/Retry"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Secret"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteSecret",
+        "responses": {
+          "204": {
+            "description": "No content"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Tool"
+          },
+          {
+            "$ref": "#/components/parameters/Retry"
+          }
+        ]
+      }
+    },
+    "/sandboxes/{id}/grants/{name}": {
+      "put": {
+        "operationId": "grantSecret",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Grant"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Tool"
+          },
+          {
+            "$ref": "#/components/parameters/Retry"
+          },
+          {
+            "$ref": "#/components/parameters/Generation"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Grant"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "revokeSecret",
+        "responses": {
+          "204": {
+            "description": "No content"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Tool"
+          },
+          {
+            "$ref": "#/components/parameters/Retry"
+          },
+          {
+            "$ref": "#/components/parameters/Generation"
+          }
+        ]
+      }
+    },
+    "/agents": {
+      "post": {
+        "operationId": "createAgent",
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentVersion"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Retry"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AgentConfig"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agents/{aid}": {
+      "get": {
+        "operationId": "getAgent",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Agent"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "aid",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "version",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ]
+      }
+    },
+    "/sessions": {
+      "post": {
+        "operationId": "createSession",
+        "responses": {
+          "202": {
+            "description": "Accepted. Follow the returned resource ID.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Session"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Retry"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SessionCreate"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sessions/{id}": {
+      "get": {
+        "operationId": "getSession",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Session"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "terminateSession",
+        "responses": {
+          "202": {
+            "description": "Accepted. Follow the returned resource ID.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Accepted"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Retry"
+          }
+        ]
+      }
+    },
+    "/sessions/{id}/events": {
+      "get": {
+        "operationId": "listSessionEvents",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionPage"
+                }
+              },
+              "text/event-stream": {
+                "schema": {
+                  "type": "string",
+                  "description": "Each frame carries the sequence number as id, the type as event, and the JSON SessionEvent record as data."
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "after_seq",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            },
+            "description": "Exclusive lower bound. Resume with the last sequence number you processed."
+          },
+          {
+            "in": "query",
+            "name": "follow",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            },
+            "description": "Set to true to receive server-sent events instead of a JSON page."
+          }
+        ],
+        "description": "Read the session event log. A follow stream ends when the session becomes idle or terminates."
+      },
+      "post": {
+        "operationId": "appendSessionEvent",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionReceipt"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Retry"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SessionInput"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "parameters": {
+      "Retry": {
+        "name": "Idempotency-Key",
+        "in": "header",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "description": "Repeat exactly with the same body, URL and generation guard. Changed requests return 409. Expired keys return 410."
+      },
+      "Generation": {
+        "name": "If-Match",
+        "in": "header",
+        "schema": {
+          "type": "string",
+          "pattern": "^\"[0-9]+\"$"
+        },
+        "description": "Optional quoted generation guard. A stale guard returns 412."
+      },
+      "Tool": {
+        "name": "X-Boxmyagent-Tool",
+        "in": "header",
+        "schema": {
+          "type": "string"
+        },
+        "description": "Required by session keys on all routes except health. Must name an authorized tool matching this route."
+      }
+    },
+    "responses": {
+      "Error": {
+        "description": "Request rejected or unavailable. Check error.code and error.request_id.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "request_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "request_id"
+            ]
+          }
+        },
+        "required": [
+          "error"
+        ]
+      },
+      "Policy": {
+        "type": "object",
+        "properties": {
+          "network": {
+            "type": "string",
+            "enum": [
+              "none",
+              "public",
+              "allowlist"
+            ]
+          },
+          "allowed_hosts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "lifetime": {
+            "type": "integer"
+          },
+          "idle_timeout": {
+            "type": "integer"
+          }
+        }
+      },
+      "Sandbox": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "generation": {
+            "type": "integer"
+          },
+          "state": {
+            "type": "string"
+          },
+          "image": {
+            "type": "string"
+          },
+          "backend": {
+            "type": "string"
+          },
+          "isolation": {
+            "type": "string"
+          },
+          "network": {
+            "type": "string",
+            "enum": [
+              "none",
+              "public",
+              "allowlist"
+            ]
+          },
+          "policy_version": {
+            "type": "integer"
+          },
+          "allowed_hosts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "http_hosts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "http_expires_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "expiry": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "last_recovery": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "capabilities": {
+            "type": "object"
+          },
+          "checkpoint": {
+            "type": "string"
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "usage": {
+            "type": "object"
+          },
+          "gpu_count": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "id",
+          "state",
+          "generation",
+          "network",
+          "policy_version"
+        ]
+      },
+      "Create": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "image": {
+            "type": "string"
+          },
+          "backend": {
+            "type": "string"
+          },
+          "cpu": {
+            "type": "integer"
+          },
+          "memory_mb": {
+            "type": "integer"
+          },
+          "disk_mb": {
+            "type": "integer"
+          },
+          "snapshot_id": {
+            "type": "string"
+          },
+          "policy": {
+            "$ref": "#/components/schemas/Policy"
+          },
+          "gpu_count": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Explicitly request this many exclusive compute devices on a new sandbox. Discovery and admission require a qualified GPU backend. Omit for CPU-only execution."
+          }
+        }
+      },
+      "Accepted": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "operation_id": {
+            "type": "string"
+          },
+          "generation": {
+            "type": "integer"
+          },
+          "children": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "state": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "operation_id"
+        ]
+      },
+      "Operation": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running",
+              "succeeded",
+              "failed"
+            ]
+          },
+          "request_id": {
+            "type": "string"
+          },
+          "sandbox_id": {
+            "type": "string"
+          },
+          "generation": {
+            "type": "integer"
+          },
+          "children": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Sandbox"
+            }
+          },
+          "decision": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string"
+          },
+          "error": {
+            "type": "object"
+          },
+          "session_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "state"
+        ]
+      },
+      "ManifestEntry": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "file"
+            ]
+          },
+          "hash": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "size": {
+            "type": "integer"
+          },
+          "mode": {
+            "type": "integer"
+          },
+          "modified_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "path",
+          "type",
+          "hash",
+          "size",
+          "mode"
+        ]
+      },
+      "Command": {
+        "type": "object",
+        "properties": {
+          "argv": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "shell": {
+            "type": "string"
+          },
+          "cwd": {
+            "type": "string"
+          },
+          "env": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "timeout": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60,
+            "default": 60
+          },
+          "background": {
+            "type": "boolean"
+          },
+          "wait": {
+            "type": "boolean"
+          }
+        },
+        "oneOf": [
+          {
+            "required": [
+              "argv"
+            ]
+          },
+          {
+            "required": [
+              "shell"
+            ]
+          }
+        ],
+        "description": "Use argv or shell. Poll the returned command ID for completion."
+      },
+      "Run": {
+        "type": "object",
+        "properties": {
+          "argv": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "shell": {
+            "type": "string"
+          },
+          "cwd": {
+            "type": "string"
+          },
+          "env": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "timeout": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60,
+            "default": 60
+          },
+          "sandbox_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "policy": {
+            "$ref": "#/components/schemas/Policy"
+          },
+          "policy_version": {
+            "type": "integer"
+          },
+          "manifest": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ManifestEntry"
+            }
+          },
+          "image": {
+            "type": "string"
+          },
+          "backend": {
+            "type": "string"
+          },
+          "collect": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sync": {
+            "type": "boolean",
+            "default": true
+          },
+          "keep": {
+            "type": "boolean"
+          },
+          "exact": {
+            "type": "boolean"
+          },
+          "delete": {
+            "type": "boolean"
+          },
+          "disk_mb": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Workspace ceiling in MiB for new sandboxes."
+          },
+          "gpu_count": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Explicitly request this many exclusive compute devices on a new sandbox. Discovery and admission require a qualified GPU backend. Omit for CPU-only execution."
+          }
+        },
+        "oneOf": [
+          {
+            "required": [
+              "argv"
+            ]
+          },
+          {
+            "required": [
+              "shell"
+            ]
+          }
+        ],
+        "description": "A temporary sandbox is created when no target is supplied. Supply manifest unless sync is false. For needs_sync commit a plan and apply with this run_id before upload_deadline."
+      },
+      "Job": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "command_id": {
+            "type": "string"
+          },
+          "run_id": {
+            "type": "string"
+          },
+          "sandbox_id": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "generation": {
+            "type": "integer"
+          },
+          "policy_version": {
+            "type": "integer"
+          },
+          "dispatch_state": {
+            "type": "string",
+            "enum": [
+              "not_started",
+              "dispatched",
+              "uncertain"
+            ]
+          },
+          "outcome": {
+            "type": "string"
+          },
+          "retry_safe": {
+            "type": "boolean"
+          },
+          "exit_code": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "signal": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "artifact_status": {
+            "type": "string"
+          },
+          "cleanup_status": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "manifest_hash": {
+            "type": "string"
+          },
+          "input_hash": {
+            "type": "string"
+          },
+          "upload_deadline": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "first_available_seq": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Earliest retained output sequence. An older cursor can receive a retention gap."
+          },
+          "next_seq": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "One past the last published sequence, including any unknown tail and final event."
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "started_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "finished_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "error": {
+            "type": "object"
+          },
+          "parent_command_id": {
+            "type": "string",
+            "description": "Original command for a live fork child, when present."
+          }
+        },
+        "required": [
+          "id",
+          "state",
+          "generation",
+          "dispatch_state",
+          "outcome",
+          "retry_safe"
+        ],
+        "description": "Verify unknown outcomes before any new attempt. Keep command and run IDs to follow the original action."
+      },
+      "Event": {
+        "type": "object",
+        "properties": {
+          "seq": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "output",
+              "gap",
+              "exit",
+              "interrupted",
+              "cancelled",
+              "timed_out",
+              "failed"
+            ]
+          },
+          "stream": {
+            "type": "string",
+            "enum": [
+              "stdout",
+              "stderr"
+            ]
+          },
+          "data": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "from_seq": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "to_seq": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "description": "Inclusive last missing sequence. An unknown tail has no known endpoint and uses null."
+          }
+        },
+        "required": [
+          "seq",
+          "type"
+        ],
+        "oneOf": [
+          {
+            "properties": {
+              "type": {
+                "enum": [
+                  "output"
+                ]
+              }
+            },
+            "required": [
+              "stream",
+              "data"
+            ]
+          },
+          {
+            "properties": {
+              "type": {
+                "enum": [
+                  "gap"
+                ]
+              },
+              "reason": {
+                "enum": [
+                  "retention",
+                  "index_unavailable",
+                  "damaged",
+                  "unknown_tail"
+                ]
+              }
+            },
+            "required": [
+              "reason",
+              "from_seq",
+              "to_seq"
+            ],
+            "description": "Record the gap and resume from its seq. The final event follows an unknown tail."
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Job"
+              }
+            ],
+            "properties": {
+              "type": {
+                "enum": [
+                  "exit",
+                  "interrupted",
+                  "cancelled",
+                  "timed_out",
+                  "failed"
+                ]
+              }
+            },
+            "required": [
+              "command_id",
+              "sandbox_id",
+              "exit_code",
+              "first_available_seq",
+              "next_seq"
+            ],
+            "description": "The final event includes the command status. The type is exit for every observed process exit, including nonzero codes. Otherwise the type is the final state and exit_code is null."
+          }
+        ]
+      },
+      "Artifact": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "bytes": {
+            "type": "integer"
+          },
+          "hash": {
+            "type": "string"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "path",
+          "bytes",
+          "hash",
+          "expires_at"
+        ]
+      },
+      "Snapshot": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "sandbox_id": {
+            "type": "string"
+          },
+          "generation": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "size_bytes": {
+            "type": "integer"
+          },
+          "manifest": {
+            "type": "string"
+          },
+          "journal_through_seq": {
+            "type": "integer"
+          },
+          "automatic": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "sandbox_id",
+          "generation",
+          "kind"
+        ]
+      },
+      "Plan": {
+        "type": "object",
+        "properties": {
+          "root": {
+            "type": "string"
+          },
+          "client_id": {
+            "type": "string"
+          },
+          "manifest": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ManifestEntry"
+            }
+          },
+          "baseline_id": {
+            "type": "string"
+          },
+          "delete": {
+            "type": "boolean"
+          },
+          "exact": {
+            "type": "boolean"
+          },
+          "run_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "manifest"
+        ]
+      },
+      "Apply": {
+        "type": "object",
+        "properties": {
+          "sync_id": {
+            "type": "string"
+          },
+          "baseline_id": {
+            "type": "string"
+          },
+          "run_id": {
+            "type": "string"
+          },
+          "files": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "contentEncoding": "base64"
+            }
+          }
+        },
+        "required": [
+          "sync_id",
+          "files"
+        ]
+      },
+      "Pull": {
+        "type": "object",
+        "properties": {
+          "root": {
+            "type": "string"
+          },
+          "client_id": {
+            "type": "string"
+          },
+          "manifest": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ManifestEntry"
+            }
+          },
+          "paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "baseline_id": {
+            "type": "string"
+          },
+          "preview_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "manifest"
+        ]
+      },
+      "Delta": {
+        "type": "object",
+        "properties": {
+          "sync_id": {
+            "type": "string"
+          },
+          "baseline_id": {
+            "type": "string"
+          },
+          "manifest_hash": {
+            "type": "string"
+          },
+          "input_hash": {
+            "type": "string"
+          },
+          "preview_id": {
+            "type": "string"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "conflicts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "preserved": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "needed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "to_delete": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "changes": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "files": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "contentEncoding": "base64"
+            }
+          },
+          "written": {
+            "type": "integer"
+          },
+          "deleted": {
+            "type": "integer"
+          },
+          "bytes": {
+            "type": "integer"
+          }
+        }
+      },
+      "Network": {
+        "type": "object",
+        "properties": {
+          "network": {
+            "type": "string",
+            "enum": [
+              "none",
+              "public",
+              "allowlist"
+            ]
+          },
+          "allowed_hosts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "policy_version": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "network"
+        ]
+      },
+      "PolicyState": {
+        "type": "object",
+        "properties": {
+          "network": {
+            "type": "string",
+            "enum": [
+              "none",
+              "public",
+              "allowlist"
+            ]
+          },
+          "policy_version": {
+            "type": "integer"
+          },
+          "allowed_hosts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "http_hosts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "http_expires_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "Grant": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "host": {
+            "type": "string"
+          },
+          "route": {
+            "type": "string"
+          },
+          "method": {
+            "type": "string"
+          },
+          "header": {
+            "type": "string"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "generation": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "route",
+          "method",
+          "header",
+          "expires_at"
+        ]
+      },
+      "Secret": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "writeOnly": true
+          },
+          "allowed_hosts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "allowed_headers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "value",
+          "allowed_hosts",
+          "allowed_headers"
+        ]
+      },
+      "SecretMetadata": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "allowed_hosts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "allowed_headers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "Key": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "scopes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "session_id": {
+            "type": "string",
+            "description": "Optional session binding checked against X-Boxmyagent-Session for MCP grants."
+          },
+          "sandbox_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tools": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "name",
+          "scopes"
+        ]
+      },
+      "KeyMetadata": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "scopes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sandbox_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tools": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "revoked": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Health": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "protocol": {
+            "type": "string"
+          },
+          "project": {
+            "type": "string"
+          },
+          "principal_id": {
+            "type": "string"
+          },
+          "scopes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sandbox_ids": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "tools": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "expires_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "backends": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Backend"
+            }
+          },
+          "limits": {
+            "type": "object"
+          },
+          "default_image": {
+            "type": "string"
+          }
+        }
+      },
+      "Backend": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "available": {
+            "type": "boolean"
+          },
+          "isolation": {
+            "type": "string"
+          },
+          "gpu": {
+            "type": "boolean"
+          },
+          "gpu_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "full_fork": {
+            "type": "boolean"
+          },
+          "fork_modes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "snapshot_kinds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "egress": {
+            "type": "boolean"
+          },
+          "process_suspend": {
+            "type": "boolean"
+          },
+          "persistent_storage": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "available"
+        ]
+      },
+      "AgentConfig": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"
+          },
+          "provider": {
+            "type": "string",
+            "enum": [
+              "openai",
+              "anthropic"
+            ]
+          },
+          "model": {
+            "type": "string"
+          },
+          "system": {
+            "type": "string"
+          },
+          "tools": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "sandbox_run",
+                "sandbox_read_file",
+                "sandbox_write_file",
+                "sandbox_list_files"
+              ]
+            },
+            "uniqueItems": true,
+            "maxItems": 4
+          },
+          "sandbox": {
+            "type": "object",
+            "properties": {
+              "image": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "name",
+          "provider",
+          "model"
+        ],
+        "description": "The controller resolves the configured provider and credentials. Sandbox tools use a lazily allocated, offline image.",
+        "additionalProperties": false
+      },
+      "AgentVersion": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "id",
+          "version"
+        ]
+      },
+      "Agent": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "name": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"
+          },
+          "provider": {
+            "type": "string",
+            "enum": [
+              "openai",
+              "anthropic"
+            ]
+          },
+          "model": {
+            "type": "string"
+          },
+          "system": {
+            "type": "string"
+          },
+          "tools": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string",
+              "enum": [
+                "sandbox_run",
+                "sandbox_read_file",
+                "sandbox_write_file",
+                "sandbox_list_files"
+              ]
+            },
+            "uniqueItems": true,
+            "maxItems": 4
+          },
+          "sandbox": {
+            "type": "object",
+            "properties": {
+              "image": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "version"
+        ]
+      },
+      "SessionLimits": {
+        "type": "object",
+        "properties": {
+          "max_steps": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 64,
+            "default": 12
+          },
+          "timeout_s": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3600,
+            "default": 300
+          },
+          "max_tokens": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1048576,
+            "default": 32768
+          }
+        },
+        "additionalProperties": false
+      },
+      "SessionCreate": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "description": "A nonblank message, up to 16,384 UTF-8 bytes."
+          },
+          "recovery_policy": {
+            "type": "string",
+            "enum": [
+              "verify_first",
+              "require_approval",
+              "model_decides"
+            ],
+            "default": "verify_first"
+          },
+          "limits": {
+            "$ref": "#/components/schemas/SessionLimits"
+          }
+        },
+        "required": [
+          "agent_id",
+          "message"
+        ],
+        "additionalProperties": false
+      },
+      "Session": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "session_id": {
+            "type": "string"
+          },
+          "agent_id": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "running",
+              "idle",
+              "rescheduling",
+              "terminated"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "running",
+              "idle",
+              "rescheduling",
+              "terminated"
+            ]
+          },
+          "recovery_policy": {
+            "type": "string",
+            "enum": [
+              "verify_first",
+              "require_approval",
+              "model_decides"
+            ],
+            "default": "verify_first"
+          },
+          "sandbox_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "limits": {
+            "$ref": "#/components/schemas/SessionLimits"
+          },
+          "usage": {
+            "type": "object",
+            "properties": {
+              "steps": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "tokens": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "next_seq": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "owner_epoch": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "generation": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "deadline": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "awaiting_operation": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "state",
+          "agent_id",
+          "version",
+          "next_seq",
+          "usage",
+          "limits",
+          "recovery_policy"
+        ]
+      },
+      "SessionResolution": {
+        "type": "object",
+        "properties": {
+          "original_operation_id": {
+            "type": "string",
+            "description": "Original unknown operation from the resolution_required event. Required when several unresolved operations exist."
+          },
+          "operation_id": {
+            "type": "string"
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "present",
+              "absent",
+              "approve",
+              "deny"
+            ]
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Nonblank evidence up to 2,048 UTF-8 bytes."
+          }
+        },
+        "required": [
+          "operation_id",
+          "decision",
+          "evidence"
+        ],
+        "additionalProperties": false
+      },
+      "SessionInput": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "message"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "interrupt": {
+                "const": true
+              }
+            },
+            "required": [
+              "interrupt"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "resolution": {
+                "$ref": "#/components/schemas/SessionResolution"
+              }
+            },
+            "required": [
+              "resolution"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "SessionEvent": {
+        "type": "object",
+        "properties": {
+          "seq": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "type": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "data": {
+            "type": "object",
+            "description": "Event-specific fields, including message for assistant events and operation_id, output and outcome for tool results."
+          }
+        },
+        "required": [
+          "seq",
+          "type",
+          "at",
+          "data"
+        ]
+      },
+      "SessionPage": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SessionEvent"
+            }
+          },
+          "next_seq": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "One past the latest session event. Resume with the last processed event's seq."
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "running",
+              "idle",
+              "rescheduling",
+              "terminated"
+            ]
+          }
+        },
+        "required": [
+          "items",
+          "next_seq",
+          "state"
+        ]
+      },
+      "SessionReceipt": {
+        "type": "object",
+        "properties": {
+          "seq": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "running",
+              "idle",
+              "rescheduling",
+              "terminated"
+            ]
+          }
+        },
+        "required": [
+          "seq"
+        ]
+      }
+    }
+  }
+}

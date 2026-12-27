@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000 line:2%
+Start from a common file · Start with a shared baseline. The local checkout and the named workspace both contain the same word.
+
+00:00:10.000 --> 00:00:18.000 line:2%
+Watch in the background · Check the log for up to three seconds. Save your local edit as soon as you see the guest message.
+
+00:00:18.000 --> 00:00:27.000 line:2%
+Save a conflicting local edit · Both sides changed note. Watch reports a sync conflict and stops before overwriting either version.
+
+00:00:27.000 --> 00:00:34.000 line:2%
+Compare before removing the demo · Both versions survived. Save any guest edits you need before removing a real workspace.

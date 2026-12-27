@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000 line:2%
+Read the local recipe · The cart job stores the Python argument list and the one report path to collect.
+
+00:00:09.000 --> 00:00:16.000 line:2%
+Review the effective settings · Check the resolved job and network policy before starting a sandbox.
+
+00:00:16.000 --> 00:00:24.000 line:2%
+Launch by name · The recipe ran the expected failing test. Save its run ID so you can inspect this attempt.
+
+00:00:24.000 --> 00:00:31.000 line:2%
+Find the report for this attempt · The saved run identifies this report. Running the job again creates another attempt.

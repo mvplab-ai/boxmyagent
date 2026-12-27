@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000 line:2%
+Recorded evidence · KVM restart · The controller stopped before commit. On restart, the original operation survived and both children retired.
+
+00:00:09.000 --> 00:00:16.000 line:2%
+Check a second crash after release · In another trial, the controller had already authorized both children. It kept their receipts after restart.
+
+00:00:16.000 --> 00:00:23.000 line:2%
+Inspect the missing exit · An interrupted write can have effects despite a missing exit. Neither trial repeated the command.
+
+00:00:23.000 --> 00:00:31.000 line:2%
+Compare clean-workspace recovery · Both trials recovered the confirmed file in a fresh VM. The times describe those specific restarts.

@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000 line:2%
+Create the starting file · An idle parent and two free slots are enough for this experiment.
+
+00:00:09.000 --> 00:00:16.000 line:2%
+Fork the files twice · The two IDs identify independent children. Each has networking set to none.
+
+00:00:16.000 --> 00:00:24.000 line:2%
+Choose a different edit in each · Use the first ID for left and the second for right. Each write stores four letters and a newline.
+
+00:00:24.000 --> 00:00:31.000 line:2%
+Read back all three values · The parent still holds its starting value. Each child kept only its own edit.
+
+00:00:31.000 --> 00:00:39.000 line:2%
+Remove the three workspaces · Match each child ID to its fork receipt before removing it. Remove the parent last.

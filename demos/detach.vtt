@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000 line:2%
+Start without waiting · Copy the run ID. The client can exit while the remote command continues.
+
+00:00:09.000 --> 00:00:16.000 line:2%
+Find the process · Use the run ID for status and the command ID for output.
+
+00:00:16.000 --> 00:00:25.000 line:2%
+Rejoin the original run · A new client follows the accepted run to completion without submitting the job again.
+
+00:00:25.000 --> 00:00:33.000 line:2%
+Read it again after cleanup · The saved output remains readable after the temporary workspace is gone.

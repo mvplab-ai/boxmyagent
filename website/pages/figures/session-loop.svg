@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="455" viewBox="0 0 680 455" role="img" aria-labelledby="session-loop-title session-loop-desc">
+  <title id="session-loop-title">How a tool call becomes a result</title>
+  <desc id="session-loop-desc">A session sends a turn to its configured model. The controller checks any proposed tool and runs it in the sandbox. A recorded result returns to the next model turn. An uncertain effect takes a separate review path before work continues.</desc>
+  <defs>
+  <style>text{font-family:system-ui,-apple-system,sans-serif}.mono{font-family:ui-monospace,Menlo,Consolas,monospace}</style>
+  <marker id="session-loop-126c63" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#126c63"/></marker>
+  <marker id="session-loop-214cbe" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#214cbe"/></marker>
+  <marker id="session-loop-436087" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#436087"/></marker>
+  <marker id="session-loop-97481c" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#97481c"/></marker>
+  </defs>
+  <rect x="0" y="0" width="680" height="455" rx="12" fill="#f6f9fe" stroke="none" stroke-width="1.4"/>
+  <rect x="20" y="20" width="5" height="24" rx="2" fill="#214cbe" stroke="none" stroke-width="1.4" class="ignore"/>
+  <text x="36" y="40" font-size="22" font-weight="695" fill="#102544" text-anchor="start">How a tool call becomes a result</text>
+  <text x="658" y="38" font-size="14" font-weight="650" fill="#214cbe" text-anchor="end">AGENT SESSION</text>
+  <rect x="86" y="65" width="215" height="70" rx="9" fill="#214cbe" stroke="#214cbe" stroke-width="1.4"/>
+  <text x="193.5" y="95.0" font-size="18" font-weight="670" fill="#ffffff" text-anchor="middle">Model turn</text>
+  <text x="193.5" y="118.0" font-size="15" font-weight="470" fill="#ffffff" text-anchor="middle">Read task and history</text>
+  <rect x="392" y="65" width="263" height="70" rx="9" fill="#ffffff" stroke="#b5c8de" stroke-width="1.4"/>
+  <text x="523.5" y="95.0" font-size="18" font-weight="670" fill="#102544" text-anchor="middle">Tool request</text>
+  <text x="523.5" y="118.0" font-size="15" font-weight="470" fill="#425576" text-anchor="middle">Check scopes and limits</text>
+  <path d="M310 100L384 100" fill="none" stroke="#436087" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="link" marker-end="url(#session-loop-436087)"/>
+  <rect x="392" y="188" width="263" height="76" rx="9" fill="#e3f5f2" stroke="#429e94" stroke-width="1.4"/>
+  <text x="523.5" y="221.0" font-size="18" font-weight="670" fill="#102544" text-anchor="middle">Sandbox action</text>
+  <text x="523.5" y="244.0" font-size="15" font-weight="470" fill="#425576" text-anchor="middle">Use its own workspace</text>
+  <path d="M524 143L524 180" fill="none" stroke="#436087" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="link" marker-end="url(#session-loop-436087)"/>
+  <rect x="86" y="188" width="215" height="76" rx="9" fill="#e9f0fc" stroke="#779acc" stroke-width="1.4"/>
+  <text x="193.5" y="221.0" font-size="18" font-weight="670" fill="#102544" text-anchor="middle">Record result</text>
+  <text x="193.5" y="244.0" font-size="15" font-weight="470" fill="#425576" text-anchor="middle">Preserve the receipt</text>
+  <path d="M384 226L309 226" fill="none" stroke="#436087" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="link" marker-end="url(#session-loop-436087)"/>
+  <path d="M194 180L194 143" fill="none" stroke="#214cbe" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="link" marker-end="url(#session-loop-214cbe)"/>
+  <text x="212" y="167" font-size="15" font-weight="650" fill="#214cbe" text-anchor="start">Next turn</text>
+  <path d="M78 100H45Q30 100 30 115V287Q30 302 45 302H164V333" fill="none" stroke="#126c63" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" class="link" marker-end="url(#session-loop-126c63)"/>
+  <path d="M524 272L524 333" fill="none" stroke="#97481c" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="link" marker-end="url(#session-loop-97481c)" stroke-dasharray="5 5"/>
+  <text x="51" y="289" font-size="15" font-weight="655" fill="#126c63" text-anchor="start">Answer ready</text>
+  <text x="508" y="308" font-size="15" font-weight="650" fill="#97481c" text-anchor="end">Effect uncertain</text>
+  <rect x="20" y="341" width="309" height="88" rx="9" fill="#ffffff" stroke="#b5c8de" stroke-width="1.4"/>
+  <text x="36" y="380.0" font-size="18" font-weight="670" fill="#102544" text-anchor="start">Pause for the user</text>
+  <text x="36" y="403.0" font-size="15" font-weight="470" fill="#425576" text-anchor="start">Send a follow-up or terminate.</text>
+  <rect x="350" y="341" width="310" height="88" rx="9" fill="#fff1df" stroke="#d99459" stroke-width="1.4"/>
+  <text x="366" y="380.0" font-size="17" font-weight="670" fill="#102544" text-anchor="start">Check the recovery policy</text>
+  <text x="366" y="403.0" font-size="15" font-weight="470" fill="#425576" text-anchor="start">Inspect before issuing more work.</text>
+</svg>

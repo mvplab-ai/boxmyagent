@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:12.000 line:2%
+Launch two training workers · Run the training example in an empty project. The first two episodes use seeds 0 and 1 in separate sandboxes.
+
+00:00:12.000 --> 00:00:19.000 line:2%
+Choose the better action · The policy maps context 0 to action 1 and context 1 to action 0. The opposite number earns a point.
+
+00:00:19.000 --> 00:00:26.000 line:2%
+Evaluate on seed 42 · The context flips after the first step. The policy earns one point twice on a seed held out of training.
+
+00:00:26.000 --> 00:00:33.000 line:2%
+Check completion and cleanup · The evaluation ended naturally. Zero active sandboxes remain after training, replay and the budget test.

@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000 line:2%
+Select one running sandbox · Use the immutable ID of a disposable workspace. The inspection script requires an administrator shell.
+
+00:00:10.000 --> 00:00:17.000 line:2%
+Limit the editor’s permissions · The script binds two tools to one sandbox and session for 15 minutes. It keeps the administrator key private.
+
+00:00:17.000 --> 00:00:24.000 line:2%
+List the tools and read status · The MCP adapter returns two inspection tools, the running state and generation 1.
+
+00:00:24.000 --> 00:00:32.000 line:2%
+Confirm the grant was revoked · The inspection grant is gone. The administrator can still verify that the sandbox is running.

@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000 line:2%
+Write the initial version · Start with one idle workspace and a known file value.
+
+00:00:09.000 --> 00:00:16.000 line:2%
+Capture the files · Save the snapshot ID. It identifies the workspace files at this point in time.
+
+00:00:16.000 --> 00:00:23.000 line:2%
+Make a later change · The workspace now differs from the saved copy. Reset will discard this newer edit.
+
+00:00:23.000 --> 00:00:32.000 line:2%
+Restore the original value · The workspace keeps its ID and advances its generation. Refresh that number before the next write.
+
+00:00:32.000 --> 00:00:39.000 line:2%
+Retire both resources · A snapshot has its own lifetime. Remove it separately from the workspace.

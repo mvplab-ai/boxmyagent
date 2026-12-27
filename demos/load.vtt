@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000 line:2%
+Recorded evidence · Admission · A previous Linux test filled all 128 slots. One extra sandbox request was refused.
+
+00:00:10.000 --> 00:00:18.000 line:2%
+Measure the common interval · The first wave deliberately waited. All 128 jobs were running together for about 19.78 seconds.
+
+00:00:18.000 --> 00:00:26.000 line:2%
+Read the later command times · The next 872 commands had a median of 3.80 seconds. The 95th percentile was about 4.80 seconds.
+
+00:00:26.000 --> 00:00:34.000 line:2%
+Check retries and cleanup · Duplicate requests used the original keys. The trial checked 1,000 commands and left no active workspaces.

@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:11.000 line:2%
+Run the isolated restore test · The fixture saves a checkpoint, then changes a file. A log-only overlay shows the restored state.
+
+00:00:11.000 --> 00:00:18.000 line:2%
+Inspect the isolated restore · Generation 4 is stopped and offline. A restored copy must reject the old credential.
+
+00:00:18.000 --> 00:00:25.000 line:2%
+Find the recovery boundary · The files cover only the first journal entry. Inspect the later write before allowing more work.
+
+00:00:25.000 --> 00:00:34.000 line:2%
+Reject damaged backups · Each passing case means a damaged restore was refused. Keep the original backup intact.

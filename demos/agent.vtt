@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000 line:2%
+Register the local model fixture · The fixture can call just one tool. Its sandbox command runs in a real Linux workspace.
+
+00:00:09.000 --> 00:00:17.000 line:2%
+Follow the session until idle · The fixture needs two turns. After the reply, the idle session still owns its workspace.
+
+00:00:17.000 --> 00:00:25.000 line:2%
+Inspect the tool result · Check the guest exit code and its output before trusting the assistant’s summary.
+
+00:00:25.000 --> 00:00:32.000 line:2%
+Read the reply after the tool · The saved tool sequence lets the client read the assistant’s response without another tool call.
+
+00:00:32.000 --> 00:00:40.000 line:2%
+Terminate and confirm cleanup · The script waits for termination and checks the cleanup result. The project has no active sandboxes left.

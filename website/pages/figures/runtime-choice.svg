@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="467" viewBox="0 0 680 467" role="img" aria-labelledby="runtime-choice-title runtime-choice-desc">
+  <title id="runtime-choice-title">Which host does this job need?</title>
+  <desc id="runtime-choice-desc">Start from the required feature. Live process copies require qualified Firecracker and KVM. Dedicated CUDA requires gVisor with a proven card. Persistent cluster placement needs Kubernetes, exclusive CSI storage and fencing. A local namespace is limited to trusted development.</desc>
+  <defs>
+  <style>text{font-family:system-ui,-apple-system,sans-serif}.mono{font-family:ui-monospace,Menlo,Consolas,monospace}</style>
+  <marker id="runtime-choice-436087" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#436087"/></marker>
+  </defs>
+  <rect x="0" y="0" width="680" height="467" rx="12" fill="#f6f9fe" stroke="none" stroke-width="1.4"/>
+  <rect x="20" y="20" width="5" height="24" rx="2" fill="#214cbe" stroke="none" stroke-width="1.4" class="ignore"/>
+  <text x="36" y="40" font-size="22" font-weight="695" fill="#102544" text-anchor="start">Which host does this job need?</text>
+  <text x="658" y="38" font-size="14" font-weight="650" fill="#214cbe" text-anchor="end">HOST CHECKLIST</text>
+  <text x="22" y="82" font-size="14" font-weight="670" fill="#214cbe" text-anchor="start">WORKLOAD NEED</text>
+  <text x="352" y="82" font-size="14" font-weight="670" fill="#214cbe" text-anchor="start">HOST AND REQUIRED CHECK</text>
+  <path d="M41 124L41 408" fill="none" stroke="#b5c8de" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="link"/>
+  <circle cx="41" cy="124" r="5" stroke="#214cbe" stroke-width="1.6" fill="#214cbe"/>
+  <text x="60" y="130" font-size="16" font-weight="615" fill="#102544" text-anchor="start">Live process copies</text>
+  <path d="M252 124L314 124" fill="none" stroke="#436087" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="link" marker-end="url(#runtime-choice-436087)"/>
+  <rect x="322" y="92" width="338" height="64" rx="9" fill="#e3f5f2" stroke="#429e94" stroke-width="1.4"/>
+  <text x="338" y="119.0" font-size="17" font-weight="670" fill="#102544" text-anchor="start">Firecracker</text>
+  <text x="338" y="142.0" font-size="15" font-weight="470" fill="#425576" text-anchor="start">x86-64 KVM and live opt-in</text>
+  <circle cx="41" cy="195" r="5" stroke="#214cbe" stroke-width="1.6" fill="#214cbe"/>
+  <text x="60" y="201" font-size="16" font-weight="615" fill="#102544" text-anchor="start">Dedicated CUDA</text>
+  <path d="M252 195L314 195" fill="none" stroke="#436087" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="link" marker-end="url(#runtime-choice-436087)"/>
+  <rect x="322" y="163" width="338" height="64" rx="9" fill="#ffffff" stroke="#b5c8de" stroke-width="1.4"/>
+  <text x="338" y="190.0" font-size="17" font-weight="670" fill="#102544" text-anchor="start">Docker with gVisor</text>
+  <text x="338" y="213.0" font-size="15" font-weight="470" fill="#425576" text-anchor="start">Device and CUDA proof</text>
+  <circle cx="41" cy="266" r="5" stroke="#214cbe" stroke-width="1.6" fill="#214cbe"/>
+  <text x="60" y="272" font-size="16" font-weight="615" fill="#102544" text-anchor="start">Cluster storage</text>
+  <path d="M252 266L314 266" fill="none" stroke="#436087" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="link" marker-end="url(#runtime-choice-436087)"/>
+  <rect x="322" y="234" width="338" height="64" rx="9" fill="#ffffff" stroke="#b5c8de" stroke-width="1.4"/>
+  <text x="338" y="261.0" font-size="17" font-weight="670" fill="#102544" text-anchor="start">Kubernetes</text>
+  <text x="338" y="284.0" font-size="15" font-weight="470" fill="#425576" text-anchor="start">Exclusive CSI volume and fencing</text>
+  <circle cx="41" cy="337" r="5" stroke="#214cbe" stroke-width="1.6" fill="#214cbe"/>
+  <text x="60" y="343" font-size="16" font-weight="615" fill="#102544" text-anchor="start">Private offline job</text>
+  <path d="M252 337L314 337" fill="none" stroke="#436087" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="link" marker-end="url(#runtime-choice-436087)"/>
+  <rect x="322" y="305" width="338" height="64" rx="9" fill="#ffffff" stroke="#b5c8de" stroke-width="1.4"/>
+  <text x="338" y="332.0" font-size="17" font-weight="670" fill="#102544" text-anchor="start">Docker with gVisor</text>
+  <text x="338" y="355.0" font-size="15" font-weight="470" fill="#425576" text-anchor="start">Bounded disk and verified runtime</text>
+  <circle cx="41" cy="408" r="5" stroke="#436087" stroke-width="1.6" fill="#436087"/>
+  <text x="60" y="414" font-size="16" font-weight="615" fill="#102544" text-anchor="start">Trusted local test</text>
+  <path d="M252 408L314 408" fill="none" stroke="#436087" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="link" marker-end="url(#runtime-choice-436087)"/>
+  <rect x="322" y="376" width="338" height="64" rx="9" fill="#ffffff" stroke="#b5c8de" stroke-width="1.4"/>
+  <text x="338" y="403.0" font-size="17" font-weight="670" fill="#102544" text-anchor="start">Linux namespaces</text>
+  <text x="338" y="426.0" font-size="15" font-weight="470" fill="#425576" text-anchor="start">External limits on the test host</text>
+</svg>

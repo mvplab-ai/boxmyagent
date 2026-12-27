@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000 line:2%
+Choose a private destination · Start at the checkout root. If the two executables are missing, run make cli first.
+
+00:00:09.000 --> 00:00:17.000 line:2%
+Install from the local build · The installer copies the tools under your chosen prefix. No administrator privileges are needed.
+
+00:00:17.000 --> 00:00:24.000 line:2%
+Check the installed bytes · A successful check confirms the installed files match the selected build.
+
+00:00:24.000 --> 00:00:31.000 line:2%
+Use that exact executable · Keep this directory on PATH while testing. Use doctor after configuring the service URL and project key.

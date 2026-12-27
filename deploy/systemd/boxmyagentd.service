@@ -1,0 +1,32 @@
+[Unit]
+Description=BoxMyAgent private sandbox controller
+After=docker.service network-online.target
+Requires=docker.service
+RequiresMountsFor=/var/lib/boxmyagentd/data/boxes
+StartLimitIntervalSec=90
+StartLimitBurst=3
+
+[Service]
+Type=exec
+User=boxmyagentd
+Group=boxmyagentd
+UMask=0077
+WorkingDirectory=/var/lib/boxmyagentd
+ExecStart=/usr/bin/python3 -I -B /usr/local/libexec/boxmyagentd/start.py
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/lib/boxmyagentd
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+CapabilityBoundingSet=
+LimitCORE=0
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=90
+
+[Install]
+WantedBy=multi-user.target

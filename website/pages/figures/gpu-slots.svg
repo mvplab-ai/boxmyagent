@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="443" viewBox="0 0 680 443" role="img" aria-labelledby="gpu-slots-title gpu-slots-desc">
+  <title id="gpu-slots-title">When is a GPU free again?</title>
+  <desc id="gpu-slots-desc">Sandbox A holds the first card while B holds the second. A third allocation is refused. After cleanup of A is confirmed, a new sandbox C can reuse its card while B keeps its original assignment.</desc>
+  <defs>
+  <style>text{font-family:system-ui,-apple-system,sans-serif}.mono{font-family:ui-monospace,Menlo,Consolas,monospace}</style>
+  <marker id="gpu-slots-126c63" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#126c63"/></marker>
+  <marker id="gpu-slots-436087" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#436087"/></marker>
+  <marker id="gpu-slots-97481c" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#97481c"/></marker>
+  </defs>
+  <rect x="0" y="0" width="680" height="443" rx="12" fill="#f6f9fe" stroke="none" stroke-width="1.4"/>
+  <rect x="20" y="20" width="5" height="24" rx="2" fill="#214cbe" stroke="none" stroke-width="1.4" class="ignore"/>
+  <text x="36" y="40" font-size="22" font-weight="695" fill="#102544" text-anchor="start">When is a GPU free again?</text>
+  <text x="658" y="38" font-size="14" font-weight="650" fill="#214cbe" text-anchor="end">TWO-CARD HOST</text>
+  <text x="118" y="84" font-size="14" font-weight="670" fill="#214cbe" text-anchor="start">BOTH CARDS HELD</text>
+  <text x="455" y="84" font-size="14" font-weight="670" fill="#126c63" text-anchor="start">ONE CARD REUSED</text>
+  <path d="M118 99L646 99" fill="none" stroke="#436087" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="link" marker-end="url(#gpu-slots-436087)"/>
+  <path d="M120 105L120 120" fill="none" stroke="#b5c8de" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="link" stroke-dasharray="5 5"/>
+  <path d="M120 183L120 204" fill="none" stroke="#b5c8de" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="link" stroke-dasharray="5 5"/>
+  <path d="M120 267L120 274" fill="none" stroke="#b5c8de" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="link" stroke-dasharray="5 5"/>
+  <path d="M401 105L401 120" fill="none" stroke="#b5c8de" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="link" stroke-dasharray="5 5"/>
+  <path d="M401 183L401 204" fill="none" stroke="#b5c8de" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="link" stroke-dasharray="5 5"/>
+  <path d="M401 267L401 274" fill="none" stroke="#b5c8de" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="link" stroke-dasharray="5 5"/>
+  <path d="M649 105L649 120" fill="none" stroke="#b5c8de" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="link" stroke-dasharray="5 5"/>
+  <path d="M649 183L649 204" fill="none" stroke="#b5c8de" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="link" stroke-dasharray="5 5"/>
+  <path d="M649 267L649 274" fill="none" stroke="#b5c8de" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="link" stroke-dasharray="5 5"/>
+  <text x="22" y="159" font-size="17" font-weight="680" fill="#102544" text-anchor="start">GPU 1</text>
+  <text x="22" y="242" font-size="17" font-weight="680" fill="#102544" text-anchor="start">GPU 2</text>
+  <rect x="120" y="123" width="234" height="57" rx="9" fill="#214cbe" stroke="#214cbe" stroke-width="1.4"/>
+  <text x="237.0" y="157.5" font-size="18" font-weight="660" fill="#ffffff" text-anchor="middle">Sandbox A</text>
+  <rect x="364" y="123" width="73" height="57" rx="6" fill="#fff1df" stroke="#d99459" stroke-width="1.4"/>
+  <text x="400" y="156" font-size="15" font-weight="670" fill="#97481c" text-anchor="middle">Retire A</text>
+  <rect x="447" y="123" width="202" height="57" rx="9" fill="#e3f5f2" stroke="#429e94" stroke-width="1.4"/>
+  <text x="548.0" y="157.5" font-size="18" font-weight="660" fill="#102544" text-anchor="middle">Sandbox C</text>
+  <rect x="120" y="207" width="529" height="57" rx="9" fill="#e9f0fc" stroke="#779acc" stroke-width="1.4"/>
+  <text x="384.5" y="241.5" font-size="18" font-weight="660" fill="#102544" text-anchor="middle">Sandbox B keeps its allocation</text>
+  <path d="M240 272V296H158V318" fill="none" stroke="#97481c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="link" marker-end="url(#gpu-slots-97481c)" stroke-dasharray="5 5"/>
+  <path d="M550 272V296H502V318" fill="none" stroke="#126c63" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="link" marker-end="url(#gpu-slots-126c63)" stroke-dasharray="5 5"/>
+  <rect x="20" y="326" width="295" height="96" rx="9" fill="#fff1df" stroke="#d99459" stroke-width="1.4"/>
+  <rect x="335" y="326" width="325" height="96" rx="9" fill="#e3f5f2" stroke="#429e94" stroke-width="1.4"/>
+  <text x="38" y="357" font-size="18" font-weight="660" fill="#102544" text-anchor="start">No free card</text>
+  <text x="38" y="385" font-size="15" font-weight="450" fill="#425576" text-anchor="start">A third GPU request fails.</text>
+  <text x="38" y="405" font-size="15" font-weight="450" fill="#425576" text-anchor="start">CPU work may still fit.</text>
+  <text x="353" y="357" font-size="18" font-weight="660" fill="#102544" text-anchor="start">Cleanup confirmed</text>
+  <text x="353" y="385" font-size="15" font-weight="450" fill="#425576" text-anchor="start">A fresh request gets GPU 1.</text>
+  <text x="353" y="405" font-size="15" font-weight="450" fill="#425576" text-anchor="start">GPU 2 stays with B.</text>
+</svg>

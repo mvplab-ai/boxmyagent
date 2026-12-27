@@ -1,0 +1,13 @@
+{"version": 2, "width": 86, "height": 22, "title": "BoxMyAgent • Catch a conflicting edit • Linux terminal capture", "env": {"TERM": "xterm-256color", "SHELL": "/bin/bash"}}
+[0, "o", "\r\n$ echo original > note\r\n  boxmyagent --json warmup --name dev | jq -Mr .sandbox_id\r\n  boxmyagent files read dev --path note\r\n"]
+[0.574, "o", "sb_A\r\n"]
+[0.603, "o", "original\r\n"]
+[2.504, "o", "\r\n$ log=$(mktemp \"$HOME/watch.XXXXXXXX\")\r\n  boxmyagent watch --id dev -- \\\r\n    sh -c 'echo guest | tee note && sleep 3' >\"$log\" 2>&1 &\r\n  for n in {1..3}; do sleep 1; grep guest \"$log\" && break; done\r\n"]
+[3.982, "o", "guest\r\n"]
+[5.883, "o", "\r\n$ echo local > note\r\n  for n in {1..8}; do\r\n    sleep 1; grep -o '^sync_conflict: \\[note\\]' \"$log\" && break\r\n  done\r\n"]
+[9.403, "o", "sync_conflict: [note]\r\n"]
+[11.303, "o", "\r\n$ cat note\r\n  boxmyagent files read dev --path note\r\n  boxmyagent --json rm dev | jq -Mr .state\r\n"]
+[11.758, "o", "local\r\n"]
+[11.78, "o", "guest\r\n"]
+[11.809, "o", "succeeded\r\n"]
+[13.712, "o", "\r\n"]
