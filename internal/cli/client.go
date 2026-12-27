@@ -225,6 +225,10 @@ func (c *client) progress(f string, a ...any) {
 	}
 }
 func (c *client) raw(method, path string, body any, key string, gen int) ([]byte, error) {
+	return c.request(method, path, body, key, gen, 0)
+}
+
+func (c *client) request(method, path string, body any, key string, gen int, wait time.Duration) ([]byte, error) {
 	var data []byte
 	var err error
 	file, binary := body.([]byte)
@@ -241,6 +245,9 @@ func (c *client) raw(method, path string, body any, key string, gen int) ([]byte
 		return nil, err
 	}
 	req.Header.Set("Authorization", "Bearer "+c.token)
+	if method == http.MethodGet && wait > 0 {
+		req.Header.Set("X-Boxmyagent-Wait-Ms", fmt.Sprint(wait.Milliseconds()))
+	}
 	if binary {
 		req.Header.Set("Content-Type", "application/octet-stream")
 	} else if body != nil {
@@ -289,7 +296,9 @@ func (c *client) raw(method, path string, body any, key string, gen int) ([]byte
 	return data, nil
 }
 func (c *client) call(method, path string, body any, key string, gen int) (object, error) {
-	data, err := c.raw(method, path, body, key, gen)
+	return decodeObject(c.raw(method, path, body, key, gen))
+}
+func decodeObject(data []byte, err error) (object, error) {
 	if err != nil {
 		return nil, err
 	}

@@ -149,6 +149,8 @@ type job struct {
 	// Never store submitted argv or environment in retry rows or logs.
 	command rt.Command
 	collect []string
+	// Created only for active observers, never serialized into the project.
+	completion chan struct{}
 }
 
 func (j *job) done() bool { return j.Finished != nil }

@@ -28,6 +28,18 @@ A workspace can be busy before the guest starts and after it exits. A client dis
 
 Ordinary commands take a timeout of 1–60 seconds, defaulting to 60. A copied live command inherits an absolute deadline limited by the source sandbox's expiry. A live child uses `Resume` on the staged process. Dispatching its original arguments again would duplicate the work.
 
+## Wait for a short command
+
+An ordinary status request returns the current record immediately. For a busy command, the self-hosted controller also accepts `X-Boxmyagent-Wait-Ms` on `GET /v1/commands/{cid}` and `GET /v1/runs/{rid}`. Choose an integer from 0 to 200. For example, send the following header on an authenticated status request to your own controller.
+
+```http
+X-Boxmyagent-Wait-Ms: 200
+```
+
+The controller returns as soon as the job finishes or the requested wait expires. A run waiting for input upload returns immediately. A successful HTTP response can still describe a running job. Inspect the returned state and continue with the same ID. Keep the HTTP timeout above the wait plus the network round trip.
+
+Only the reader waits. Closing the status connection leaves the job running. The controller checks access again after the wait. The CLI and both SDKs use bounded waits for attached commands and runs, with a short polling backoff for older controllers. Use the [event stream](event-streams.md) for incremental output.
+
 ## Interpret final state and uncertainty
 
 Read `state`, `dispatch_state`, `outcome` and `retry_safe` together. The final state describes how the controller closed the job. It cannot, by itself, establish which application effects occurred.

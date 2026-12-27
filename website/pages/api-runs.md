@@ -50,6 +50,7 @@ Get run.
 | --- | --- | --- | --- |
 | `rid` | path | required | string |
 | `X-Boxmyagent-Tool` | header | optional | Required by session keys on all routes except health. Must name an authorized tool matching this route. |
+| `X-Boxmyagent-Wait-Ms` | header | optional | Wait up to 200 ms for a terminal status. Completed jobs and uploads awaiting sync return immediately. A timeout returns the current state and leaves the job running. |
 
 **HTTP 200** · Success `application/json`
 
@@ -149,6 +150,7 @@ Get command.
 | --- | --- | --- | --- |
 | `cid` | path | required | string |
 | `X-Boxmyagent-Tool` | header | optional | Required by session keys on all routes except health. Must name an authorized tool matching this route. |
+| `X-Boxmyagent-Wait-Ms` | header | optional | Wait up to 200 ms for a terminal status. Completed jobs and uploads awaiting sync return immediately. A timeout returns the current state and leaves the job running. |
 
 **HTTP 200** · Success `application/json`
 

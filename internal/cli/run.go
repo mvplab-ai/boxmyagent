@@ -138,6 +138,47 @@ func (c *client) waitTick(d time.Duration) error {
 	}
 }
 
+const maxPoll = 200 * time.Millisecond
+
+// The first streaming read is immediate. A JSON wait only needs the final
+// result, so the controller can hold its first GET until completion.
+type pollDelay time.Duration
+
+func (p pollDelay) status(c *client, path string) (object, error) {
+	wait := time.Duration(p)
+	if c.json {
+		wait = maxPoll
+	}
+	return decodeObject(c.request("GET", path, nil, "", 0, wait))
+}
+
+func (p *pollDelay) nextRead(c *client, start time.Time) error {
+	// The first streaming read is a snapshot. Arm the first bounded wait
+	// immediately, then use the usual backoff if the server returns early.
+	if !c.json && *p == 0 {
+		*p = pollDelay(15 * time.Millisecond)
+		return c.ctx.Err()
+	}
+	return p.pause(c, start)
+}
+
+func (p *pollDelay) pause(c *client, start time.Time) error {
+	// Older controllers ignore the wait header. Back off for them without
+	// sleeping again for time already spent waiting on the server.
+	interval := max(15*time.Millisecond, time.Duration(*p))
+	*p = pollDelay(min(2*interval, maxPoll))
+	if left := interval - time.Since(start); left > 0 {
+		return c.waitTick(left)
+	}
+	return c.ctx.Err()
+}
+
+func (p pollDelay) needOutput(status object, after int) bool {
+	// Only skip a known-empty intermediate page. Always drain final events
+	// and tolerate controllers without next_seq.
+	return p == 0 || done(status) || integer(status["next_seq"]) != after+1
+}
+
 func done(m object) bool {
 	switch field(m, "state") {
 	case "succeeded", "failed", "interrupted", "cancelled", "timed_out", "exited", "completed":
@@ -195,26 +236,32 @@ func (c *client) output(cmd string, after int) (object, int, error) {
 func (c *client) logs(o options) (object, error) {
 	after := o.after
 	c.progress("%s    Ctrl+C detaches", o.target)
+	var poll pollDelay
 	for {
+		start := time.Now()
 		var status object
 		var err error
 		if o.follow {
-			status, err = c.get("/commands/" + url.PathEscape(o.target))
+			status, err = poll.status(c, "/commands/"+url.PathEscape(o.target))
 			if err != nil {
 				return nil, err
 			}
 		}
-		if !c.json || !o.follow || done(status) {
+		if !o.follow || done(status) || !c.json && poll.needOutput(status, after) {
 			m, seq, e := c.output(o.target, after)
 			if e != nil {
 				return nil, e
 			}
-			after = seq
 			if !o.follow || done(status) {
 				return m, nil
 			}
+			advanced := seq > after
+			after = seq
+			if advanced && done(m) {
+				continue
+			}
 		}
-		if err = c.waitTick(200 * time.Millisecond); err != nil {
+		if err = poll.nextRead(c, start); err != nil {
 			return nil, err
 		}
 	}
@@ -269,13 +316,21 @@ func (c *client) follow(o options, id string, s *submission, t *tree) (m object,
 	after := 0
 	cmd := ""
 	committed := false
+	var poll pollDelay
 	defer func() {
 		if err != nil && c.ctx.Err() != nil {
 			m, err = c.interrupted(id, o.cmd == "watch" || o.cmd == "resume-run")
 		}
 	}()
 	for {
-		status, e := c.get(path)
+		start := time.Now()
+		var status object
+		var e error
+		if o.detach {
+			status, e = c.get(path)
+		} else {
+			status, e = poll.status(c, path)
+		}
 		if e != nil {
 			return m, e
 		}
@@ -323,14 +378,21 @@ func (c *client) follow(o options, id string, s *submission, t *tree) (m object,
 		if o.detach && (!isRun || committed || string(s.Request["sync"]) == "false" || done(m) || field(m, "state") == "running") {
 			return m, nil
 		}
-		if cmd != "" && !c.json {
-			_, after, e = c.output(cmd, after)
+		if cmd != "" && !c.json && poll.needOutput(m, after) {
+			page, seq, e := c.output(cmd, after)
 			if e != nil {
 				if done(m) {
 					c.progress("Output unavailable: %s", e)
 					return m, nil
 				}
 				return m, e
+			}
+			advanced := seq > after
+			after = seq
+			if advanced && done(page) && !done(m) {
+				// An output event can race the status read. Fetch the durable
+				// result, including cleanup and artifacts, before returning.
+				continue
 			}
 		}
 		if done(m) {
@@ -342,7 +404,12 @@ func (c *client) follow(o options, id string, s *submission, t *tree) (m object,
 			}
 			return m, nil
 		}
-		if e = c.waitTick(200 * time.Millisecond); e != nil {
+		if o.detach {
+			e = c.waitTick(maxPoll)
+		} else {
+			e = poll.nextRead(c, start)
+		}
+		if e != nil {
 			return m, e
 		}
 	}

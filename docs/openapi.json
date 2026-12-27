@@ -577,6 +577,9 @@
           },
           {
             "$ref": "#/components/parameters/Tool"
+          },
+          {
+            "$ref": "#/components/parameters/WaitMs"
           }
         ]
       }
@@ -840,6 +843,9 @@
           },
           {
             "$ref": "#/components/parameters/Tool"
+          },
+          {
+            "$ref": "#/components/parameters/WaitMs"
           }
         ]
       }
@@ -2680,6 +2686,18 @@
           "type": "string"
         },
         "description": "Required by session keys on all routes except health. Must name an authorized tool matching this route."
+      },
+      "WaitMs": {
+        "name": "X-Boxmyagent-Wait-Ms",
+        "in": "header",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 200,
+          "default": 0
+        },
+        "description": "Wait up to 200 ms for a terminal status. Completed jobs and uploads awaiting sync return immediately. A timeout returns the current state and leaves the job running."
       }
     },
     "responses": {

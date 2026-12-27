@@ -105,6 +105,7 @@ interface RequestOptions {
   requestKey?: string;
   timeoutMs?: number;
   binary?: boolean;
+  waitForCompletion?: boolean;
 }
 interface ErrorBody extends Fields {
   error?: {code?: string; message?: string; request_id?: string};
@@ -215,6 +216,11 @@ export class Client {
   async request<T = Fields>(method: string, path: string, body?: unknown, options: RequestOptions = {}): Promise<T> {
     if (!path.startsWith('/') || path.startsWith('//')) throw new Error('expected a path relative to /v1');
     const headers: Record<string, string> = {Authorization: 'Bearer ' + this.#key};
+    if (options.waitForCompletion) {
+      // Leave room for transport when the remaining timeout is short.
+      const budget = Math.min(this.#timeout, options.timeoutMs ?? this.#timeout);
+      headers['X-Boxmyagent-Wait-Ms'] = String(Math.max(0, Math.min(200, Math.floor(budget) - 20)));
+    }
     if (method !== 'GET' && !path.endsWith('/stdin')) {
       headers['Idempotency-Key'] = options.requestKey ?? randomUUID();
     }
@@ -330,13 +336,21 @@ class Handle<T extends Result = Result> {
   }
   status() { return this.client.request<T>('GET', this.path); }
   async wait(timeoutMs?: number): Promise<T> {
-    const end = timeoutMs === undefined ? undefined : Date.now() + timeoutMs;
+    const end = timeoutMs === undefined ? Infinity : performance.now() + timeoutMs;
+    const waitForCompletion = this.path.startsWith('/runs/') || this.path.startsWith('/commands/');
+    let interval = this.path.startsWith('/sessions/') ? 200 : 10;
     for (;;) {
-      const left = end === undefined ? undefined : end - Date.now();
-      if (left !== undefined && left <= 0) throw new Error('wait expired, reattach to ' + this.id);
-      const record = await this.client.request<T>('GET', this.path, undefined, {timeoutMs: left});
+      const start = performance.now();
+      const left = end - start;
+      if (left <= 0) throw new Error('wait expired, reattach to ' + this.id);
+      const record = await this.client.request<T>('GET', this.path, undefined, {
+        timeoutMs: left === Infinity ? undefined : Math.ceil(left), waitForCompletion,
+      });
       if (this.stopStates.has(record.state)) return record;
-      await delay(Math.min(left ?? 200, 200));
+      // Back off on old controllers, without sleeping twice after a long GET.
+      const pause = Math.min(start + interval, end) - performance.now();
+      if (pause > 0) await delay(Math.ceil(pause));
+      interval = Math.min(interval * 2, 200);
     }
   }
 }

@@ -237,6 +237,7 @@ func (p *project) abortLiveFork(op *operation) error {
 				return errForkState
 			}
 			j.State, j.Outcome, j.Finished = "cancelled", "not_started", &end
+			j.notifyCompletion()
 		}
 	}
 	for _, id := range op.Children {

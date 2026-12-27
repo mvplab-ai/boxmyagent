@@ -61,11 +61,16 @@ class Client:
         self.agents = Agents(self)
         self.sessions = Sessions(self)
 
-    def request(self, method, path, body=None, *, request_key=None, generation=None, binary=False, timeout=None):
+    def request(self, method, path, body=None, *, request_key=None, generation=None, binary=False,
+                timeout=None, _wait=False):
         """Make one /v1 call. No redirect or implicit retry, including after transport failure."""
         if not path.startswith("/") or path.startswith("//"):
             raise ValueError("expected a path relative to /v1")
         headers = {"Authorization": "Bearer " + self._key}
+        if _wait:
+            # Leave room for transport when the remaining timeout is short.
+            budget_ms = (timeout or self.timeout) * 1000
+            headers["X-Boxmyagent-Wait-Ms"] = str(int(max(0, min(200, budget_ms - 20))))
         if method != "GET" and not path.endswith("/stdin"):
             request_key = request_key or uuid.uuid4().hex
             headers["Idempotency-Key"] = request_key
@@ -173,15 +178,29 @@ class Handle:
         return self.client.request("GET", self.path)
 
     def wait(self, timeout=None):
+        """Wait up to timeout seconds without cancelling the underlying work."""
         deadline = None if timeout is None else time.monotonic() + timeout
+        request = self.client.request
+        # A custom transport may implement the original request signature.
+        options = {}
+        if self.kind in ("commands", "runs") and getattr(request, "__func__", None) is Client.request:
+            options["_wait"] = True
+        interval = 0.2 if self.kind == "sessions" else 0.01
         while True:
-            left = self.client.timeout if deadline is None else min(self.client.timeout, deadline - time.monotonic())
+            start = time.monotonic()
+            left = self.client.timeout if deadline is None else min(self.client.timeout, deadline - start)
             if left <= 0:
                 raise TimeoutError(f"wait expired for {self.id}. Reattach by ID.")
-            record = self.client.request("GET", self.path, timeout=left)
+            record = request("GET", self.path, timeout=left, **options)
             if record.state in self.final_states:
                 return record
-            time.sleep(min(left, 0.2))
+            # Older controllers ignore the header. Count time spent in the GET
+            # so a controller that already waited does not incur a second delay.
+            wake = start + interval
+            pause = (min(wake, deadline) if deadline is not None else wake) - time.monotonic()
+            if pause > 0:
+                time.sleep(pause)
+            interval = min(interval * 2, 0.2)
 
 
 class Operation(Handle):

@@ -252,7 +252,9 @@ func (c *client) operation(method, path string, body any, gen int) (object, erro
 		return m, errors.New("missing operation ID")
 	}
 	c.progress("Operation %s", op)
+	var poll pollDelay
 	for {
+		start := time.Now()
 		status, e := c.get("/operations/" + url.PathEscape(op))
 		if e != nil {
 			return m, e
@@ -265,7 +267,7 @@ func (c *client) operation(method, path string, body any, gen int) (object, erro
 			}
 			return m, nil
 		}
-		if e = c.waitTick(200 * time.Millisecond); e != nil {
+		if e = poll.pause(c, start); e != nil {
 			return m, e
 		}
 	}

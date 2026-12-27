@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createServer, type IncomingHttpHeaders } from 'node:http';
+import { syncBuiltinESMExports } from 'node:module';
 import { test } from 'node:test';
-import { APIError, Client } from './boxmyagent.ts';
+import timers from 'node:timers/promises';
+import { APIError, Client, Operation } from './boxmyagent.ts';
 
 const scenarios = JSON.parse(readFileSync(new URL('../scenarios.json', import.meta.url), 'utf8'));
 const records: Record<string, [number, string]> = {
@@ -40,6 +42,9 @@ test('generations, stale results, unknown commands, cursors and redirects', asyn
   const command = client.command('cmd_1');
   assert.deepEqual(await command.wait(), scenarios.unknown);
   assert.deepEqual(await command.output(7), scenarios.output);
+  assert.equal(events[2].headers['x-boxmyagent-wait-ms'], '200');
+  assert.equal(events[3].headers['x-boxmyagent-wait-ms'], '200');
+  assert.equal(events[4].headers['x-boxmyagent-wait-ms'], undefined);
   await assert.rejects(client.writeFile('dev', 'src/x', Buffer.from('abc')),
     e => e instanceof APIError && e.code === 'generation_changed' && !!e.requestKey);
   assert.equal(events[6].body, 'abc');
@@ -111,4 +116,57 @@ test('managed sessions keep original tool outcomes and explicit GPU selection', 
     ['agent', 'start', 'inspect', 'interrupt', 'resolution', 'stop']);
   assert.equal((await client.create({gpu_count:2})).id, 'op_gpu');
   assert.deepEqual(calls[9].body, {gpu_count:2});
+});
+
+test('only command and run waits request bounded server time', async t => {
+  const waits: (string|null)[] = [];
+  t.mock.method(globalThis, 'fetch', async (url: string, options: RequestInit) => {
+    waits.push(new Headers(options.headers).get('X-Boxmyagent-Wait-Ms'));
+    return Response.json({state: url.includes('/sessions/') ? 'idle' : 'succeeded'});
+  });
+  const options = {url:'http://127.0.0.1', apiKey:'fixture-key'};
+  const client = new Client(options);
+  await client.runs.get('run_1').wait();
+  await client.command('cmd_1').wait(150);
+  await new Client({...options, timeoutMs:120}).command('cmd_1').wait(2000);
+  await client.command('cmd_1').status();
+  await client.request('GET', '/runs/run_1', undefined, {timeoutMs:1000});
+  await new Operation(client, 'op_1').wait();
+  await client.sessions.get('ses_1').wait();
+  assert.equal(waits[0], '200');
+  assert(Number(waits[1]) > 0 && Number(waits[1]) < 150);
+  assert(Number(waits[2]) > 0 && Number(waits[2]) < 120);
+  assert.deepEqual(waits.slice(3), [null, null, null, null]);
+});
+
+test('adaptive polling counts request time and stops at the deadline', async t => {
+  let now = 0;
+  const sleeps: number[] = [];
+  t.mock.method(performance, 'now', () => now);
+  const timer = t.mock.method(timers, 'setTimeout', async (ms: number) => {
+    sleeps.push(ms);
+    now += ms;
+  });
+  syncBuiltinESMExports();
+  t.after(() => {timer.mock.restore(); syncBuiltinESMExports();});
+  const client = new Client({url:'http://127.0.0.1', apiKey:'fixture-key'});
+  let calls = 0;
+  let latency = 4;
+  t.mock.method(client, 'request', async () => {
+    now += latency;
+    return {state: ++calls === 3 ? 'succeeded' : 'running'};
+  });
+  for (const handle of [client.command('cmd_1'), new Operation(client, 'op_1')]) {
+    calls = sleeps.length = 0;
+    assert.equal((await handle.wait(100)).state, 'succeeded');
+    assert.deepEqual(sleeps, [6, 16]);
+  }
+  calls = sleeps.length = 0;
+  await assert.rejects(client.runs.get('run_1').wait(7), /wait expired/);
+  assert.equal(calls, 1);
+  assert.deepEqual(sleeps, [3]);
+  calls = sleeps.length = 0;
+  latency = 200;
+  assert.equal((await client.runs.get('run_1').wait(1000)).state, 'succeeded');
+  assert.deepEqual(sleeps, []);
 });

@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"os"
 	"slices"
+	"strconv"
 	"strings"
 	"time"
 
@@ -59,6 +60,54 @@ func (q *request) find(v string, run bool) *job {
 	q.allow(q.p.Boxes[j.Box])
 	return j
 }
+
+// A normal GET remains an immediate snapshot. An attached client can wait for
+// completion without repeatedly taking the project lock and writing audit rows.
+func (q *request) waitForCompletion(j *job) {
+	values := q.r.Header.Values("X-Boxmyagent-Wait-Ms")
+	if len(values) == 0 {
+		return
+	}
+	ms, err := strconv.ParseUint(values[0], 10, 8)
+	if len(values) != 1 || err != nil || ms > 200 {
+		bad("X-Boxmyagent-Wait-Ms must be a single integer from 0 to 200")
+	}
+	if ms == 0 || j.done() || j.State == "needs_sync" {
+		return
+	}
+	if j.completion == nil {
+		j.completion = make(chan struct{})
+	}
+	completed := j.completion
+	ctx := q.r.Context()
+	q.mu.Unlock()
+	select {
+	case <-completed:
+	case <-ctx.Done():
+	case <-q.ctx.Done():
+	case <-time.After(time.Duration(ms) * time.Millisecond):
+	}
+	q.mu.Lock()
+	if q.unhealthy || q.ctx.Err() != nil {
+		fail(503, "unavailable", "service stopped")
+	}
+	// Grants can expire or be revoked while the lock is released.
+	if !q.k.valid() || q.p.Keys[q.k.ID] != q.k {
+		fail(401, "unauthorized", "a valid bearer key is required")
+	}
+	q.require("read")
+	q.allow(q.p.Boxes[j.Box])
+}
+
+// Called under the same mutex as registration. Observers must reacquire it
+// before reading the outcome, including any automatic workspace retirement.
+func (j *job) notifyCompletion() {
+	if j.completion != nil {
+		close(j.completion)
+		j.completion = nil
+	}
+}
+
 func (q *request) jobs() any {
 	run := q.part(0) == "runs"
 	if len(q.route) == 1 && run && q.method == "POST" {
@@ -80,6 +129,7 @@ func (q *request) jobs() any {
 	if q.method == "GET" {
 		q.require("read")
 		if a == "" {
+			q.waitForCompletion(j)
 			return j.view(run)
 		}
 		q.require("export")
@@ -403,6 +453,7 @@ func (s *Server) execute(p *project, b *box, j *job) {
 	s.end(p, b, j, state, "")
 }
 func (s *Server) end(p *project, b *box, j *job, state, reason string) {
+	defer j.notifyCompletion()
 	t := now()
 	j.State = state
 	j.command = rt.Command{}
