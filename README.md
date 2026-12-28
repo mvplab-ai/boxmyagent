@@ -1,17 +1,20 @@
 # BoxMyAgent
 
-Run code in disposable Linux sandboxes on your own hardware. Give two coding agents the same checkout, compare their fixes and keep the reports after cleanup. Free to self-host.
+**Your coding agent says the tests pass. Keep the report after the sandbox is gone.**
 
-[Website](https://boxmyagent.com/) · [Documentation](https://boxmyagent.com/docs/) · [Roadmap](ROADMAP.md) · [Good first issues](https://github.com/mvplab-ai/boxmyagent/labels/good%20first%20issue) · [Self-host on Linux](https://boxmyagent.com/docs/self-host/) · [Agent index](https://boxmyagent.com/llms.txt) · [OpenAPI JSON](https://boxmyagent.com/openapi.json)
+Run code in disposable Linux sandboxes on your own machine. Save each test report, come back later with the run ID, and compare two agents' fixes by their saved reports. Apache-2.0, free to self-host.
 
-[![PyPI](https://img.shields.io/pypi/v/boxmyagent?include_prereleases&label=PyPI)](https://pypi.org/project/boxmyagent/) [![npm](https://img.shields.io/npm/v/boxmyagent/alpha?label=npm)](https://www.npmjs.com/package/boxmyagent) [![GitHub Packages](https://img.shields.io/badge/GHCR-Python_guest-2256c9)](https://github.com/orgs/mvplab-ai/packages/container/package/boxmyagent-python)
+[![The recorded demo catches missing shipping, recovers the report, fixes the copy and passes both tests.](demos/checkout.gif)](demos/first-run.mp4)
 
-## BoxMyAgent or Boxfork?
+## Try it without installing
 
-- **Choose BoxMyAgent** to [test two agent fixes](website/pages/compare-runs.md), disconnect and recover each report by run ID. Keep the controller running separately.
-- **Choose [Boxfork](https://boxfork.dev/)** to keep a development workspace open, preview a web app and fork its files for another attempt.
+```sh
+curl -fsSL https://get.boxmyagent.com | sh -s -- --demo
+```
 
-Each project works on its own. [Compare the workflows, storage and fork options](website/pages/boxfork-vs-boxmyagent.md).
+The demo needs Python 3.10+, a regular account, and a [prepared Linux host or Mac Podman machine](website/pages/install.md#run-the-bundled-demo). On Linux that host needs `/usr/bin/python3`, bubblewrap (`bwrap`), `unshare` from util-linux, and unprivileged user and network namespaces. On macOS, use a running Podman machine with those Linux prerequisites, the same CPU architecture as the installer, SSH access and a shared home directory. The packaged Linux controller needs glibc 2.34 or later. It starts a temporary controller, runs the trusted example and cleans up. The controller, reports and temporary keys disappear when the demo finishes.
+
+[Watch the 42-second walkthrough](demos/first-run.mp4) · [Read the transcript](demos/README.md#fix-a-failing-cart-test) · [All 34 demos](demos/README.md) · [Run the steps yourself](website/pages/quickstart.md)
 
 ## Install the client
 
@@ -19,11 +22,23 @@ Each project works on its own. [Compare the workflows, storage and fork options]
 curl -fsSL https://get.boxmyagent.com | sh
 ```
 
-macOS and Linux · ARM64 and x86-64 · No account, compiler or `sudo`.
+macOS and Linux · ARM64 and x86-64 · No account, compiler or `sudo`. The client install starts no service.
 
 Run `boxmyagent --version`. If your shell can’t find it, run `export PATH="$HOME/.local/bin:$PATH"`. The installer puts the CLI and MCP adapter in `~/.local/bin`. [Review the script](scripts/install.sh) or [verify a download yourself](website/pages/install.md#download-and-verify-the-installer).
 
 [Linux alpha.6](https://github.com/mvplab-ai/boxmyagent/releases/tag/v0.1.0-alpha.6) · [Mac alpha.2](https://github.com/mvplab-ai/boxmyagent/releases/tag/v0.1.0-alpha.2) · [Connect a controller](website/pages/install.md#connect-to-a-private-controller) · [Repository guides](docs/README.md) · [Diagrams](website/pages/diagrams.md) · [Developer wiki](wiki/Home.md)
+
+- Fresh sandbox for each run, cleaned up afterwards.
+- The collected test report stays available by run ID after the sandbox is removed (24 hours on the single-host controller).
+- Compare two fixes by their saved reports from the CLI, Python, TypeScript, or MCP.
+
+**Alpha.** The development runtime shares the host kernel (use trusted examples, not untrusted code), ordinary commands time out after 60 seconds, and the single-host controller keeps collected reports for 24 hours. The Mac binaries have no Developer ID signature or notarization.
+
+When to use something else: a managed fleet you do not operate, or untrusted multi-tenant code. [Compare with Claude Platform, E2B and other options](website/pages/compare.md).
+
+[Website](https://boxmyagent.com/) · [Documentation](https://boxmyagent.com/docs/) · [Roadmap](ROADMAP.md) · [Good first issues](https://github.com/mvplab-ai/boxmyagent/labels/good%20first%20issue) · [Self-host on Linux](https://boxmyagent.com/docs/self-host/) · [Agent index](https://boxmyagent.com/llms.txt) · [OpenAPI JSON](https://boxmyagent.com/openapi.json)
+
+[![PyPI](https://img.shields.io/pypi/v/boxmyagent?include_prereleases&label=PyPI)](https://pypi.org/project/boxmyagent/) [![npm](https://img.shields.io/npm/v/boxmyagent/alpha?label=npm)](https://www.npmjs.com/package/boxmyagent) [![GitHub Packages](https://img.shields.io/badge/GHCR-Python_guest-2256c9)](https://github.com/orgs/mvplab-ai/packages/container/package/boxmyagent-python)
 
 ## Install an SDK
 
@@ -45,30 +60,6 @@ docker pull ghcr.io/mvplab-ai/boxmyagent-python:0.1.0-alpha.6
 ```
 
 The [GitHub package](https://github.com/orgs/mvplab-ai/packages/container/package/boxmyagent-python) runs tests inside a sandbox. It needs a controller. [Verify and approve the image ID](website/pages/self-host.md#use-the-github-packages-image) before using it on a host.
-
-## Try it without installing
-
-```sh
-curl -fsSL https://get.boxmyagent.com | sh -s -- --demo
-```
-
-[![The recorded demo catches missing shipping, recovers the report, fixes the copy and passes both tests.](demos/checkout.gif)](demos/first-run.mp4)
-
-The demo needs Python 3.10+ and a [prepared Linux host or Mac Podman machine](website/pages/install.md#run-the-bundled-demo). It starts a temporary controller, runs the trusted example and cleans up. The client install above starts no service.
-
-[Watch the 42-second walkthrough](demos/first-run.mp4) · [Read the transcript](demos/README.md#fix-a-failing-cart-test) · [All 34 demos](demos/README.md) · [Run the steps yourself](website/pages/quickstart.md)
-
-**Alpha limits.** The development runtime shares the Linux kernel. Use trusted examples. The packaged Linux controller needs glibc 2.34 or later. The Mac binaries have no Developer ID signature or notarization.
-
-## Why use BoxMyAgent for coding agents?
-
-Keep the test command, exit status, report and cleanup record together. Try [two independent fixes](website/pages/compare-runs.md), close the terminal and come back for each original report. For an existing installation, [upgrade the client and controller separately](website/pages/install.md#change-the-destination-or-update).
-
-**Linux alpha.5** checks local readiness once per fresh workspace. The Python SDK also trims startup work from each reinforcement learning step. For repeated tests on a trusted Linux development machine, try the [optional read-only Python cache](website/pages/runtime-contract.md#optional-local-python-bytecode-cache).
-
-On one ARM64 development VM with stale Python bytecode, a prototype cut the median cart repair loop from **517 ms to 209 ms** across 30 pairs. Preparing the cache added **699 ms** per controller. It stays off by default. [See the measurements and when to enable it](website/pages/sandbox-latency.md#local-startup-and-repeated-python-tests).
-
-[Compare with Claude Platform, E2B and other options](website/pages/compare.md) · [Results and limits](website/pages/sandbox-latency.md) · [Reproduce the tests](proof/latency/README.md)
 
 ## Start without a server
 
@@ -103,6 +94,21 @@ boxmyagent run --collect reports -- python3 -B run_tests.py
 
 Expect exit code **1** and a mismatch of **12 versus 15**. Save the `run_` and `cmd_` IDs. [Recover the XML](wiki/recover-a-run.md) or [compare two fixes in independent sandboxes](wiki/compare-fixes.md). Run build commands from the checkout root. If you need a controller, start with the [Linux](#start-on-linux) or [macOS](#try-a-disposable-session-on-macos) setup.
 
+## BoxMyAgent or Boxfork?
+
+- **Choose BoxMyAgent** to [test two agent fixes](website/pages/compare-runs.md), disconnect and recover each report by run ID. Keep the controller running separately.
+- **Choose [Boxfork](https://boxfork.dev/)** to keep a development workspace open, preview a web app and fork its files for another attempt.
+
+Each project works on its own. [Compare the workflows, storage and fork options](website/pages/boxfork-vs-boxmyagent.md).
+
+## Why use BoxMyAgent for coding agents?
+
+Keep the test command, exit status, report and cleanup record together. Try [two independent fixes](website/pages/compare-runs.md), close the terminal and come back for each original report. For an existing installation, [upgrade the client and controller separately](website/pages/install.md#change-the-destination-or-update).
+
+**Linux alpha.5** checks local readiness once per fresh workspace. The Python SDK also trims startup work from each reinforcement learning step. For repeated tests on a trusted Linux development machine, try the [optional read-only Python cache](website/pages/runtime-contract.md#optional-local-python-bytecode-cache).
+
+[Compare with Claude Platform, E2B and other options](website/pages/compare.md) · [Results and limits](website/pages/sandbox-latency.md) · [Reproduce the tests](proof/latency/README.md)
+
 ## What happens to my code?
 
 [![Input files move from the client into a guest. Pull brings changes back. Collected reports remain available after the workspace is removed.](website/pages/figures/file-transfer.svg)](website/pages/files-and-artifacts.md)
@@ -110,6 +116,14 @@ Expect exit code **1** and a mismatch of **12 versus 15**. Save the `run_` and `
 A **sandbox** is the working environment. A **run** connects an upload, a command and its reports. The **command** records the output and exit status. Keep the run ID to retrieve files and the command ID to follow output. The [ID guide](website/pages/glossary.md) explains why a disconnected client can come back later.
 
 Follow the [architecture](website/pages/architecture.md), [lifecycle](website/pages/lifecycle.md) and [storage](website/pages/persistence.md) guides to see where state lives. Read [isolation and trust](website/pages/security.md) before running unfamiliar code. The local development example uses trusted inputs.
+
+## Read the documentation
+
+Run `make docs` and open `bin/docs/index.html` for the offline homepage or `bin/docs/docs/index.html` for the searchable documentation. Run `make docs-test` to check the site. Start with the [first run](website/pages/quickstart.md), [Python SDK](website/pages/sdk.md) or [live fork tutorial](website/pages/live-forks.md). The [agent guide](website/pages/for-agents.md) covers offline retrieval and safe tool selection. See the [website build guide](website/README.md) for details.
+
+## Local startup measurements
+
+On one ARM64 development VM with stale Python bytecode, a prototype cut the median cart repair loop from **517 ms to 209 ms** across 30 pairs. Preparing the cache added **699 ms** per controller. It stays off by default. [See the measurements and when to enable it](website/pages/sandbox-latency.md#local-startup-and-repeated-python-tests).
 
 ## Watch a feature
 
@@ -126,10 +140,6 @@ The first video starts with the cart in a browser, then follows the real test on
 | Reinforcement learning | [Train a two-action policy](demos/rl-train.mp4) · [Teach a delivery agent to land exactly](demos/rl-environment.mp4) · [Find the first changed reward](demos/rl-replay.mp4) |
 | Operate a host | [Limit access to one sandbox](demos/access.mp4) · [Test a single HTTPS grant](demos/network.mp4) · [Restore a verified checkpoint](demos/backup.mp4) · [Recover a fork after a crash](demos/recovery.mp4) · [Measure 128 overlapping jobs](demos/load.mp4) |
 | Runtimes and development | [Check an offline microVM](demos/firecracker.mp4) · [Check two GPU assignments](demos/gpu.mp4) · [Verify a two-node workspace](demos/kubernetes.mp4) · [Reproduce a pull conflict](demos/contribute.mp4) |
-
-## Read the documentation
-
-Run `make docs` and open `bin/docs/index.html` for the offline homepage or `bin/docs/docs/index.html` for the searchable documentation. Run `make docs-test` to check the site. Start with the [first run](website/pages/quickstart.md), [Python SDK](website/pages/sdk.md) or [live fork tutorial](website/pages/live-forks.md). The [agent guide](website/pages/for-agents.md) covers offline retrieval and safe tool selection. See the [website build guide](website/README.md) for details.
 
 ## Start on Linux
 
